@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal — Personal, Startup &amp; Blog Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">BK</span>
+        <span>Your Name</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#games" class="nav-link">Games</a>
+        <a href="journal.html" class="nav-link is-active">Journal</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#about" class="nav-link">Resume</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+        <a href="editor.html" class="nav-link is-editor">Editor ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="journal-hero">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:22px;">
+          <div>
+            <div class="section-kicker">Personal Space · Block-Based Writing</div>
+            <h1 class="section-title" style="font-size:clamp(2.1rem,4vw,3.1rem);">Journal &amp; Updates</h1>
+            <p class="section-desc" style="margin-top:8px;">
+              Separate from your game portfolio so recruiters stay focused—while giving you one home
+              for startup progress, life updates, and longer blog posts.
+            </p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter journal entries">
+            <button class="filter-pill is-active" data-jfilter="all" type="button">All</button>
+            <button class="filter-pill" data-jfilter="startup" type="button">Startup</button>
+            <button class="filter-pill" data-jfilter="life" type="button">Life Updates</button>
+            <button class="filter-pill" data-jfilter="blog" type="button">Blogs</button>
+          </div>
+        </div>
+
+        <!-- Startup quick-link card right at the top of Journal -->
+        <div class="startup-banner" id="startup" style="margin-bottom:28px;">
+          <div class="ph startup-logo-slot">
+            <span class="ph-label" style="font-size:10px;">Logo</span>
+          </div>
+          <div class="startup-copy">
+            <span class="tag is-accent">My Startup</span>
+            <h3>Your Startup Name Placeholder</h3>
+            <p>Short pitch of what you're building + link straight to its website or landing page.</p>
+          </div>
+          <div class="startup-actions">
+            <a href="#" class="btn btn-primary btn-sm">Visit Startup Site ↗</a>
+          </div>
+        </div>
+
+        <!-- Filterable Journal Post Grid (Image-Overlay & Clean Paper Card Options) -->
+        <div class="journal-grid">
+          <!-- Image Overlay Card 1 -->
+          <article class="journal-card is-image-card" data-jcat="startup" data-title="Startup Update #01 — Launch Milestone Placeholder" data-meta="Startup · Date Placeholder">
+            <div class="journal-card-bg">
+              <span class="ph-label" style="color:rgba(255,255,255,0.52);">Optional Cover Image</span>
+            </div>
+            <div class="journal-card-scrim">
+              <div class="journal-card-meta">
+                <span class="tag is-accent">Startup</span>
+                <span>Date Placeholder</span>
+              </div>
+              <h3>Startup Update #01 — Launch Milestone Placeholder</h3>
+              <p>Image fills the card with a dark gradient overlay at the bottom for crisp text.</p>
+              <span class="card-footer-link">Open Block Post ↓</span>
+            </div>
+          </article>
+
+          <!-- Image Overlay Card 2 -->
+          <article class="journal-card is-image-card" data-jcat="blog" data-title="Blog Essay — Thoughts on Game Feel &amp; Culture" data-meta="Blog · Date Placeholder">
+            <div class="journal-card-bg is-alt-2">
+              <span class="ph-label" style="color:rgba(255,255,255,0.52);">Optional Cover Image</span>
+            </div>
+            <div class="journal-card-scrim">
+              <div class="journal-card-meta">
+                <span class="tag">Blog</span>
+                <span>Date Placeholder</span>
+              </div>
+              <h3>Blog Essay — Thoughts on Game Feel &amp; Culture</h3>
+              <p>Longer-form essay card with photo overlay and bold bottom-aligned caption.</p>
+              <span class="card-footer-link">Open Block Post ↓</span>
+            </div>
+          </article>
+
+          <!-- Clean Paper Card 3 -->
+          <article class="journal-card" data-jcat="life" data-title="Life Update — Moving, Learning &amp; Projects" data-meta="Life Update · Date Placeholder">
+            <div class="journal-card-meta">
+              <span class="tag">Life Update</span>
+              <span>Date Placeholder</span>
+            </div>
+            <h3>Life Update — Moving, Learning &amp; Projects</h3>
+            <p>Clean text-only paper card option when you want to post a quick update without a cover photo.</p>
+            <span class="card-footer-link">Open Block Post ↓</span>
+          </article>
+
+          <!-- Clean Paper Card 4 -->
+          <article class="journal-card" data-jcat="startup" data-title="Startup Update #02 — Lessons From Early Users" data-meta="Startup · Date Placeholder">
+            <div class="journal-card-meta">
+              <span class="tag is-accent">Startup</span>
+              <span>Date Placeholder</span>
+            </div>
+            <h3>Startup Update #02 — Lessons From Early Users</h3>
+            <p>Teaser for user feedback notes, metric milestones, and upcoming roadmap ideas.</p>
+            <span class="card-footer-link">Open Block Post ↓</span>
+          </article>
+        </div>
+
+        <!-- Block-Based Post Reader Preview (click any card above to swap title/meta) -->
+        <article id="journalReader" class="journal-reader">
+          <div class="journal-reader-head">
+            <div>
+              <div id="readerMeta" class="block-eyebrow">Startup · Date Placeholder</div>
+              <h2 id="readerTitle" style="font-size:clamp(1.6rem,2.8vw,2.2rem);">Startup Update #01 — Launch Milestone Placeholder</h2>
+            </div>
+            <span class="tag">Block-Based Reader</span>
+          </div>
+
+          <div class="journal-reader-body">
+            <div>
+              <div class="block-eyebrow">Block · Prose</div>
+              <p class="block-prose">
+                Same reusable block editor as your game pages—so writing a startup update, life
+                note, or blog essay feels effortless without touching HTML or GitHub Markdown.
+              </p>
+            </div>
+
+            <div class="ph" style="aspect-ratio:16/9;">
+              <div>
+                <span class="ph-label">Block · Photo / Screenshot / GIF · 16:9</span>
+                <span class="ph-sub">Optional caption underneath</span>
+              </div>
+            </div>
+
+            <div class="metrics-strip" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;">
+              <div class="metric-card">
+                <div class="metric-val">Stat 01</div>
+                <div class="metric-label">Milestone Metric</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-val">Stat 02</div>
+                <div class="metric-label">Users / Signups</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-val">Stat 03</div>
+                <div class="metric-label">Next Target</div>
+              </div>
+            </div>
+
+            <blockquote class="callout-quote">
+              “Block · Quote / Highlight — pull out a key lesson, honest realization, or funny moment.”
+            </blockquote>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;border-top:1px dashed var(--line);">
+              <span class="mono" style="font-size:11.5px;color:var(--ink-muted);">Block · Link CTA →</span>
+              <a href="#" class="btn btn-secondary btn-sm">Related Startup Link ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="margin-top:40px;">
+    <div class="container">
+      <div class="footer-note" style="margin-top:0;border-top:0;padding-top:0;">
+        <span>Journal Prototype · Block-based Startup, Life &amp; Blog Updates</span>
+        <span><a href="index.html">← Back to Portfolio</a> · <a href="editor.html">Open Editor →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="proto-bar" aria-label="Prototype review controls">
+    <span class="proto-label">Bg</span>
+    <button class="proto-btn is-active" data-set-theme="paper" type="button">Paper</button>
+    <button class="proto-btn" data-set-theme="dark" type="button">Dark</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

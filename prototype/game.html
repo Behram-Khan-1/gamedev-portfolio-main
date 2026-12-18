@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Case Study Prototype — 3-Tab Hybrid (Design | Systems &amp; Code | Devlog)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body style="--game-accent:#2b6b59;">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">BK</span>
+        <span>Your Name</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#games" class="nav-link is-active">Games</a>
+        <a href="journal.html" class="nav-link">Journal</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#about" class="nav-link">Resume</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+        <a href="editor.html" class="nav-link is-editor">Editor ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Accent-tinted Case Study Hero Banner -->
+    <section class="case-hero">
+      <div class="container">
+        <a href="index.html#games" class="back-link">← Back to All Games</a>
+
+        <div class="case-header-top">
+          <div>
+            <span class="tag is-accent">Category · Year · Status</span>
+            <h1 class="case-title">Game Project Title</h1>
+            <p class="case-tagline">
+              Concise 1–2 line summary framing the player experience, technical challenge, and your exact contribution.
+            </p>
+          </div>
+          <div class="case-ctas">
+            <a href="#" class="btn btn-accent">Play on itch.io ↗</a>
+            <a href="#" class="btn btn-secondary">Source Code ↗</a>
+            <a href="#" class="btn btn-secondary">Trailer ↗</a>
+          </div>
+        </div>
+
+        <div class="case-cover">
+          <div class="ph">
+            <div>
+              <span class="ph-label">Hero Trailer / Playable WebGL / Key Art · 16:9</span>
+              <span class="ph-sub">Supports YouTube embed, itch.io iframe, looping video, or hero GIF</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Specs Strip -->
+        <div class="specs-bar">
+          <div class="spec-cell">
+            <div class="spec-key">Role</div>
+            <div class="spec-val">Lead Designer &amp; Dev</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-key">Engine</div>
+            <div class="spec-val">Unity / UE / Custom</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-key">Team Size</div>
+            <div class="spec-val">Solo / X People</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-key">Timeline</div>
+            <div class="spec-val">X Weeks / Months</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-key">Platform</div>
+            <div class="spec-val">PC / Mobile / Web</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky 3-Tab Hybrid Switcher: Game Design | Systems & Code | Devlog (optional) -->
+    <div class="case-tabs-wrap">
+      <div class="container case-tabs-inner">
+        <div class="case-tab-bar" role="tablist" aria-label="Case study views">
+          <button class="case-tab-btn is-active" data-case-tab="design" type="button" role="tab">Game Design</button>
+          <button class="case-tab-btn" data-case-tab="systems" type="button" role="tab">Systems &amp; Code</button>
+          <button class="case-tab-btn" data-case-tab="devlog" type="button" role="tab">Devlog</button>
+        </div>
+        <div class="case-mode-hint">
+          <span>Each game picks its mode in Editor (unused tabs auto-hide).</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 1: GAME DESIGN                                                 -->
+    <!-- ================================================================== -->
+    <div class="case-tab-panel is-active" data-case-panel="design">
+      <div class="container case-layout">
+        <aside class="case-toc" aria-label="Design sections">
+          <div class="toc-heading">Game Design</div>
+          <a href="#overview" class="toc-link is-active">Overview &amp; Loop</a>
+          <a href="#pillars" class="toc-link">Design Pillars</a>
+          <a href="#decisions" class="toc-link">Design Decisions</a>
+          <a href="#gallery" class="toc-link">Media Gallery</a>
+          <a href="#postmortem" class="toc-link">Postmortem</a>
+        </aside>
+
+        <div class="case-blocks">
+          <section id="overview" class="block-section">
+            <div class="block-eyebrow">Block Type · Overview</div>
+            <h2 class="block-title">The Pitch &amp; Core Loop</h2>
+            <p class="block-prose">
+              Rich prose block explaining what the game is, who it was made for, and what inspired
+              the concept. Everything here is edited with structured blocks in your own Editor.
+            </p>
+            <div class="loop-strip">
+              <div class="loop-step">
+                <div class="loop-num">01 / INPUT</div>
+                <h4>Observe</h4>
+                <p>Step description placeholder.</p>
+              </div>
+              <div class="loop-step">
+                <div class="loop-num">02 / ACTION</div>
+                <h4>Act / Solve</h4>
+                <p>Step description placeholder.</p>
+              </div>
+              <div class="loop-step">
+                <div class="loop-num">03 / FEEDBACK</div>
+                <h4>React</h4>
+                <p>Juice, audio &amp; state change.</p>
+              </div>
+              <div class="loop-step">
+                <div class="loop-num">04 / REWARD</div>
+                <h4>Progress</h4>
+                <p>Unlock / escalate difficulty.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="pillars" class="block-section">
+            <div class="block-eyebrow">Block Type · Design Pillars</div>
+            <h2 class="block-title">Rules Every Decision Served</h2>
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <h4>Pillar 01 Title</h4>
+                <p>Short rule explaining the intended player emotion or mechanic constraint.</p>
+              </div>
+              <div class="pillar-card">
+                <h4>Pillar 02 Title</h4>
+                <p>Short rule guiding art, UI clarity, audio, or onboarding choices.</p>
+              </div>
+              <div class="pillar-card">
+                <h4>Pillar 03 Title</h4>
+                <p>Short rule clarifying scope or what intentionally got cut.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="decisions" class="block-section">
+            <div class="block-eyebrow">Block Type · Design Decision</div>
+            <h2 class="block-title">Key Design Decisions</h2>
+            <div class="decision-card">
+              <div class="decision-header">
+                <h4>Decision #1 — Short Headline Placeholder</h4>
+                <span class="tag is-accent">Gameplay / Balance / UX</span>
+              </div>
+              <div class="decision-grid">
+                <div class="decision-cell">
+                  <div class="decision-cell-label">Problem</div>
+                  <p>What broke in playtesting, felt confusing, or threatened the core fantasy?</p>
+                </div>
+                <div class="decision-cell">
+                  <div class="decision-cell-label">Options Considered</div>
+                  <p>Alternative A vs Alternative B — what approaches were weighed and rejected?</p>
+                </div>
+                <div class="decision-cell">
+                  <div class="decision-cell-label">Final Decision</div>
+                  <p>What you built instead and why it aligned best with the design pillars.</p>
+                </div>
+                <div class="decision-cell">
+                  <div class="decision-cell-label">Result / Impact</div>
+                  <p>How players responded or how pacing/clarity improved afterward.</p>
+                </div>
+              </div>
+              <div class="decision-compare">
+                <div class="ph">
+                  <div>
+                    <span class="ph-label">Before · GIF / Sketch</span>
+                    <span class="ph-sub">Earlier prototype or wireframe</span>
+                  </div>
+                </div>
+                <div class="ph">
+                  <div>
+                    <span class="ph-label">After · GIF / Final</span>
+                    <span class="ph-sub">Updated mechanic or layout</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="gallery" class="block-section">
+            <div class="block-eyebrow">Block Type · Media Gallery</div>
+            <h2 class="block-title">Gallery &amp; Process Shots</h2>
+            <div class="gallery-wide">
+              <div class="ph">
+                <div>
+                  <span class="ph-label">Full-Width GIF / Screenshot · 16:9</span>
+                  <span class="ph-sub">Optional caption underneath</span>
+                </div>
+              </div>
+            </div>
+            <div class="gallery-pair">
+              <div class="ph"><span class="ph-label">Side-by-Side A · 4:3</span></div>
+              <div class="ph"><span class="ph-label">Side-by-Side B · 4:3</span></div>
+            </div>
+          </section>
+
+          <section id="postmortem" class="block-section">
+            <div class="block-eyebrow">Block Type · Postmortem</div>
+            <h2 class="block-title">Reflections &amp; Lessons Learned</h2>
+            <div class="postmortem-grid">
+              <div class="pm-card">
+                <h4>What Went Well</h4>
+                <ul>
+                  <li>Key strength or win placeholder.</li>
+                  <li>Production or design insight placeholder.</li>
+                  <li>Player feedback highlight placeholder.</li>
+                </ul>
+              </div>
+              <div class="pm-card">
+                <h4>What I’d Do Differently</h4>
+                <ul>
+                  <li>Honest scope or iteration lesson placeholder.</li>
+                  <li>Process improvement placeholder.</li>
+                  <li>Next step if continuing the project.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 2: SYSTEMS & CODE (Replaces external GitHub README write-ups!) -->
+    <!-- ================================================================== -->
+    <div class="case-tab-panel" data-case-panel="systems">
+      <div class="container case-layout">
+        <aside class="case-toc" aria-label="Systems sections">
+          <div class="toc-heading">Systems &amp; Code</div>
+          <a href="#sys-metrics" class="toc-link is-active">Key Metrics</a>
+          <a href="#sys-features" class="toc-link">System Cards</a>
+          <a href="#sys-flow" class="toc-link">State Flow</a>
+          <a href="#sys-decision" class="toc-link">Eng. Decisions</a>
+          <a href="#sys-code" class="toc-link">Code Walkthrough</a>
+        </aside>
+
+        <div class="case-blocks">
+          <section id="sys-metrics" class="block-section">
+            <div class="block-eyebrow">Block Type · Tech Metrics Strip</div>
+            <h2 class="block-title">Technical Highlights</h2>
+            <p class="block-prose">
+              Lives right inside your portfolio instead of a GitHub README—easy to edit with blocks
+              and link directly with <code>?tab=systems</code> when applying to programming roles.
+            </p>
+            <div class="metrics-strip">
+              <div class="metric-card">
+                <div class="metric-val">60 FPS</div>
+                <div class="metric-label">Target Frame Rate</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-val">0 Desync</div>
+                <div class="metric-label">Deterministic Metric</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-val">X Scripts</div>
+                <div class="metric-label">Core Architecture</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-val">X Days</div>
+                <div class="metric-label">Build Time</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="sys-features" class="block-section">
+            <div class="block-eyebrow">Block Type · System Feature Card</div>
+            <h2 class="block-title">Systems Built</h2>
+            <div class="system-card">
+              <div class="system-card-media">
+                <div class="ph">
+                  <div>
+                    <span class="ph-label">Isolated Mechanic GIF</span>
+                    <span class="ph-sub">1 system shown cleanly in motion</span>
+                  </div>
+                </div>
+              </div>
+              <div class="system-card-body">
+                <span class="tag is-accent" style="align-self:flex-start;">System #1 · Core Logic</span>
+                <h4>System Name Placeholder</h4>
+                <p>
+                  Concise explanation of what the system does, how other systems talk to it, and why
+                  it was built modularly.
+                </p>
+                <div class="card-tags">
+                  <span class="tag">ScriptName.cs</span>
+                  <span class="tag">ScriptableObject</span>
+                  <span class="tag">Event-Driven</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="system-card">
+              <div class="system-card-media">
+                <div class="ph">
+                  <div>
+                    <span class="ph-label">Isolated Mechanic GIF</span>
+                    <span class="ph-sub">AI / pooling / shader / tool preview</span>
+                  </div>
+                </div>
+              </div>
+              <div class="system-card-body">
+                <span class="tag is-accent" style="align-self:flex-start;">System #2 · Optimization</span>
+                <h4>Second System Name Placeholder</h4>
+                <p>
+                  Short explanation of performance, tooling, or reusability win—e.g. object pooling,
+                  state-driven AI, or custom Inspector utility.
+                </p>
+                <div class="card-tags">
+                  <span class="tag">PoolManager.cs</span>
+                  <span class="tag">Zero GC</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="sys-flow" class="block-section">
+            <div class="block-eyebrow">Block Type · Flow / State Machine</div>
+            <h2 class="block-title">Architecture &amp; State Flow</h2>
+            <p class="block-prose">
+              Type simple node steps directly in your editor for instant flow chains, or drop an
+              exported diagram image below it.
+            </p>
+            <div class="flow-chain">
+              <div class="flow-node">Idle / Patrol</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node is-highlight">Player Detected</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node">Chase</div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node is-highlight">Attack / Cooldown</div>
+              <span class="flow-arrow">↺</span>
+            </div>
+            <div class="gallery-wide" style="margin-top:14px;">
+              <div class="ph" style="aspect-ratio:16/7;">
+                <div>
+                  <span class="ph-label">Optional Architecture Diagram · 16:7</span>
+                  <span class="ph-sub">UML, node graph, or annotated Unity Inspector shot</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="sys-decision" class="block-section">
+            <div class="block-eyebrow">Block Type · Engineering Decision</div>
+            <h2 class="block-title">Technical Trade-Offs</h2>
+            <div class="decision-card">
+              <div class="decision-header">
+                <h4>Eng. Decision #1 — Short Headline Placeholder</h4>
+                <span class="tag is-accent">Architecture / Perf</span>
+              </div>
+              <div class="decision-grid">
+                <div class="decision-cell">
+                  <div class="decision-cell-label">Constraint / Bug</div>
+                  <p>What technical limitation, bottleneck, or inconsistency appeared?</p>
+                </div>
+                <div class="decision-cell">
+                  <div class="decision-cell-label">First Approach (Rejected)</div>
+                  <p>Naive solution tried first and the exact reason it didn't scale or hold up.</p>
+                </div>
+                <div class="decision-cell">
+                  <div class="decision-cell-label">Final Architecture</div>
+                  <p>Clean pattern or custom algorithm chosen instead.</p>
+                </div>
+                <div class="decision-cell">
+                  <div class="decision-cell-label">Measured Result</div>
+                  <p>Consistency, FPS gain, memory drop, or build-speed win.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="sys-code" class="block-section">
+            <div class="block-eyebrow">Block Type · Annotated Code Walkthrough</div>
+            <h2 class="block-title">Code Snippet Highlights</h2>
+            <div class="tech-panel">
+              <details class="code-details" open>
+                <summary>
+                  <span>ExampleSystem.cs — Core Simulation Loop</span>
+                  <span>Toggle ▾</span>
+                </summary>
+                <pre>// Paste real C# / C++ / Java code right inside the Editor
+public sealed class ExampleSystem
+{
+    public void Tick(float fixedDt, int seed)
+    {
+        // Deterministic, allocation-free step placeholder
+    }
+}</pre>
+              </details>
+              <div class="code-why-note">
+                <strong>Why it’s written this way:</strong> Short 1–2 sentence annotation explaining
+                the design choice behind the snippet (e.g., decoupling logic from MonoBehaviour so
+                it can be tested or replayed deterministically).
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TAB 3: DEVLOG (Optional per game)                                  -->
+    <!-- ================================================================== -->
+    <div class="case-tab-panel" data-case-panel="devlog">
+      <div class="container case-layout" style="grid-template-columns:minmax(0, 820px);">
+        <div class="case-blocks">
+          <div id="devlogWrap" class="devlog-wrap">
+            <div class="devlog-top-row">
+              <div>
+                <div class="block-eyebrow">Optional Tab · Per-Game Devlog</div>
+                <h2 class="block-title" style="margin-bottom:4px;">Development Log</h2>
+                <p style="font-size:13.5px;">Hidden automatically for any game where you don't enable devlogs.</p>
+              </div>
+              <button id="toggleDevlogDemo" class="devlog-toggle-pill" type="button">
+                Preview State: Enabled (click to hide)
+              </button>
+            </div>
+
+            <div class="devlog-list">
+              <article class="devlog-entry">
+                <div class="devlog-date">Entry #02 · Date Placeholder</div>
+                <h4>Devlog Entry Title Placeholder</h4>
+                <p>Short update on a mechanic breakthrough, shader tweak, or playtest note with optional GIF block.</p>
+              </article>
+              <article class="devlog-entry">
+                <div class="devlog-date">Entry #01 · Date Placeholder</div>
+                <h4>Kickoff &amp; First Greybox</h4>
+                <p>Initial prototype notes, what felt fun right away, and next sprint goals.</p>
+              </article>
+            </div>
+
+            <div class="devlog-empty-state">
+              Devlog is disabled for this game in the Editor — this entire tab will be hidden on the live page.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Previous / Next Game Navigation -->
+    <div class="container">
+      <nav class="next-prev" aria-label="Adjacent games">
+        <a href="game.html" class="np-card">
+          <div class="np-label">← Previous Game</div>
+          <div class="np-title">Previous Project Title</div>
+        </a>
+        <a href="game.html" class="np-card is-next">
+          <div class="np-label">Next Game →</div>
+          <div class="np-title">Next Project Title</div>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Prototype Bar: test Hybrid Mode + Paper/Dark background -->
+  <aside class="proto-bar" aria-label="Prototype review controls">
+    <span class="proto-label">Mode</span>
+    <button class="proto-btn is-active" data-demo-mode="both" type="button">Both</button>
+    <button class="proto-btn" data-demo-mode="design" type="button">Design Only</button>
+    <button class="proto-btn" data-demo-mode="systems" type="button">Systems Only</button>
+    <span class="proto-sep"></span>
+    <span class="proto-label">Bg</span>
+    <button class="proto-btn is-active" data-set-theme="paper" type="button">Paper</button>
+    <button class="proto-btn" data-set-theme="dark" type="button">Dark</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

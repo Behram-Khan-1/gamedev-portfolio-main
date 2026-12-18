@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No-Code Editor Mockup — Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner" style="width:calc(100% - 36px); max-width:none;">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">ED</span>
+        <span>Portfolio Studio <span style="color:var(--ink-muted);font-weight:500;">(Mockup)</span></span>
+      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="edTogglePreview" class="btn btn-secondary btn-sm" type="button">Hide Preview</button>
+        <a href="game.html" class="btn btn-secondary btn-sm">Open Game Page ↗</a>
+        <button id="edSaveBtn" class="btn btn-primary btn-sm" type="button">Save Changes</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="editorShell" class="editor-shell">
+    <!-- Left Rail -->
+    <aside class="editor-sidebar">
+      <div>
+        <div class="editor-group-label">Sections</div>
+        <button class="editor-nav-item is-active" data-ed-tab="game" type="button">Game Page Builder</button>
+        <button class="editor-nav-item" data-ed-tab="journal" type="button">Journal &amp; Startup</button>
+        <button class="editor-nav-item" data-ed-tab="site" type="button">Site &amp; Hero Mascot</button>
+        <button class="editor-nav-item" data-ed-tab="about" type="button">About &amp; Resume</button>
+      </div>
+
+      <div>
+        <div class="editor-group-label" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>Games (Order)</span>
+          <span style="cursor:pointer;">+ New</span>
+        </div>
+        <div class="editor-game-row is-selected" data-name="Featured Project">
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="editor-dot" style="background:#2b6b59;"></span>
+            <span>Featured Project</span>
+          </span>
+          <span class="mono" style="font-size:10px;color:var(--ink-muted);">≡</span>
+        </div>
+        <div class="editor-game-row" data-name="System Prototype">
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="editor-dot" style="background:#2f5c7a;"></span>
+            <span>System Prototype</span>
+          </span>
+          <span class="mono" style="font-size:10px;color:var(--ink-muted);">≡</span>
+        </div>
+        <div class="editor-game-row" data-name="Game Jam Entry">
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="editor-dot" style="background:#b33f5a;"></span>
+            <span>Game Jam Entry</span>
+          </span>
+          <span class="mono" style="font-size:10px;color:var(--ink-muted);">≡</span>
+        </div>
+        <div class="editor-game-row" data-name="Interactive App">
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="editor-dot" style="background:#624f82;"></span>
+            <span>Interactive App</span>
+          </span>
+          <span class="mono" style="font-size:10px;color:var(--ink-muted);">≡</span>
+        </div>
+      </div>
+
+      <div style="margin-top:auto;padding:12px;border:1px dashed var(--line);border-radius:8px;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">
+        Dev-only: hidden automatically on GitHub / live builds (<code>import.meta.env.DEV</code>). Locally, Save writes JSON + media straight into your repo.
+      </div>
+    </aside>
+
+    <!-- Center Editor Panel -->
+    <main class="editor-main">
+      <!-- Panel 1: Game Page Builder -->
+      <div data-ed-panel="game">
+        <div class="editor-topbar">
+          <div>
+            <div class="section-kicker" style="margin-bottom:4px;">Editing Game</div>
+            <h1 style="font-size:24px;">Game Metadata &amp; Blocks</h1>
+          </div>
+          <span class="tag">/games/untitled-game</span>
+        </div>
+
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h4>Basics &amp; Theme</h4>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="edTitle">Game Title</label>
+              <input id="edTitle" type="text" value="Untitled Game Project" />
+            </div>
+            <div class="field">
+              <label for="edEngine">Engine</label>
+              <input id="edEngine" type="text" value="Unity" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="edTagline">1-Line Design Hook</label>
+            <textarea id="edTagline" rows="2">One-line hook explaining what makes the game fun or technically interesting.</textarea>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="edRole">Your Role</label>
+              <input id="edRole" type="text" value="Lead Designer & Dev" />
+            </div>
+            <div class="field">
+              <label>Game Accent Color</label>
+              <div class="swatch-row">
+                <button class="swatch is-active" data-color="#2b6b59" style="background:#2b6b59;" type="button" aria-label="Forest"></button>
+                <button class="swatch" data-color="#2f5c7a" style="background:#2f5c7a;" type="button" aria-label="Slate Blue"></button>
+                <button class="swatch" data-color="#b33f5a" style="background:#b33f5a;" type="button" aria-label="Berry"></button>
+                <button class="swatch" data-color="#b36b22" style="background:#b36b22;" type="button" aria-label="Ochre"></button>
+                <button class="swatch" data-color="#624f82" style="background:#624f82;" type="button" aria-label="Plum"></button>
+                <button class="swatch" data-color="#c84b31" style="background:#c84b31;" type="button" aria-label="Coral"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:8px;">
+            <label>Cover GIF / Image Drop Zone</label>
+            <div class="ph" style="padding:18px;">
+              <div>
+                <span class="ph-label">Drop Cover Image or GIF Here</span>
+                <span class="ph-sub">Auto-saves into public/media/ in the real app</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h4>Page Mode &amp; Optional Devlog</h4>
+          </div>
+          <div class="field">
+            <label for="edPageMode">Game Page Layout Mode</label>
+            <select id="edPageMode">
+              <option value="both">Both Tabs — Game Design | Systems &amp; Code</option>
+              <option value="design">Design Only (hides Systems &amp; Code tab)</option>
+              <option value="systems">Systems &amp; Code Only (hides Design tab)</option>
+            </select>
+          </div>
+          <label class="switch-row" style="cursor:pointer;margin-top:10px;">
+            <span>
+              <strong>Show Devlog Tab on this game page</strong>
+              <small>Hidden by default. Turn on only for games where you write devlog entries.</small>
+            </span>
+            <input id="edDevlog" type="checkbox" style="width:18px;height:18px;accent-color:var(--ink);" />
+          </label>
+        </div>
+
+        <div class="editor-card">
+          <div class="editor-card-head">
+            <h4>Case-Study Blocks (Reorder or Remove)</h4>
+          </div>
+          <div id="edBlockList"></div>
+
+          <div style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);">
+            <div class="editor-group-label" style="padding:0;margin-bottom:8px;">+ Add Design Block</div>
+            <div class="add-block-bar">
+              <button class="btn btn-secondary btn-sm" data-add-block="Text|Prose & Heading Section" type="button">+ Text</button>
+              <button class="btn btn-secondary btn-sm" data-add-block="Decision|Problem → Options → Result" type="button">+ Design Decision</button>
+              <button class="btn btn-secondary btn-sm" data-add-block="Media|GIF / Screenshot Gallery" type="button">+ Media Gallery</button>
+              <button class="btn btn-secondary btn-sm" data-add-block="Embed|YouTube / itch.io Player" type="button">+ Video / Playable</button>
+            </div>
+            <div class="editor-group-label" style="padding:0;margin:12px 0 8px;">+ Add Systems &amp; Code Block</div>
+            <div class="add-block-bar">
+              <button class="btn btn-secondary btn-sm" data-add-block="System|Isolated GIF + Key Scripts" type="button">+ System Card</button>
+              <button class="btn btn-secondary btn-sm" data-add-block="Flow|State Machine / Node Chain" type="button">+ State Flow</button>
+              <button class="btn btn-secondary btn-sm" data-add-block="EngDec|Constraint → Fix → Metric" type="button">+ Eng. Decision</button>
+              <button class="btn btn-secondary btn-sm" data-add-block="Code|Annotated Code Walkthrough" type="button">+ Code Snippet</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Journal & Startup Updates -->
+      <div data-ed-panel="journal" style="display:none;">
+        <div class="editor-topbar">
+          <div>
+            <div class="section-kicker" style="margin-bottom:4px;">Personal &amp; Startup</div>
+            <h1 style="font-size:24px;">Journal Posts</h1>
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button">+ New Post</button>
+        </div>
+        <div class="editor-card">
+          <div class="editor-card-head"><h4>Startup Banner (shown on Home &amp; Journal)</h4></div>
+          <div class="field-grid">
+            <div class="field">
+              <label>Startup Name</label>
+              <input type="text" value="Your Startup Name" />
+            </div>
+            <div class="field">
+              <label>Website URL</label>
+              <input type="text" value="https://yourstartup.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Short 1–2 Line Summary</label>
+            <textarea rows="2">Short description shown on the main page banner and top of Journal.</textarea>
+          </div>
+        </div>
+        <div class="editor-card">
+          <div class="editor-card-head"><h4>Post Composer (Uses Same Block Stack)</h4></div>
+          <div class="field">
+            <label>Post Title</label>
+            <input type="text" value="Startup Update #01" />
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label>Category</label>
+              <select>
+                <option>Startup</option>
+                <option>Life Update</option>
+                <option>Blog</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Card Style</label>
+              <select>
+                <option>Image Overlay (dark scrim + bottom text)</option>
+                <option>Clean Paper Card (no image)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Optional Card Cover Image</label>
+            <div class="ph" style="padding:14px;">
+              <div>
+                <span class="ph-label">Drop Card Image Here</span>
+                <span class="ph-sub">Used when Card Style is “Image Overlay”</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:13px;color:var(--ink-muted);">Supports Prose, Photo/GIF, Milestone Stats, Quote Callout, and Link CTA blocks.</p>
+        </div>
+      </div>
+
+      <!-- Panel 2: Site & Hero Mascot -->
+      <div data-ed-panel="site" style="display:none;">
+        <div class="editor-topbar">
+          <div>
+            <div class="section-kicker" style="margin-bottom:4px;">Global Settings</div>
+            <h1 style="font-size:24px;">Site &amp; Hero Mascot</h1>
+          </div>
+        </div>
+        <div class="editor-card">
+          <div class="editor-card-head"><h4>Background Texture</h4></div>
+          <div class="ph" style="padding:18px;">
+            <div>
+              <span class="ph-label">Upload Flattened Wrinkled Paper Scan</span>
+              <span class="ph-sub">Uses procedural CSS paper creases until you upload your own photo</span>
+            </div>
+          </div>
+        </div>
+        <div class="editor-card">
+          <div class="editor-card-head"><h4>Hero Character (Paper → AI PNGs)</h4></div>
+          <div class="field-grid">
+            <div class="ph" style="padding:20px;">
+              <div>
+                <span class="ph-label">Idle Pose PNG</span>
+                <span class="ph-sub">Transparent background</span>
+              </div>
+            </div>
+            <div class="ph" style="padding:20px;">
+              <div>
+                <span class="ph-label">Clicked / Alt Pose PNG</span>
+                <span class="ph-sub">Optional swap on bounce</span>
+              </div>
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label>Speech Bubble Lines (one per line)</label>
+            <textarea rows="3">boop!
+ask me about my state machines.
+check out the featured game below.</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: About & Resume -->
+      <div data-ed-panel="about" style="display:none;">
+        <div class="editor-topbar">
+          <div>
+            <div class="section-kicker" style="margin-bottom:4px;">Profile</div>
+            <h1 style="font-size:24px;">About &amp; Resume</h1>
+          </div>
+        </div>
+        <div class="editor-card">
+          <div class="field">
+            <label>Bio Paragraphs</label>
+            <textarea rows="4">Placeholder bio content edited directly here without touching Vue or TypeScript files.</textarea>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label>Email</label>
+              <input type="text" value="you@example.com" />
+            </div>
+            <div class="field">
+              <label>Resume PDF</label>
+              <input type="text" value="/uploads/resume.pdf" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Live Preview Pane -->
+    <aside class="editor-preview">
+      <div class="editor-group-label" style="padding:0;margin-bottom:10px;">Live Structure Preview</div>
+      <div class="preview-frame">
+        <div class="preview-chrome">
+          <span class="preview-dot"></span>
+          <span class="preview-dot"></span>
+          <span class="preview-dot"></span>
+          <span style="margin-left:6px;">yoursite.com/games/preview</span>
+        </div>
+        <div style="height:5px;background:#2b6b59;" id="pvStrip"></div>
+        <div class="preview-body">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <span class="tag" id="pvEngine">Unity</span>
+            <span class="tag" id="pvRole">Lead Designer &amp; Dev</span>
+            <span class="tag" id="pvDevlogBadge">Devlog Section: Hidden</span>
+          </div>
+          <h3 id="pvTitle" style="font-size:21px;margin-bottom:6px;">Untitled Game Project</h3>
+          <p id="pvTagline" style="font-size:13px;line-height:1.5;margin-bottom:14px;">
+            One-line hook explaining what makes the game fun or technically interesting.
+          </p>
+          <div class="ph" style="aspect-ratio:16/9;margin-bottom:14px;">
+            <span class="ph-label">Cover / Trailer Slot</span>
+          </div>
+          <div class="editor-group-label" style="padding:0;margin-bottom:8px;">Page Block Stack</div>
+          <div id="pvBlocks" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

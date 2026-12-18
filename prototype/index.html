@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Prototype — Home (Empty Placeholders)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation (No Devlog tab on main page — devlogs live optionally inside each game) -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">BK</span>
+        <span>Your Name</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#games" class="nav-link is-active">Games</a>
+        <a href="journal.html" class="nav-link">Journal</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#about" class="nav-link">Resume</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="editor.html" class="nav-link is-editor">Editor ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section: toggle between Split & Centered Poster using bottom-right bar -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="dot"></span>
+            Game Designer &amp; Developer · Status Placeholder
+          </span>
+          <h1 class="hero-title">
+            I design &amp; build<br />
+            <span class="underline-ink">playful systems</span><br />
+            and odd worlds.
+          </h1>
+          <p class="hero-sub">
+            Short 1–2 line positioning statement placeholder describing your focus on
+            game design, Unity/engine systems, and the kinds of experiences you craft.
+          </p>
+          <div class="hero-actions">
+            <a href="#games" class="btn btn-primary">Explore Games ↓</a>
+            <a href="#about" class="btn btn-secondary">About &amp; Resume</a>
+          </div>
+          <div class="hero-meta-links">
+            <a href="#contact">itch.io</a>
+            <a href="#contact">GitHub</a>
+            <a href="#contact">LinkedIn</a>
+            <a href="javascript:void(0)" data-copy="you@example.com">you@example.com</a>
+          </div>
+        </div>
+
+        <!-- Frameless Hero Art Stage (No box / no borders — sits right on the paper!) -->
+        <div id="mascotStage" class="mascot-stage" role="button" tabindex="0" aria-label="Interactive hero mascot placeholder. Click to bounce.">
+          <button id="sfxToggle" class="sfx-toggle" type="button">SFX: OFF</button>
+
+          <div id="speechBubble" class="speech-bubble">
+            honk! (click me)
+          </div>
+
+          <span class="doodle-slot d1" aria-hidden="true">✦</span>
+          <span class="doodle-slot d2" aria-hidden="true">✧</span>
+          <span class="doodle-slot d3" aria-hidden="true">•</span>
+
+          <div id="mascotRig" class="mascot-rig gandhara-rig" style="width:auto;height:auto;">
+            <svg class="gandhara-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated Gandhara-stylized goose mascot">
+              <defs>
+                <linearGradient id="gStone" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f2ece0"/>
+                  <stop offset="65%" stop-color="#d8d0c0"/>
+                  <stop offset="100%" stop-color="#b8afa0"/>
+                </linearGradient>
+                <linearGradient id="gStoneDark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#cbc3b4"/>
+                  <stop offset="100%" stop-color="#9e9586"/>
+                </linearGradient>
+                <linearGradient id="gRobe" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#efe3c9"/>
+                  <stop offset="55%" stop-color="#d7c299"/>
+                  <stop offset="100%" stop-color="#bda272"/>
+                </linearGradient>
+                <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e3be68"/>
+                  <stop offset="100%" stop-color="#b88935"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Layer 1: Slowly Rotating Ornate Gandhara Lotus Halo -->
+              <g class="g-halo-wrap">
+                <g class="g-halo-spin">
+                  <circle cx="176" cy="92" r="62" fill="#fbf7ee" fill-opacity="0.72" stroke="#171614" stroke-width="2.4"/>
+                  <circle cx="176" cy="92" r="56" stroke="url(#gGold)" stroke-width="5"/>
+                  <circle cx="176" cy="92" r="52" stroke="#171614" stroke-width="1.6"/>
+                  <circle cx="176" cy="92" r="38" fill="#fdfaf2" stroke="#171614" stroke-width="1.8"/>
+                  <!-- 12 carved radial spokes -->
+                  <g stroke="#171614" stroke-width="1.2" opacity="0.65">
+                    <line x1="176" y1="54" x2="176" y2="130"/>
+                    <line x1="138" y1="92" x2="214" y2="92"/>
+                    <line x1="149" y1="65" x2="203" y2="119"/>
+                    <line x1="203" y1="65" x2="149" y2="119"/>
+                    <line x1="157" y1="59" x2="195" y2="125"/>
+                    <line x1="195" y1="59" x2="157" y2="125"/>
+                    <line x1="143" y1="73" x2="209" y2="111"/>
+                    <line x1="209" y1="73" x2="143" y2="111"/>
+                  </g>
+                  <!-- 12 lotus petals around halo rim -->
+                  <g fill="url(#gGold)" stroke="#171614" stroke-width="1.4">
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(30 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(60 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(90 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(120 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(150 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(180 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(210 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(240 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(270 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(300 176 92)"/>
+                    <ellipse cx="176" cy="47" rx="5.5" ry="7.5" transform="rotate(330 176 92)"/>
+                  </g>
+                  <circle cx="176" cy="92" r="14" fill="#c84b31" fill-opacity="0.16" stroke="#c84b31" stroke-width="1.4" stroke-dasharray="3 2"/>
+                </g>
+              </g>
+
+              <!-- Layer 2: Soft Ground Shadow + Carved Lotus Pedestal -->
+              <ellipse cx="178" cy="318" rx="92" ry="12" fill="rgba(23,22,20,0.12)"/>
+              <g class="g-pedestal">
+                <path d="M214 313C214 300 220 292 228 290H278C286 292 292 300 292 313C292 318 214 318 214 313Z" fill="url(#gStoneDark)" stroke="#171614" stroke-width="2.2"/>
+                <!-- Lotus petals on pedestal -->
+                <path d="M220 311C222 298 232 296 235 311M235 311C238 296 248 296 251 311M251 311C254 296 264 296 267 311M267 311C270 296 280 298 284 311" fill="url(#gStone)" stroke="#171614" stroke-width="1.6"/>
+                <ellipse cx="253" cy="289" rx="29" ry="7" fill="url(#gStone)" stroke="#171614" stroke-width="2"/>
+                <ellipse cx="253" cy="288" rx="21" ry="4" fill="#e6dfd1" stroke="#171614" stroke-width="1.1"/>
+              </g>
+
+              <!-- Layer 3: Back Standing Leg -->
+              <g class="g-leg-back">
+                <path d="M162 266L158 308" stroke="#171614" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M162 266L158 308" stroke="#c7b28f" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M158 307L140 313C146 317 156 316 164 313L184 315C180 309 170 307 158 307Z" fill="#c7b28f" stroke="#171614" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Layer 4: Front Tapping Leg on Lotus Pedestal -->
+              <g class="g-leg-front">
+                <path d="M204 264C212 276 226 280 241 284" stroke="#171614" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M204 264C212 276 226 280 241 284" stroke="#d4be96" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M238 283L254 281C263 282 268 286 266 290C256 291 245 290 236 287Z" fill="#d4be96" stroke="#171614" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Layer 5: Articulated Breathing Body + Tail + Drapery + Neck/Head -->
+              <g class="g-body-breathe">
+                <!-- Tail feathers (gentle wag) -->
+                <g class="g-tail">
+                  <path d="M108 214L72 184C72 198 78 212 90 222L74 224C84 236 98 242 114 242Z" fill="url(#gStone)" stroke="#171614" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M100 218L81 200M104 228L85 225" stroke="#171614" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+                </g>
+
+                <!-- Main sculpted goose torso -->
+                <path d="M102 222C102 186 134 166 178 164C214 162 246 184 248 220C250 256 220 278 176 278C130 278 102 256 102 222Z" fill="url(#gStone)" stroke="#171614" stroke-width="2.6"/>
+
+                <!-- Neck base flowing into head (animated tilt!) -->
+                <g class="g-neck-head">
+                  <!-- Sculpted S-curve neck -->
+                  <path d="M196 178C186 156 168 134 168 106C168 82 186 68 206 72C222 76 226 92 218 106C208 122 214 148 232 182Z" fill="url(#gStone)" stroke="#171614" stroke-width="2.5" stroke-linejoin="round"/>
+                  <!-- Neck shadow crosshatch line -->
+                  <path d="M180 118C182 138 194 156 206 172" stroke="#8a8172" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+
+                  <!-- Beak (upper + lower pivot separately for HONK!) -->
+                  <g class="g-beak-bottom">
+                    <path d="M214 96L247 100C246 106 234 108 214 103Z" fill="#b77b39" stroke="#171614" stroke-width="2.1" stroke-linejoin="round"/>
+                  </g>
+                  <g class="g-beak-top">
+                    <path d="M213 84C224 83 242 88 252 94C251 99 235 99 213 96Z" fill="#d99a52" stroke="#171614" stroke-width="2.2" stroke-linejoin="round"/>
+                    <ellipse cx="229" cy="90" rx="2.6" ry="1.3" fill="#171614"/>
+                  </g>
+
+                  <!-- Head dome -->
+                  <path d="M170 96C169 72 190 58 208 66C222 72 224 90 216 104C204 114 176 112 170 96Z" fill="url(#gStone)"/>
+                  <path d="M170 96C169 72 190 58 208 66C218 70 222 80 221 89" stroke="#171614" stroke-width="2.4" stroke-linecap="round"/>
+
+                  <!-- Gandhara Classical Wavy Curls + Top Plume (Ushnisha vibe) -->
+                  <g class="g-curls" fill="url(#gStoneDark)" stroke="#171614" stroke-width="1.9">
+                    <path d="M196 63C196 47 212 42 214 55C216 62 208 68 196 63Z"/>
+                    <path d="M188 64C181 56 171 62 174 71C165 73 163 85 170 90C163 95 167 107 177 106C180 96 184 82 198 76C207 72 212 68 206 62C199 60 192 61 188 64Z"/>
+                    <!-- Swirl details -->
+                    <path d="M177 73C182 70 186 75 182 80M172 88C178 85 182 91 177 96" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+                  </g>
+                  <!-- Terracotta hair jewel dot -->
+                  <circle cx="204" cy="62" r="3.8" fill="#c84b31" stroke="#171614" stroke-width="1.4"/>
+
+                  <!-- Expressive Deadpan Eye + Tracking Pupil + Blinking Eyelid -->
+                  <g>
+                    <ellipse cx="204" cy="87" rx="7.6" ry="7.2" fill="#fffdf8" stroke="#171614" stroke-width="2"/>
+                    <circle class="mascot-pupil" cx="205.5" cy="87.2" r="3.4" fill="#171614" style="transition: transform 0.08s ease-out;"/>
+                    <circle cx="207" cy="85.5" r="1.1" fill="#fff"/>
+                    <ellipse class="g-eyelid" cx="204" cy="87" rx="8.2" ry="7.8" fill="#d8d0c0" stroke="#171614" stroke-width="1.8"/>
+                  </g>
+                </g>
+
+                <!-- Swirling Asymmetric Greco-Gandharan Himation Robe -->
+                <g class="g-robe">
+                  <path d="M140 198C166 218 212 204 240 184C254 206 250 248 228 266C198 282 146 276 122 252C120 232 128 212 140 198Z" fill="url(#gRobe)" stroke="#171614" stroke-width="2.4" stroke-linejoin="round"/>
+                  <!-- Terracotta-vermilion border trim -->
+                  <path d="M124 248C152 272 206 274 236 254" fill="none" stroke="#c84b31" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M124 248C152 272 206 274 236 254" fill="none" stroke="#171614" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- Sculptural rhythmic robe folds -->
+                  <path d="M148 206C168 230 208 222 242 198M138 222C164 246 208 242 244 216M134 236C162 258 206 256 242 234" fill="none" stroke="#171614" stroke-width="1.7" stroke-linecap="round" opacity="0.72"/>
+                  <!-- Swaying hanging robe tassel -->
+                  <g class="g-tassel">
+                    <path d="M236 218C244 232 248 250 246 268L234 265C236 250 234 234 228 220Z" fill="url(#gRobe)" stroke="#171614" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="234" y1="260" x2="246" y2="262" stroke="#c84b31" stroke-width="4"/>
+                  </g>
+                </g>
+
+                <!-- Articulated Sculpted Wing (flaps gently + proudly on HONK!) -->
+                <g class="g-wing">
+                  <path d="M110 212C122 182 162 178 186 204C198 218 192 244 168 250C140 256 106 238 110 212Z" fill="url(#gStone)" stroke="#171614" stroke-width="2.4" stroke-linejoin="round"/>
+                  <!-- Layered feather scallops -->
+                  <path d="M124 206C136 196 154 198 164 210M118 220C134 212 156 214 174 224M122 234C138 228 158 230 176 238" fill="none" stroke="#171614" stroke-width="1.8" stroke-linecap="round"/>
+                  <!-- Ochre wing pin -->
+                  <circle cx="172" cy="206" r="4.8" fill="url(#gGold)" stroke="#171614" stroke-width="1.6"/>
+                </g>
+              </g>
+
+              <!-- Layer 6: Burst petals shown on click HONK -->
+              <g class="g-honk-waves" stroke="#c84b31" stroke-width="2.5" stroke-linecap="round">
+                <line x1="258" y1="84" x2="278" y2="74"/>
+                <line x1="262" y1="96" x2="286" y2="96"/>
+                <line x1="256" y1="108" x2="276" y2="118"/>
+              </g>
+            </svg>
+          </div>
+
+          <span class="mascot-caption">Live animated Gandhara Goose · SVG rig (click to honk!)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games & Systems Showcase -->
+    <section id="games" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 / Selected Work</div>
+            <h2 class="section-title">Games &amp; Systems</h2>
+            <p class="section-desc">
+              Hover cards preview looping GIFs. Click any project to open its dedicated design &amp; engineering page.
+            </p>
+          </div>
+
+          <div class="filters" role="tablist" aria-label="Filter projects">
+            <button class="filter-pill is-active" data-filter="all" type="button">All (5)</button>
+            <button class="filter-pill" data-filter="games" type="button">Games</button>
+            <button class="filter-pill" data-filter="systems" type="button">Systems &amp; Prototypes</button>
+            <button class="filter-pill" data-filter="jams" type="button">Game Jams</button>
+            <button class="filter-pill" data-filter="apps" type="button">Apps</button>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          <!-- Featured Wide Card -->
+          <article class="game-card is-featured" data-category="games" style="--game-accent:#2b6b59;">
+            <div class="card-accent-strip"></div>
+            <a href="game.html" class="card-media" aria-label="Open Featured Game Case Study">
+              <span class="gif-badge">GIF / Hover Preview</span>
+              <div class="card-quick-links">
+                <span class="icon-chip">Play ↗</span>
+                <span class="icon-chip">GitHub</span>
+              </div>
+              <div class="ph">
+                <div>
+                  <span class="ph-label">Featured Cover · 16:9</span>
+                  <span class="ph-sub">Looping gameplay GIF or hero still</span>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span>Featured Game · Year</span>
+                <span>Team Size</span>
+              </div>
+              <h3 class="card-title"><a href="game.html">Featured Project Title</a></h3>
+              <p class="card-hook">
+                One-sentence design hook explaining the core loop, player fantasy, or key problem this project solves.
+              </p>
+              <div class="card-tags">
+                <span class="tag is-accent">Engine Tag</span>
+                <span class="tag">Role Tag</span>
+                <span class="tag">Genre / Mechanic</span>
+                <span class="tag">Key System</span>
+              </div>
+              <a href="game.html" class="card-footer-link">Read Case Study <span>→</span></a>
+            </div>
+          </article>
+
+          <!-- Card 2: Systems -->
+          <article class="game-card" data-category="systems" style="--game-accent:#2f5c7a;">
+            <div class="card-accent-strip"></div>
+            <a href="game.html" class="card-media">
+              <span class="gif-badge">GIF / Hover Preview</span>
+              <div class="card-quick-links">
+                <span class="icon-chip">GitHub</span>
+              </div>
+              <div class="ph">
+                <div>
+                  <span class="ph-label">System Demo · 16:9</span>
+                  <span class="ph-sub">Simulation / algorithm GIF placeholder</span>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span>Systems &amp; Prototypes · Year</span>
+                <span>Solo / Team</span>
+              </div>
+              <h3 class="card-title"><a href="game.html">System / Prototype Title</a></h3>
+              <p class="card-hook">
+                Short hook highlighting the technical challenge, architecture decision, or custom gameplay algorithm.
+              </p>
+              <div class="card-tags">
+                <span class="tag is-accent">Engine</span>
+                <span class="tag">Algorithm</span>
+                <span class="tag">Core Systems</span>
+              </div>
+              <a href="game.html" class="card-footer-link">Read Breakdown <span>→</span></a>
+            </div>
+          </article>
+
+          <!-- Card 3: Game Jam -->
+          <article class="game-card" data-category="jams" style="--game-accent:#b33f5a;">
+            <div class="card-accent-strip"></div>
+            <a href="game.html" class="card-media">
+              <span class="gif-badge">GIF / Hover Preview</span>
+              <div class="card-quick-links">
+                <span class="icon-chip">itch.io ↗</span>
+              </div>
+              <div class="ph">
+                <div>
+                  <span class="ph-label">Jam Build · 16:9</span>
+                  <span class="ph-sub">Gameplay GIF or key art placeholder</span>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span>Game Jam · Duration</span>
+                <span>Theme</span>
+              </div>
+              <h3 class="card-title"><a href="game.html">Game Jam Entry Title</a></h3>
+              <p class="card-hook">
+                Short pitch describing the theme twist, rapid scoping decisions, and what made players laugh or stick around.
+              </p>
+              <div class="card-tags">
+                <span class="tag is-accent">Engine</span>
+                <span class="tag">Combat / Level</span>
+                <span class="tag">48–72h Jam</span>
+              </div>
+              <a href="game.html" class="card-footer-link">Read Case Study <span>→</span></a>
+            </div>
+          </article>
+
+          <!-- Card 4: Games -->
+          <article class="game-card" data-category="games" style="--game-accent:#b36b22;">
+            <div class="card-accent-strip"></div>
+            <a href="game.html" class="card-media">
+              <span class="gif-badge">Image / Video</span>
+              <div class="ph">
+                <div>
+                  <span class="ph-label">Project Cover · 16:9</span>
+                  <span class="ph-sub">Screenshot or trailer still</span>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span>Games · Year</span>
+                <span>Status</span>
+              </div>
+              <h3 class="card-title"><a href="game.html">Another Game Title</a></h3>
+              <p class="card-hook">
+                One-line hook placeholder summarizing your role, core player mechanic, and target platform.
+              </p>
+              <div class="card-tags">
+                <span class="tag is-accent">Engine</span>
+                <span class="tag">Game Design</span>
+                <span class="tag">Mobile / PC</span>
+              </div>
+              <a href="game.html" class="card-footer-link">Read Case Study <span>→</span></a>
+            </div>
+          </article>
+
+          <!-- Card 5: Apps -->
+          <article class="game-card" data-category="apps" style="--game-accent:#624f82;">
+            <div class="card-accent-strip"></div>
+            <a href="game.html" class="card-media">
+              <span class="gif-badge">Image / GIF</span>
+              <div class="ph">
+                <div>
+                  <span class="ph-label">App / Tool · 16:9</span>
+                  <span class="ph-sub">Interactive tool or simulation preview</span>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span>Apps &amp; Simulations · Year</span>
+                <span>Role</span>
+              </div>
+              <h3 class="card-title"><a href="game.html">Interactive App / Tool Title</a></h3>
+              <p class="card-hook">
+                Short description placeholder for educational simulations, AI-driven apps, or productivity tools.
+              </p>
+              <div class="card-tags">
+                <span class="tag is-accent">Engine / Stack</span>
+                <span class="tag">Simulation</span>
+                <span class="tag">UI / UX</span>
+              </div>
+              <a href="game.html" class="card-footer-link">Read Case Study <span>→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Startup & Venture Spotlight (Links directly to your startup + Journal updates) -->
+    <section id="startup" class="section">
+      <div class="container">
+        <div class="startup-banner">
+          <div class="ph startup-logo-slot">
+            <span class="ph-label" style="font-size:10px;">Logo</span>
+          </div>
+          <div class="startup-copy">
+            <span class="tag is-accent">Currently Building · Startup</span>
+            <h3>Your Startup Name Placeholder</h3>
+            <p>
+              Short 1–2 line summary of what your startup is building. Your startup’s game lives in
+              the main Games grid above; showcase your course &amp; quick links right here.
+            </p>
+            <div class="startup-subitems">
+              <a href="#" class="startup-pill">Course · Selling Now ↗</a>
+              <a href="game.html" class="startup-pill">Startup Game →</a>
+            </div>
+          </div>
+          <div class="startup-actions">
+            <a href="#" class="btn btn-primary btn-sm">Visit Startup ↗</a>
+            <a href="journal.html#startup" class="btn btn-secondary btn-sm">Startup Updates →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Craft Strip -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-portrait">
+          <div class="ph">
+            <div>
+              <span class="ph-label">Portrait / Sketch · 4:5</span>
+              <span class="ph-sub">Photo or illustrated avatar placeholder</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <div>
+            <div class="section-kicker">02 / About &amp; Craft</div>
+            <h2 class="section-title">A bit about how I work</h2>
+          </div>
+          <p>
+            Placeholder bio paragraph (2–3 concise sentences). Covers your background in game design
+            and development, your favorite genres/systems to build, and what motivates the stories
+            and mechanics you create.
+          </p>
+          <p>
+            Second short paragraph placeholder highlighting your future creative direction, team
+            experience, and how you balance player feel with clean engineering.
+          </p>
+
+          <div class="craft-cards is-two">
+            <div class="craft-card">
+              <h4>Game Design</h4>
+              <p>Core loops, pillars, level pacing, playtest iteration &amp; balance docs.</p>
+            </div>
+            <div class="craft-card">
+              <h4>Engineering</h4>
+              <p>Gameplay systems, AI state machines, deterministic logic &amp; shaders.</p>
+            </div>
+          </div>
+
+          <div class="tools-icon-section">
+            <div class="tools-icon-label">Tools &amp; Engines</div>
+            <div class="tools-icon-grid">
+              <span class="tool-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z"/><path d="M12 12L20 6.5M12 12V22M12 12L4 6.5"/></svg>
+                Unity
+              </span>
+              <span class="tool-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5V13.5C8.5 15.2 9.8 16.5 11.5 16.5C13.2 16.5 14.5 15.2 14.5 13.5V8.5"/></svg>
+                Unreal
+              </span>
+              <span class="tool-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="13" y1="5" x2="11" y2="19"/></svg>
+                C#
+              </span>
+              <span class="tool-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 11H16V15C16 18.3 13.3 21 10 21C6.7 21 4 18.3 4 15V11Z"/><path d="M16 12H18.5C19.9 12 21 13.1 21 14.5C21 15.9 19.9 17 18.5 17H16"/><path d="M8 7C8 5.5 9 5.5 9 4M12 7C12 5.5 13 5.5 13 4"/></svg>
+                Java
+              </span>
+              <span class="tool-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="13" cy="13" r="6"/><circle cx="13" cy="13" r="2"/><path d="M3 10L9 10M6 5L11 9"/></svg>
+                Blender
+              </span>
+              <span class="tool-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="7" y="3" width="5" height="6" rx="2.5"/><rect x="12" y="3" width="5" height="6" rx="2.5"/><rect x="7" y="9" width="5" height="6" rx="2.5"/><circle cx="14.5" cy="12" r="2.5"/><path d="M9.5 15H12V18.5C12 19.9 10.9 21 9.5 21C8.1 21 7 19.9 7 18.5V17.5C7 16.1 8.1 15 9.5 15Z"/></svg>
+                Figma
+              </span>
+              <span class="tool-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V13.5L8 19M12 13.5L16 19M7 11H17"/></svg>
+                Cascadeur
+              </span>
+              <span class="tool-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5V15.5M18 8.5C18 12.5 12 12 6 15.5"/></svg>
+                Git
+              </span>
+            </div>
+          </div>
+
+          <div style="margin-top:8px;">
+            <a href="#contact" class="btn btn-secondary btn-sm">Download Resume PDF ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="section-kicker">03 / Contact</div>
+          <h2 class="footer-title">Let’s build something worth playing.</h2>
+          <p>Open for roles, collaborations, or chatting about game design decisions.</p>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="btn btn-primary" data-copy="you@example.com">Copy Email</button>
+          <a href="#" class="btn btn-secondary">itch.io ↗</a>
+          <a href="#" class="btn btn-secondary">GitHub ↗</a>
+          <a href="#" class="btn btn-secondary">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Prototype Wireframe · Flattened Wrinkled Paper + Sharp Editorial Type</span>
+        <span><a href="game.html">Preview Game Page →</a> · <a href="editor.html">Preview Editor →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Prototype Switcher (for reviewing layout & theme options live) -->
+  <aside class="proto-bar" aria-label="Prototype review controls">
+    <span class="proto-label">Hero</span>
+    <button class="proto-btn is-active" data-hero-layout="split" type="button">Split</button>
+    <button class="proto-btn" data-hero-layout="poster" type="button">Poster</button>
+    <span class="proto-sep"></span>
+    <span class="proto-label">Bg</span>
+    <button class="proto-btn is-active" data-set-theme="paper" type="button">Paper</button>
+    <button class="proto-btn" data-set-theme="dark" type="button">Dark</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
