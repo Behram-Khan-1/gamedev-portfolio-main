@@ -3,23 +3,29 @@
     "id": "pathfall",
     "slug": "pathfall",
     "title": "Pathfall",
-    "tagline": "New project — details, GIFs, design decisions, and systems breakdown coming next.",
+    "tagline": "A portrait mobile real-time strategy card battler exploring one core question: how do you make drawing a unit’s exact route as strategic as choosing which card to play?",
     "category": "games",
-    "year": "2026",
-    "status": "Draft / Fill Details",
-    "company": "",
+    "year": "2025–2026",
+    "status": "Active Design Iteration",
+    "company": "Independent / Research Prototype",
     "featured": true,
     "published": true,
     "accentColor": "#2b6b59",
     "coverMedia": "",
-    "mediaKind": "image",
-    "tags": ["Unity", "Game Design", "New Project"],
+    "mediaKind": "gif",
+    "coverOrientation": "portrait",
+    "tags": [
+      "Unity",
+      "Game Design",
+      "Multiplayer (NGO)",
+      "Playtest Analytics"
+    ],
     "specs": {
-      "role": "Designer & Developer",
-      "engine": "Unity",
-      "teamSize": "TBD",
-      "timeline": "TBD",
-      "platform": "TBD"
+      "role": "Solo Designer & Developer",
+      "engine": "Unity (Portrait Mobile)",
+      "teamSize": "Solo (+ Playtesters)",
+      "timeline": "Ongoing Iteration",
+      "platform": "Android / Mobile"
     },
     "links": [],
     "pageMode": "both",
@@ -28,21 +34,311 @@
       {
         "id": "pf-overview",
         "type": "prose",
-        "eyebrow": "Overview",
-        "title": "About Pathfall",
+        "eyebrow": "01 / Overview",
+        "title": "The Concept: Turning Movement Into a Decision",
         "paragraphs": [
-          "Ready to fill in 1-by-1: pitch, core fantasy, target audience, and your exact role on Pathfall."
+          "Pathfall is a real-time multiplayer lane-battler and tower-defense game inspired by Clash Royale, Age of War, and MOBA lane structure. Players spend mana to deploy cards onto a three-lane sky-island battlefield with three Princess Towers and one King Tower — but instead of dropping units onto a fixed track, players draw the exact route each unit should travel across connecting middle lanes.",
+          "The goal was to move route selection out of passive pathfinding and make it a primary competitive decision: Do you push straight to save time, switch lanes to dodge a counter, take a longer path to empower a unit, or bait your opponent into misreading your push?"
         ]
+      },
+      {
+        "id": "pf-loop",
+        "type": "coreLoop",
+        "eyebrow": "02 / Core Loop",
+        "title": "Match Flow",
+        "steps": [
+          {
+            "num": "01 / RESOURCE",
+            "title": "Manage Mana",
+            "detail": "Build mana and weigh spending now vs. saving for a counter-push."
+          },
+          {
+            "num": "02 / INPUT",
+            "title": "Select & Draw",
+            "detail": "Drag a unit card onto a lane and smoothly draw its route across bridges."
+          },
+          {
+            "num": "03 / JOURNEY",
+            "title": "Path & Fight",
+            "detail": "Units follow custom routes, trigger path-based abilities, and clash inside aggro range."
+          },
+          {
+            "num": "04 / OBJECTIVE",
+            "title": "Break Towers",
+            "detail": "Out-read the opponent’s routes and destroy the King Tower."
+          }
+        ]
+      },
+      {
+        "id": "pf-pillars",
+        "type": "pillars",
+        "eyebrow": "03 / Evaluation Framework",
+        "title": "Four Design Principles",
+        "items": [
+          {
+            "title": "Every Route Must Be Strategic",
+            "detail": "Drawing a different path needs real gameplay trade-offs — not just a cosmetic line."
+          },
+          {
+            "title": "Every Unit Must Feel Distinct",
+            "detail": "Unit abilities should interact with turning, distance, or lane positioning — not only stats."
+          },
+          {
+            "title": "Every Deployment Costs Opportunity",
+            "detail": "Spending mana on a long setup should risk leaving you exposed to a punish."
+          },
+          {
+            "title": "Every Action Invites Counterplay",
+            "detail": "Routes should let opponents read, intercept, and punish decisions — avoiding solo optimization."
+          }
+        ]
+      },
+      {
+        "id": "b-1797626974019-mnlk",
+        "type": "slides",
+        "eyebrow": "TL;DR / Crux",
+        "title": "Quick Summary",
+        "fit": "cover",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "Slide 1 — The Concept",
+            "text": "One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic."
+          },
+          {
+            "imageUrl": "",
+            "title": "Slide 2 — Key Finding",
+            "text": "What playtesting or building this taught you."
+          },
+          {
+            "imageUrl": "",
+            "title": "Slide 3 — Tech & Result",
+            "text": "What systems you engineered and the outcome."
+          }
+        ]
+      },
+      {
+        "id": "pf-playtest-metrics",
+        "type": "metrics",
+        "eyebrow": "04 / Playtesting & Evidence",
+        "title": "Multi-Round Testing Results",
+        "description": "Instead of assuming the core gimmick worked, I ran structured playtest rounds across friends, a gaming event at UET Peshawar (where I previously taught), and the Pakistan Game Dev Discord — backed by in-game analytics.",
+        "items": [
+          {
+            "value": "40–50",
+            "label": "UET Event Playtesters"
+          },
+          {
+            "value": "13",
+            "label": "Round 2 Focused Testers"
+          },
+          {
+            "value": "5m 30s",
+            "label": "Avg Session (Discord)"
+          },
+          {
+            "value": "10m",
+            "label": "P90 Session Length"
+          }
+        ]
+      },
+      {
+        "id": "pf-playtest-arc",
+        "type": "prose",
+        "eyebrow": "Iteration History",
+        "title": "From Initial Feedback to the Analytics Surprise",
+        "paragraphs": [
+          "Round 1 testers immediately liked the tactile feel of drawing paths, but flagged pacing and game-feel issues: matches felt too fast and casual to think strategically, tower destruction lacked audio/impact, and combat needed clearer feedback. I addressed these with sound effects, screen shake, and stronger visual/audio cues (rapidly prototyping visuals with Unity asset packs and KayKit models to keep focus on mechanics).",
+          "Round 2 (13 players) surfaced deeper structural lessons: players wanted a guided tutorial, flagged overpowered spells, and still felt decisions were too casual. Crucially, my in-game analytics revealed why — players were overwhelmingly drawing straight paths and rarely using the connecting middle lanes at all."
+        ]
+      },
+      {
+        "id": "pf-d1",
+        "type": "decision",
+        "eyebrow": "Design Decision #1",
+        "title": "Why Adding Turn-Based Units Didn’t Create Depth Alone",
+        "tag": "Incentives & Counterplay",
+        "problem": "Analytics confirmed players ignored lane switching because straight lines reached towers faster with no mechanical reward for turning.",
+        "options": "Option A: Force players to include a turn. Option B: Remove lanes to simplify. Option C: Design unit mechanics that directly reward turns, distance, or straight lines.",
+        "decision": "Chose Option C and prototyped five path-reactive units — Growth Tank, Splitting Unit, Distance-Scaling Damage Unit, Straight-Path Sprinter, and Stealth Assassin — alongside 1v1 multiplayer.",
+        "result": "In live 1v1 tests, novelty improved, but both players learned to intercept turn-units right at the predictable turn junctions before abilities could trigger. The units still failed to create lasting tactical variety."
+      },
+      {
+        "id": "pf-d2",
+        "type": "decision",
+        "eyebrow": "Design Decision #2",
+        "title": "Map Geometry: Two-Lane, Equal Three-Lane & Diagonal Mid-Lane",
+        "tag": "Map Design",
+        "problem": "Turn-based units were consistently countered early at symmetrical central bridges, and equal-length lanes gave players little reason to pick one lane over another.",
+        "options": "Tested a 2-lane layout to reduce clutter, an equal-length 3-lane layout, and a Dota/LoL-inspired asymmetrical 3-lane layout with a diagonal middle connection (short left lane near own base, equal center, long right lane near enemy).",
+        "decision": "Cut the 2-lane version because it felt flat and stripped away the USP’s appeal. Implemented the asymmetrical diagonal middle lane so players could trigger turn abilities closer to their own towers.",
+        "result": "Important negative finding: the diagonal shortcut accidentally made the center the nearest, highest-value path. Both players repeatedly deployed from the short left lane into the diagonal middle — collapsing the entire match into one lane instead of widening choices."
+      },
+      {
+        "id": "pf-d3",
+        "type": "decision",
+        "eyebrow": "Design Decision #3",
+        "title": "Pacing & Combat Readability (2x Mana Overtime)",
+        "tag": "Economy & Clarity",
+        "problem": "Faster mana generation was tested to raise excitement, after players described matches as casual and rushed.",
+        "options": "Escalate tempo via 2x mana overtime vs. restrain mana flow so each unit and route carries weight.",
+        "decision": "Evaluated 2x mana overtime directly in playtests, then stepped back after observing lane overcrowding.",
+        "result": "2x mana flooded lanes, hurt visual readability of drawn routes, and made individual deployments feel disposable — confirming that slower, higher-stakes decisions better suit custom pathing."
+      },
+      {
+        "id": "pf-units",
+        "type": "features",
+        "eyebrow": "Unit Archetype Experiments",
+        "title": "Five Path-Reactive Unit Concepts Tested",
+        "items": [
+          "Growth Tank — Gains bonus HP (+60% per turn iteration) when changing direction, trading travel time and exposure for durability.",
+          "Splitting Unit — Splits into two smaller units (~60% stats each) at a trigger point along its path to threaten multiple targets.",
+          "Distance-Based Damage Unit — Scales/restores damage based on total distance travelled (tested with a 200 cap).",
+          "Straight-Path Sprinter — Gains speed and damage on straight runs, losing bonuses if forced to turn (so long paths aren’t universally optimal).",
+          "Stealth Assassin — Flanks enemies from behind and reveals on attack, emphasizing route timing and positioning over raw stats."
+        ]
+      },
+      {
+        "id": "pf-postmortem",
+        "type": "postmortem",
+        "eyebrow": "Key Takeaways & Next Research",
+        "title": "What Pathfall Taught Me About Game Design",
+        "wentWell": [
+          "Core interaction resonated immediately: players across 40–50 UET students and Discord genuinely enjoyed drawing paths.",
+          "Used real analytics + multi-round playtests to diagnose root causes instead of blindly adding art or content.",
+          "Built clear evaluation criteria (strategic routes, distinct units, opportunity cost, counterplay) to judge every experiment honestly."
+        ],
+        "doDifferently": [
+          "More lanes, more connections, or more units never guarantee more strategy — shortcuts can collapse choice into a dominant lane.",
+          "Validate small routing and counterplay hypotheses on paper/greybox before expanding rosters, menus, or 3D polish.",
+          "Introduce a guided, event-driven onboarding tutorial early so testers evaluate strategy rather than fighting unfamiliar controls."
+        ]
+      },
+      {
+        "id": "pf-quote",
+        "type": "quote",
+        "text": "The open design question going forward: How do we make choosing a route as strategically important as choosing which unit to deploy — without forcing every unit to rely on turns?",
+        "attribution": "Pathfall Design Thesis"
       }
     ],
     "systemsBlocks": [
       {
-        "id": "pf-sys-intro",
-        "type": "prose",
-        "eyebrow": "Systems & Code",
-        "title": "Architecture & Key Mechanics",
-        "paragraphs": [
-          "Ready to add isolated mechanic GIFs, state-machine flows, engineering trade-offs, and annotated code snippets."
+        "id": "pf-sys-metrics",
+        "type": "metrics",
+        "eyebrow": "Technical Overview",
+        "title": "Engineering Architecture",
+        "description": "Built in Unity for portrait mobile with a focus on predictable route-following, tactile card controls, multiplayer parity, and measurable playtesting.",
+        "items": [
+          {
+            "value": "NGO",
+            "label": "Unity Netcode Multiplayer"
+          },
+          {
+            "value": "Custom",
+            "label": "Mass-Based Collision"
+          },
+          {
+            "value": "SO-Driven",
+            "label": "UnitData Architecture"
+          },
+          {
+            "value": "Analytics",
+            "label": "In-Game Telemetry"
+          }
+        ]
+      },
+      {
+        "id": "pf-sys-path",
+        "type": "systemCard",
+        "eyebrow": "System #1",
+        "badge": "Input & UX",
+        "title": "Smooth Path-Drawing & Lane Arrow Preview",
+        "description": "Dragging a card over lanes highlights valid segments and renders a continuous arrow that smoothly links across middle connections, communicating the exact route before commitment.",
+        "mediaUrl": "",
+        "tags": [
+          "Touch / Drag Input",
+          "Route Spline",
+          "Real-Time Preview"
+        ]
+      },
+      {
+        "id": "pf-sys-mass",
+        "type": "systemCard",
+        "eyebrow": "System #2",
+        "badge": "Movement Physics",
+        "title": "Mass-Based Collision & Shoving System",
+        "description": "Built to solve NavMesh sticking and clumping: heavier units physically shove lighter ones aside, while lighter, faster units dynamically steer around heavy blockers and stay readable inside crowded lanes.",
+        "mediaUrl": "",
+        "tags": [
+          "Mass Weighting",
+          "Shoving Resolution",
+          "Lane Readability"
+        ]
+      },
+      {
+        "id": "pf-sys-combat",
+        "type": "systemCard",
+        "eyebrow": "System #3",
+        "badge": "Combat & Routing",
+        "title": "Aggro-Radius Combat With Route Resumption",
+        "description": "Each unit monitors an aggro radius. When two opposing units detect each other, they break formation to engage; once the duel resolves, the surviving unit smoothly resumes its remaining player-drawn route.",
+        "mediaUrl": "",
+        "tags": [
+          "Aggro Radius",
+          "Target Locking",
+          "Path Resumption"
+        ]
+      },
+      {
+        "id": "pf-sys-flow",
+        "type": "flow",
+        "eyebrow": "Unit Lifecycle",
+        "title": "Movement & Combat State Flow",
+        "description": "Units seamlessly alternate between player-authored routing and local reactive combat without abandoning the strategic path.",
+        "nodes": [
+          {
+            "label": "Deploy & Store Route"
+          },
+          {
+            "label": "Follow Drawn Path",
+            "highlight": true
+          },
+          {
+            "label": "Enemy in Aggro Range"
+          },
+          {
+            "label": "Chase & Fight",
+            "highlight": true
+          },
+          {
+            "label": "Winner Resumes Route"
+          },
+          {
+            "label": "Engage Tower"
+          }
+        ]
+      },
+      {
+        "id": "pf-sys-dec",
+        "type": "decision",
+        "eyebrow": "Engineering Decision",
+        "title": "Solving Multi-Unit Route Sticking & Clumping",
+        "tag": "Movement & Networking",
+        "problem": "Pure NavMesh navigation caused units to get stuck, shove each other unpredictably, and drift away from player-drawn routes whenever multiple units met in the same lane.",
+        "options": "Rely solely on NavMesh agent avoidance vs. add mass-based collision/shoving combined with explicit aggro-combat pausing and route resumption.",
+        "decision": "Implemented weighted mass-based collision where heavier units hold momentum and push lighter ones, while fast light units slip around heavy blockers before rejoining their drawn path.",
+        "result": "Improved lane readability and kept movement faithful to the player’s route during fights, laying the groundwork for consistent multiplayer state sync via Unity Netcode for GameObjects (NGO)."
+      },
+      {
+        "id": "pf-sys-data",
+        "type": "features",
+        "eyebrow": "Architecture & Tooling",
+        "title": "Supporting Systems Explored",
+        "items": [
+          "UnitData ScriptableObjects — Data-driven card stats, costs, unlock states, and 8-card non-duplicate deck definitions.",
+          "Multiplayer (Unity NGO) — 1v1 testing ensuring deployments, custom paths, and combat stay synchronized across clients.",
+          "In-Game Analytics — Captured route choice frequency (exposing straight-line dominance) and session duration metrics (10th/50th/90th percentile).",
+          "Event-Driven Onboarding Design — Planned tutorial flow reacting to real deployment/path-drawing events rather than static text screens."
         ]
       }
     ],
@@ -62,7 +358,11 @@
     "accentColor": "#7f2d26",
     "coverMedia": "",
     "mediaKind": "image",
-    "tags": ["Horror", "Folklore", "Narrative Design"],
+    "tags": [
+      "Horror",
+      "Folklore",
+      "Narrative Design"
+    ],
     "specs": {
       "role": "Creator / Designer & Dev",
       "engine": "TBD",
@@ -118,7 +418,12 @@
     "accentColor": "#015b07",
     "coverMedia": "/img/projects/rangersjourney.gif",
     "mediaKind": "gif",
-    "tags": ["Unreal Engine 4", "Lead Designer", "Project Manager", "Educational"],
+    "tags": [
+      "Unreal Engine 4",
+      "Lead Designer",
+      "Project Manager",
+      "Educational"
+    ],
     "specs": {
       "role": "Lead Designer & PM",
       "engine": "Unreal Engine 4",
@@ -127,8 +432,16 @@
       "platform": "PC"
     },
     "links": [
-      { "label": "Play on itch.io", "url": "https://jangomango2001.itch.io/a-rangers-journey", "style": "accent" },
-      { "label": "Game Videos", "url": "https://drive.google.com/drive/folders/1cJa68Bm0u3rgnsHMbNpEJabtnn90x8qg", "style": "secondary" }
+      {
+        "label": "Play on itch.io",
+        "url": "https://jangomango2001.itch.io/a-rangers-journey",
+        "style": "accent"
+      },
+      {
+        "label": "Game Videos",
+        "url": "https://drive.google.com/drive/folders/1cJa68Bm0u3rgnsHMbNpEJabtnn90x8qg",
+        "style": "secondary"
+      }
     ],
     "pageMode": "both",
     "devlogEnabled": false,
@@ -196,7 +509,12 @@
     "accentColor": "#2f5c7a",
     "coverMedia": "/img/projects/DNARACING.gif",
     "mediaKind": "gif",
-    "tags": ["Unity", "Deterministic AI", "Core Systems", "C#"],
+    "tags": [
+      "Unity",
+      "Deterministic AI",
+      "Core Systems",
+      "C#"
+    ],
     "specs": {
       "role": "Core Systems & Algorithm Dev",
       "engine": "Unity",
@@ -205,7 +523,11 @@
       "platform": "Web / Competitive"
     },
     "links": [
-      { "label": "Live Link", "url": "https://fbike.dnaracing.run/claim-trainer?", "style": "accent" }
+      {
+        "label": "Live Link",
+        "url": "https://fbike.dnaracing.run/claim-trainer?",
+        "style": "accent"
+      }
     ],
     "pageMode": "both",
     "devlogEnabled": false,
@@ -227,9 +549,18 @@
         "title": "In-Game Views",
         "layout": "phones",
         "items": [
-          { "url": "https://i.ibb.co/dwPWvSRW/rac3.png", "caption": "Race view" },
-          { "url": "https://i.ibb.co/wZJSH117/rac2.png", "caption": "Overtaking" },
-          { "url": "https://i.ibb.co/TDcGV3V5/rac1.png", "caption": "Finish state" }
+          {
+            "url": "https://i.ibb.co/dwPWvSRW/rac3.png",
+            "caption": "Race view"
+          },
+          {
+            "url": "https://i.ibb.co/wZJSH117/rac2.png",
+            "caption": "Overtaking"
+          },
+          {
+            "url": "https://i.ibb.co/TDcGV3V5/rac1.png",
+            "caption": "Finish state"
+          }
         ]
       }
     ],
@@ -240,10 +571,22 @@
         "eyebrow": "Technical Highlights",
         "title": "By the Numbers",
         "items": [
-          { "value": "100%", "label": "Deterministic Replay" },
-          { "value": "1 Week", "label": "Independent Rewrite" },
-          { "value": "2 Games", "label": "Reused Across Titles" },
-          { "value": "0 Drift", "label": "Physics Desyncs" }
+          {
+            "value": "100%",
+            "label": "Deterministic Replay"
+          },
+          {
+            "value": "1 Week",
+            "label": "Independent Rewrite"
+          },
+          {
+            "value": "2 Games",
+            "label": "Reused Across Titles"
+          },
+          {
+            "value": "0 Drift",
+            "label": "Physics Desyncs"
+          }
         ]
       },
       {
@@ -274,7 +617,12 @@
     "accentColor": "#148761",
     "coverMedia": "https://i.ibb.co/QvcGNz4r/61873874-7f31-4352-9b8d-43c33de36f2b-1.jpg",
     "mediaKind": "image",
-    "tags": ["Unity", "Isometric", "Combat", "Game Jam"],
+    "tags": [
+      "Unity",
+      "Isometric",
+      "Combat",
+      "Game Jam"
+    ],
     "specs": {
       "role": "Solo Developer & Designer",
       "engine": "Unity",
@@ -283,7 +631,11 @@
       "platform": "PC (itch.io)"
     },
     "links": [
-      { "label": "Play on itch.io", "url": "https://behram-khan.itch.io/be-cute", "style": "accent" }
+      {
+        "label": "Play on itch.io",
+        "url": "https://behram-khan.itch.io/be-cute",
+        "style": "accent"
+      }
     ],
     "pageMode": "design",
     "devlogEnabled": false,
@@ -324,13 +676,27 @@
         "title": "Visual Gallery",
         "layout": "phones",
         "items": [
-          { "url": "https://i.ibb.co/SX9q5yXF/image.png" },
-          { "url": "https://i.ibb.co/67WpCmj7/image.png" },
-          { "url": "https://i.ibb.co/bRqHGXmx/image.png" },
-          { "url": "https://i.ibb.co/d0krqJ7s/image.png" },
-          { "url": "https://i.ibb.co/B2KP0g9j/image.png" },
-          { "url": "https://i.ibb.co/LVSScmJ/b1.png" },
-          { "url": "https://i.ibb.co/t0LCT4v/anna-round.jpg" }
+          {
+            "url": "https://i.ibb.co/SX9q5yXF/image.png"
+          },
+          {
+            "url": "https://i.ibb.co/67WpCmj7/image.png"
+          },
+          {
+            "url": "https://i.ibb.co/bRqHGXmx/image.png"
+          },
+          {
+            "url": "https://i.ibb.co/d0krqJ7s/image.png"
+          },
+          {
+            "url": "https://i.ibb.co/B2KP0g9j/image.png"
+          },
+          {
+            "url": "https://i.ibb.co/LVSScmJ/b1.png"
+          },
+          {
+            "url": "https://i.ibb.co/t0LCT4v/anna-round.jpg"
+          }
         ]
       }
     ],
@@ -351,7 +717,12 @@
     "accentColor": "#c84b31",
     "coverMedia": "",
     "mediaKind": "image",
-    "tags": ["Mobile", "Arcade", "Rapid Production", "Original + Reskins"],
+    "tags": [
+      "Mobile",
+      "Arcade",
+      "Rapid Production",
+      "Original + Reskins"
+    ],
     "specs": {
       "role": "Game Developer",
       "engine": "Unity",
@@ -410,7 +781,12 @@
     "accentColor": "#970707",
     "coverMedia": "/img/projects/6.gif",
     "mediaKind": "gif",
-    "tags": ["Pure Java", "AI State Machine", "OOP", "No Engine"],
+    "tags": [
+      "Pure Java",
+      "AI State Machine",
+      "OOP",
+      "No Engine"
+    ],
     "specs": {
       "role": "Developer & Instructor",
       "engine": "None (Java AWT/Swing)",
@@ -419,7 +795,11 @@
       "platform": "Desktop (Java)"
     },
     "links": [
-      { "label": "GitHub Repo", "url": "https://github.com/Behram-Khan-1/RougeLike2025", "style": "accent" }
+      {
+        "label": "GitHub Repo",
+        "url": "https://github.com/Behram-Khan-1/RougeLike2025",
+        "style": "accent"
+      }
     ],
     "pageMode": "both",
     "devlogEnabled": false,
@@ -462,10 +842,22 @@
         "eyebrow": "Technical Highlights",
         "title": "Built From Scratch",
         "items": [
-          { "value": "0 Engines", "label": "Pure Java AWT/Swing" },
-          { "value": "4 Types", "label": "Enemy AI Archetypes" },
-          { "value": "3 States", "label": "FSM Per Enemy" },
-          { "value": "Custom", "label": "Wall/Entity Collision" }
+          {
+            "value": "0 Engines",
+            "label": "Pure Java AWT/Swing"
+          },
+          {
+            "value": "4 Types",
+            "label": "Enemy AI Archetypes"
+          },
+          {
+            "value": "3 States",
+            "label": "FSM Per Enemy"
+          },
+          {
+            "value": "Custom",
+            "label": "Wall/Entity Collision"
+          }
         ]
       },
       {
@@ -475,10 +867,20 @@
         "title": "Enemy AI Flow",
         "description": "AI behavior updates dynamically based on distance, line-of-sight obstacles, and player actions.",
         "nodes": [
-          { "label": "Idle / Patrol" },
-          { "label": "Player Detected", "highlight": true },
-          { "label": "Chase" },
-          { "label": "Attack in Range", "highlight": true }
+          {
+            "label": "Idle / Patrol"
+          },
+          {
+            "label": "Player Detected",
+            "highlight": true
+          },
+          {
+            "label": "Chase"
+          },
+          {
+            "label": "Attack in Range",
+            "highlight": true
+          }
         ]
       }
     ],
@@ -498,7 +900,12 @@
     "accentColor": "#1d2b8a",
     "coverMedia": "/img/projects/PohaLab.jpg",
     "mediaKind": "image",
-    "tags": ["Unity", "WebGL", "Android", "Team Lead"],
+    "tags": [
+      "Unity",
+      "WebGL",
+      "Android",
+      "Team Lead"
+    ],
     "specs": {
       "role": "Intern → Team Lead",
       "engine": "Unity",
@@ -507,7 +914,11 @@
       "platform": "WebGL & Android"
     },
     "links": [
-      { "label": "News Article", "url": "https://www.thenews.com.pk/print/1078214-virtual-science-laboratory-on-cards-to-empower-students", "style": "secondary" }
+      {
+        "label": "News Article",
+        "url": "https://www.thenews.com.pk/print/1078214-virtual-science-laboratory-on-cards-to-empower-students",
+        "style": "secondary"
+      }
     ],
     "pageMode": "design",
     "devlogEnabled": false,
@@ -540,11 +951,21 @@
         "title": "Simulation Views",
         "layout": "phones",
         "items": [
-          { "url": "https://i.ibb.co/ZzWNfyyZ/IMG-20251103-WA0021.jpg" },
-          { "url": "https://i.ibb.co/fYFqH2kX/IMG-20251103-WA0020.jpg" },
-          { "url": "https://i.ibb.co/XrZNjdys/IMG-20251103-WA0019.jpg" },
-          { "url": "https://i.ibb.co/1fPRk8Xn/IMG-20251103-WA0018.jpg" },
-          { "url": "https://i.ibb.co/7dMsdsLn/IMG-20251103-WA0017.jpg" }
+          {
+            "url": "https://i.ibb.co/ZzWNfyyZ/IMG-20251103-WA0021.jpg"
+          },
+          {
+            "url": "https://i.ibb.co/fYFqH2kX/IMG-20251103-WA0020.jpg"
+          },
+          {
+            "url": "https://i.ibb.co/XrZNjdys/IMG-20251103-WA0019.jpg"
+          },
+          {
+            "url": "https://i.ibb.co/1fPRk8Xn/IMG-20251103-WA0018.jpg"
+          },
+          {
+            "url": "https://i.ibb.co/7dMsdsLn/IMG-20251103-WA0017.jpg"
+          }
         ]
       }
     ],
@@ -566,7 +987,12 @@
     "coverMedia": "/img/projects/SegaOfWings.png",
     "mediaKind": "image",
     "coverOrientation": "portrait",
-    "tags": ["Unity", "Level Design", "Object Pooling", "Mobile"],
+    "tags": [
+      "Unity",
+      "Level Design",
+      "Object Pooling",
+      "Mobile"
+    ],
     "specs": {
       "role": "Sole Game Designer & Dev",
       "engine": "Unity",
@@ -629,7 +1055,12 @@
     "coverMedia": "/img/projects/mickey.gif",
     "mediaKind": "gif",
     "coverOrientation": "portrait",
-    "tags": ["Unity", "AI Voice", "Lip Sync", "iOS"],
+    "tags": [
+      "Unity",
+      "AI Voice",
+      "Lip Sync",
+      "iOS"
+    ],
     "specs": {
       "role": "Sole Unity Programmer",
       "engine": "Unity",
@@ -681,7 +1112,11 @@
     "accentColor": "#5f6368",
     "coverMedia": "https://i.ibb.co/tND4x4V/sim.png",
     "mediaKind": "image",
-    "tags": ["Unity", "ScriptableObjects", "Design Patterns"],
+    "tags": [
+      "Unity",
+      "ScriptableObjects",
+      "Design Patterns"
+    ],
     "specs": {
       "role": "Unity Developer",
       "engine": "Unity",
@@ -728,7 +1163,12 @@
     "accentColor": "#19828a",
     "coverMedia": "/img/projects/spidermanswing.jpg",
     "mediaKind": "image",
-    "tags": ["Unity", "Mobile", "Animation", "Junior Dev"],
+    "tags": [
+      "Unity",
+      "Mobile",
+      "Animation",
+      "Junior Dev"
+    ],
     "specs": {
       "role": "Junior Game Developer",
       "engine": "Unity",
@@ -737,7 +1177,11 @@
       "platform": "Android"
     },
     "links": [
-      { "label": "Studio Site", "url": "https://metalheartgame.com", "style": "secondary" }
+      {
+        "label": "Studio Site",
+        "url": "https://metalheartgame.com",
+        "style": "secondary"
+      }
     ],
     "pageMode": "design",
     "devlogEnabled": false,

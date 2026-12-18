@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { portfolioStore } from '@/data/store'
+import { openLightbox } from '@/data/lightbox'
 import BlockRenderer from '@/components/BlockRenderer.vue'
 
 const route = useRoute()
@@ -22,7 +23,11 @@ const post = computed(() =>
         </div>
       </div>
 
-      <div v-if="post.coverImage" style="max-height:420px;overflow:hidden;border-bottom:1.5px solid var(--line-strong);">
+      <div
+        v-if="post.coverImage"
+        style="max-height:420px;overflow:hidden;border-bottom:1.5px solid var(--line-strong);cursor:zoom-in;"
+        @click="openLightbox(post.coverImage, post.title)"
+      >
         <img :src="post.coverImage" :alt="post.title" style="width:100%;height:100%;object-fit:cover;display:block;" />
       </div>
 

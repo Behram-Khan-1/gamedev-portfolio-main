@@ -6,17 +6,61 @@ import {
   uploadAssetToRepo,
   exportAllJson
 } from '@/data/store'
-import type { GameProject, JournalPost } from '@/data/types'
+import { BLOCK_PALETTE, createBlock, type BlockKindKey } from '@/data/blockFactory'
+import type { ContentBlock, GameProject, JournalPost } from '@/data/types'
 import BlockEditor from '@/components/BlockEditor.vue'
 
 type MainTab = 'games' | 'journal' | 'site'
 type GameSubTab = 'meta' | 'design' | 'systems' | 'devlog'
+type SidebarMode = 'projects' | 'blocks'
 
 const activeTab = ref<MainTab>('games')
+const sidebarMode = ref<SidebarMode>('projects')
 const gameSubTab = ref<GameSubTab>('meta')
 const selectedGameId = ref<string>(portfolioStore.games[0]?.id || '')
 const selectedPostId = ref<string>(portfolioStore.journal[0]?.id || '')
 const toast = ref('')
+
+const activeBlockContext = computed<'design' | 'systems' | 'journal'>(() => {
+  if (activeTab.value === 'journal') return 'journal'
+  return gameSubTab.value === 'systems' ? 'systems' : 'design'
+})
+
+const paletteItems = computed(() =>
+  BLOCK_PALETTE.filter((item) => item.contexts.includes(activeBlockContext.value))
+)
+
+const activeBlocksArray = computed<ContentBlock[] | null>(() => {
+  if (activeTab.value === 'journal' && selectedPost.value) return selectedPost.value.blocks
+  if (activeTab.value === 'games' && selectedGame.value) {
+    if (gameSubTab.value === 'systems') return selectedGame.value.systemsBlocks
+    if (gameSubTab.value === 'design') return selectedGame.value.designBlocks
+  }
+  return null
+})
+
+function onPaletteDragStart(e: DragEvent, key: BlockKindKey) {
+  if (!e.dataTransfer) return
+  e.dataTransfer.effectAllowed = 'copy'
+  e.dataTransfer.setData('application/x-portfolio-new', key)
+  // Auto-switch to the relevant block tab so user sees the drop targets right away
+  if (activeTab.value === 'games' && gameSubTab.value === 'meta') {
+    gameSubTab.value = 'design'
+  }
+}
+
+function quickInsertBlock(key: BlockKindKey) {
+  if (activeTab.value === 'games' && (gameSubTab.value === 'meta' || gameSubTab.value === 'devlog')) {
+    gameSubTab.value = 'design'
+  }
+  const target = activeBlocksArray.value
+  if (!target) {
+    notify('Select a game or journal post first')
+    return
+  }
+  target.push(createBlock(key, activeBlockContext.value))
+  notify(`Added "${key}" block`)
+}
 
 const swatches = ['#2b6b59', '#2f5c7a', '#b33f5a', '#b36b22', '#624f82', '#c84b31', '#7f2d26', '#148761', '#1d2b8a']
 
@@ -129,9 +173,9 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
 </script>
 
 <template>
-  <div class="editor-shell" style="grid-template-columns:260px minmax(0, 1fr);">
-    <!-- Sidebar -->
-    <aside class="editor-sidebar">
+  <div class="editor-shell" style="grid-template-columns:280px minmax(0, 1fr);">
+    <!-- Sticky Left Sidebar with Projects / Blocks Tab Switcher -->
+    <aside class="editor-sidebar" style="position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;">
       <div>
         <div class="editor-group-label">Portfolio Studio (Dev Only)</div>
         <button class="editor-nav-item" :class="{ 'is-active': activeTab === 'games' }" type="button" @click="activeTab = 'games'">
@@ -145,13 +189,35 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
         </button>
       </div>
 
-      <!-- Games list -->
-      <div v-if="activeTab === 'games'">
+      <!-- Swap between Projects list and Draggable Blocks palette -->
+      <div v-if="activeTab === 'games' || activeTab === 'journal'" style="display:flex;gap:4px;padding:4px;background:var(--paper-base);border:1.5px solid var(--line-strong);border-radius:8px;">
+        <button
+          type="button"
+          class="editor-nav-item"
+          :class="{ 'is-active': sidebarMode === 'projects' }"
+          style="justify-content:center;padding:6px 8px;font-size:12px;font-family:var(--font-mono);"
+          @click="sidebarMode = 'projects'"
+        >
+          {{ activeTab === 'journal' ? 'Posts' : 'Projects' }}
+        </button>
+        <button
+          type="button"
+          class="editor-nav-item"
+          :class="{ 'is-active': sidebarMode === 'blocks' }"
+          style="justify-content:center;padding:6px 8px;font-size:12px;font-family:var(--font-mono);"
+          @click="sidebarMode = 'blocks'"
+        >
+          Blocks
+        </button>
+      </div>
+
+      <!-- Projects list -->
+      <div v-if="activeTab === 'games' && sidebarMode === 'projects'">
         <div class="editor-group-label" style="display:flex;justify-content:space-between;align-items:center;">
           <span>Projects</span>
           <button class="mini-btn" type="button" @click="addGame">+ New</button>
         </div>
-        <div style="max-height:52vh;overflow-y:auto;">
+        <div style="max-height:46vh;overflow-y:auto;">
           <div
             v-for="(g, idx) in portfolioStore.games"
             :key="g.id"
@@ -172,7 +238,7 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
       </div>
 
       <!-- Journal list -->
-      <div v-if="activeTab === 'journal'">
+      <div v-else-if="activeTab === 'journal' && sidebarMode === 'projects'">
         <div class="editor-group-label" style="display:flex;justify-content:space-between;align-items:center;">
           <span>Posts</span>
           <button class="mini-btn" type="button" @click="addPost">+ New</button>
@@ -185,6 +251,34 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
           @click="selectedPostId = p.id"
         >
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ p.title }}</span>
+        </div>
+      </div>
+
+      <!-- Draggable Blocks Palette -->
+      <div v-else-if="(activeTab === 'games' || activeTab === 'journal') && sidebarMode === 'blocks'">
+        <div class="editor-group-label" style="margin-bottom:4px;">
+          Drag or Click · {{ activeBlockContext }}
+        </div>
+        <div style="font-size:11.5px;color:var(--ink-muted);padding:0 10px 8px;">
+          Drag any block between existing blocks, or click to add at the bottom.
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <button
+            v-for="item in paletteItems"
+            :key="item.key"
+            type="button"
+            class="editor-game-row"
+            style="width:100%;text-align:left;cursor:grab;margin-bottom:0;justify-content:flex-start;gap:9px;padding:9px 10px;"
+            draggable="true"
+            @dragstart="(e) => onPaletteDragStart(e, item.key)"
+            @click="quickInsertBlock(item.key)"
+          >
+            <span style="color:var(--ink-muted);font-size:14px;line-height:1;">⋮⋮</span>
+            <span style="display:flex;flex-direction:column;min-width:0;">
+              <strong style="font-size:12.5px;color:var(--ink);">{{ item.label }}</strong>
+              <small style="font-size:11px;color:var(--ink-muted);">{{ item.hint }}</small>
+            </span>
+          </button>
         </div>
       </div>
 
@@ -215,8 +309,8 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
 
         <div class="filters" style="margin-bottom:18px;">
           <button class="filter-pill" :class="{ 'is-active': gameSubTab === 'meta' }" type="button" @click="gameSubTab = 'meta'">Metadata &amp; Specs</button>
-          <button class="filter-pill" :class="{ 'is-active': gameSubTab === 'design' }" type="button" @click="gameSubTab = 'design'">Game Design ({{ selectedGame.designBlocks.length }})</button>
-          <button class="filter-pill" :class="{ 'is-active': gameSubTab === 'systems' }" type="button" @click="gameSubTab = 'systems'">Systems &amp; Code ({{ selectedGame.systemsBlocks.length }})</button>
+          <button class="filter-pill" :class="{ 'is-active': gameSubTab === 'design' }" type="button" @click="gameSubTab = 'design'; sidebarMode = 'blocks'">Game Design ({{ selectedGame.designBlocks.length }})</button>
+          <button class="filter-pill" :class="{ 'is-active': gameSubTab === 'systems' }" type="button" @click="gameSubTab = 'systems'; sidebarMode = 'blocks'">Systems &amp; Code ({{ selectedGame.systemsBlocks.length }})</button>
           <button class="filter-pill" :class="{ 'is-active': gameSubTab === 'devlog' }" type="button" @click="gameSubTab = 'devlog'">Devlog ({{ selectedGame.devlogEntries.length }})</button>
         </div>
 

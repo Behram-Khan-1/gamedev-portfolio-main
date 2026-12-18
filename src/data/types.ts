@@ -127,10 +127,20 @@ export type ContentBlock =
     }
   | {
       id: string
+      type: 'slides'
+      eyebrow?: string
+      title?: string
+      fit?: 'contain' | 'cover'
+      slides: { imageUrl?: string; title?: string; text: string }[]
+    }
+  | {
+      id: string
       type: 'gallery'
       eyebrow?: string
       title?: string
+      description?: string
       layout: 'wide' | 'pair' | 'phones'
+      fit?: 'cover' | 'contain'
       items: { url: string; caption?: string }[]
     }
   | {

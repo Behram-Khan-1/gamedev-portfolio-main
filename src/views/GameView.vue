@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { portfolioStore } from '@/data/store'
+import { openLightbox } from '@/data/lightbox'
 import MediaSmart from '@/components/MediaSmart.vue'
 import BlockRenderer from '@/components/BlockRenderer.vue'
 
@@ -104,7 +105,12 @@ const tocItems = computed(() =>
           </div>
         </div>
 
-        <div class="case-cover" :class="{ 'is-portrait': game.coverOrientation === 'portrait' }">
+        <div
+          class="case-cover"
+          :class="{ 'is-portrait': game.coverOrientation === 'portrait', 'is-zoomable': !!game.coverMedia }"
+          :style="game.coverMedia ? { cursor: 'zoom-in' } : undefined"
+          @click="openLightbox(game.coverMedia, game.title)"
+        >
           <MediaSmart
             :src="game.coverMedia"
             :alt="game.title"

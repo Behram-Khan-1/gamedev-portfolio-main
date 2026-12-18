@@ -1,11 +1,45 @@
 <script setup lang="ts">
+import { reactive, ref, onMounted, onUnmounted } from 'vue'
 import type { ContentBlock } from '@/data/types'
 import { toYouTubeEmbedUrl } from '@/data/store'
+import { openLightbox } from '@/data/lightbox'
 import MediaSmart from './MediaSmart.vue'
 
 defineProps<{
   blocks: ContentBlock[]
 }>()
+
+const slideIndices = reactive<Record<string, number>>({})
+const fullscreenBlockId = ref<string | null>(null)
+
+function toggleSlideFullscreen(blockId: string) {
+  fullscreenBlockId.value = fullscreenBlockId.value === blockId ? null : blockId
+}
+
+function onKeyDown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && fullscreenBlockId.value) {
+    fullscreenBlockId.value = null
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', onKeyDown))
+onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
+
+function getSlideIndex(blockId: string, length: number): number {
+  if (!length) return 0
+  const cur = slideIndices[blockId] ?? 0
+  return ((cur % length) + length) % length
+}
+
+function stepSlide(blockId: string, length: number, delta: number) {
+  if (!length) return
+  const cur = getSlideIndex(blockId, length)
+  slideIndices[blockId] = (cur + delta + length) % length
+}
+
+function setSlide(blockId: string, idx: number) {
+  slideIndices[blockId] = idx
+}
 
 function resolveEmbed(url: string): string {
   return toYouTubeEmbedUrl(url) || url
@@ -80,13 +114,21 @@ function resolveEmbed(url: string): string {
           </div>
           <div v-if="block.beforeMedia || block.afterMedia" class="decision-compare">
             <div>
-              <div class="ph" style="padding:0;overflow:hidden;">
+              <div
+                class="ph zoomable-img"
+                style="padding:0;overflow:hidden;"
+                @click="openLightbox(block.beforeMedia, block.beforeCaption || `${block.title} — Before`)"
+              >
                 <MediaSmart :src="block.beforeMedia" label="Before" :sub="block.beforeCaption" />
               </div>
               <small v-if="block.beforeCaption" class="mono" style="color:var(--ink-muted);">{{ block.beforeCaption }}</small>
             </div>
             <div>
-              <div class="ph" style="padding:0;overflow:hidden;">
+              <div
+                class="ph zoomable-img"
+                style="padding:0;overflow:hidden;"
+                @click="openLightbox(block.afterMedia, block.afterCaption || `${block.title} — After`)"
+              >
                 <MediaSmart :src="block.afterMedia" label="After" :sub="block.afterCaption" />
               </div>
               <small v-if="block.afterCaption" class="mono" style="color:var(--ink-muted);">{{ block.afterCaption }}</small>
@@ -123,7 +165,11 @@ function resolveEmbed(url: string): string {
       <template v-else-if="block.type === 'systemCard'">
         <div v-if="block.eyebrow" class="block-eyebrow">{{ block.eyebrow }}</div>
         <div class="system-card">
-          <div class="system-card-media">
+          <div
+            class="system-card-media"
+            :class="{ 'zoomable-img': !!block.mediaUrl }"
+            @click="openLightbox(block.mediaUrl, block.title)"
+          >
             <MediaSmart :src="block.mediaUrl" label="System Demo GIF" sub="Upload mechanic preview in /editor" />
           </div>
           <div class="system-card-body">
@@ -149,7 +195,11 @@ function resolveEmbed(url: string): string {
           </template>
         </div>
         <div v-if="block.diagramUrl" class="gallery-wide" style="margin-top:14px;">
-          <div style="border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden;">
+          <div
+            class="zoomable-img"
+            style="border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden;"
+            @click="openLightbox(block.diagramUrl, block.diagramCaption || block.title || 'Diagram')"
+          >
             <MediaSmart :src="block.diagramUrl" fit="contain" :alt="block.diagramCaption || block.title" />
           </div>
           <p v-if="block.diagramCaption" class="mono" style="font-size:11.5px;color:var(--ink-muted);margin-top:6px;">
@@ -176,10 +226,102 @@ function resolveEmbed(url: string): string {
         </div>
       </template>
 
-      <!-- Media Gallery -->
+      <!-- TL;DR / Crux Slides Carousel -->
+      <template v-else-if="block.type === 'slides' && block.slides.length">
+        <div v-if="block.eyebrow" class="block-eyebrow">{{ block.eyebrow }}</div>
+        <h2 v-if="block.title" class="block-title">{{ block.title }}</h2>
+
+        <div class="slides-card" :class="{ 'is-fullscreen': fullscreenBlockId === block.id }">
+          <div class="slides-stage">
+            <div
+              class="slides-media"
+              :class="{ 'zoomable-img': fullscreenBlockId !== block.id && !!block.slides[getSlideIndex(block.id, block.slides.length)].imageUrl }"
+              @click="
+                fullscreenBlockId !== block.id &&
+                  openLightbox(
+                    block.slides[getSlideIndex(block.id, block.slides.length)].imageUrl,
+                    block.slides[getSlideIndex(block.id, block.slides.length)].title || block.title || 'Slide preview'
+                  )
+              "
+            >
+              <MediaSmart
+                :src="block.slides[getSlideIndex(block.id, block.slides.length)].imageUrl"
+                :alt="block.slides[getSlideIndex(block.id, block.slides.length)].title || `Slide ${getSlideIndex(block.id, block.slides.length) + 1}`"
+                :fit="block.fit || 'contain'"
+                :label="`Slide ${getSlideIndex(block.id, block.slides.length) + 1} / ${block.slides.length}`"
+                sub="Upload slide image or diagram in /editor"
+              />
+            </div>
+
+            <button
+              v-if="block.slides.length > 1"
+              type="button"
+              class="slide-arrow is-left"
+              aria-label="Previous slide"
+              @click.stop="stepSlide(block.id, block.slides.length, -1)"
+            >
+              ‹
+            </button>
+            <button
+              v-if="block.slides.length > 1"
+              type="button"
+              class="slide-arrow is-right"
+              aria-label="Next slide"
+              @click.stop="stepSlide(block.id, block.slides.length, 1)"
+            >
+              ›
+            </button>
+
+            <button
+              type="button"
+              class="slide-fs-btn"
+              :aria-label="fullscreenBlockId === block.id ? 'Exit fullscreen (Esc)' : 'View slides fullscreen'"
+              :title="fullscreenBlockId === block.id ? 'Exit fullscreen (Esc)' : 'Fullscreen'"
+              @click.stop="toggleSlideFullscreen(block.id)"
+            >
+              <svg v-if="fullscreenBlockId !== block.id" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                <path d="M16 3h3a2 2 0 0 1 2 2v3" />
+                <path d="M8 21H5a2 2 0 0 1-2-2v-3" />
+                <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+              </svg>
+              <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 3v4a2 2 0 0 1-2 2H3" />
+                <path d="M15 3v4a2 2 0 0 0 2 2h4" />
+                <path d="M9 21v-4a2 2 0 0 0-2-2H3" />
+                <path d="M15 21v-4a2 2 0 0 1 2-2h4" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Dot indicators -->
+          <div v-if="block.slides.length > 1" class="slides-dots" role="tablist" aria-label="Slide selector">
+            <button
+              v-for="(_, si) in block.slides"
+              :key="si"
+              type="button"
+              class="slide-dot"
+              :class="{ 'is-active': getSlideIndex(block.id, block.slides.length) === si }"
+              :aria-label="`Go to slide ${si + 1}`"
+              @click="setSlide(block.id, si)"
+            />
+          </div>
+
+          <!-- Changing text area per slide -->
+          <div class="slides-text-area">
+            <h3 v-if="block.slides[getSlideIndex(block.id, block.slides.length)].title">
+              {{ block.slides[getSlideIndex(block.id, block.slides.length)].title }}
+            </h3>
+            <p>{{ block.slides[getSlideIndex(block.id, block.slides.length)].text }}</p>
+          </div>
+        </div>
+      </template>
+
+      <!-- Media Gallery / Image with Custom Heading -->
       <template v-else-if="block.type === 'gallery'">
         <div v-if="block.eyebrow" class="block-eyebrow">{{ block.eyebrow }}</div>
         <h2 v-if="block.title" class="block-title">{{ block.title }}</h2>
+        <p v-if="block.description" class="block-prose" style="margin-bottom:14px;">{{ block.description }}</p>
         <div
           :class="
             block.layout === 'wide'
@@ -192,14 +334,26 @@ function resolveEmbed(url: string): string {
           <figure v-for="(item, idx) in block.items" :key="idx" style="margin:0;">
             <div
               class="gallery-frame"
-              :style="{
-                aspectRatio:
-                  block.layout === 'wide' ? '16 / 9' : block.layout === 'pair' ? '4 / 3' : '9 / 14'
-              }"
+              :class="{ 'zoomable-img': !!item.url, 'is-contain': block.fit === 'contain' }"
+              :style="
+                block.fit === 'contain' && block.layout === 'wide'
+                  ? { maxHeight: '560px' }
+                  : {
+                      aspectRatio:
+                        block.layout === 'wide' ? '16 / 9' : block.layout === 'pair' ? '4 / 3' : '9 / 14'
+                    }
+              "
+              @click="openLightbox(item.url, item.caption || block.title || 'Image preview')"
             >
-              <MediaSmart :src="item.url" :alt="item.caption || block.title" />
+              <MediaSmart
+                :src="item.url"
+                :alt="item.caption || block.title"
+                :fit="block.fit || 'cover'"
+                :label="block.title || 'Image Slot'"
+                sub="Click to zoom once uploaded"
+              />
             </div>
-            <figcaption v-if="item.caption" class="mono" style="font-size:11px;color:var(--ink-muted);margin-top:6px;">
+            <figcaption v-if="item.caption" class="mono" style="font-size:12px;color:var(--ink-muted);margin-top:6px;">
               {{ item.caption }}
             </figcaption>
           </figure>
@@ -268,11 +422,196 @@ function resolveEmbed(url: string): string {
 </template>
 
 <style scoped>
+.slides-card {
+  background: var(--paper-surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-top: 10px;
+}
+.slides-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #1b1a18;
+  border-bottom: 1.5px solid var(--line-strong);
+  overflow: hidden;
+}
+.slides-media {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slide-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 58px;
+  border: 0;
+  color: #ffffff;
+  font-size: 38px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.16s ease, background 0.16s ease;
+  z-index: 3;
+}
+.slide-arrow.is-left {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
+}
+.slide-arrow.is-right {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
+}
+.slide-arrow.is-left:hover {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+}
+.slide-arrow.is-right:hover {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+}
+.slide-fs-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.48);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.slide-fs-btn:hover {
+  background: rgba(0, 0, 0, 0.78);
+  transform: scale(1.05);
+}
+.slides-card.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  background: #141312;
+  color: #f7f3ea;
+  display: flex;
+  flex-direction: column;
+}
+.slides-card.is-fullscreen .slides-stage {
+  flex: 1 1 0;
+  aspect-ratio: auto;
+  min-height: 55vh;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.slides-card.is-fullscreen .slides-dots {
+  background: #141312;
+  flex-shrink: 0;
+}
+.slides-card.is-fullscreen .slide-dot {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.slides-card.is-fullscreen .slide-dot.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+.slides-card.is-fullscreen .slides-text-area {
+  background: #141312;
+  flex: 0 0 auto;
+  max-height: 28vh;
+  overflow-y: auto;
+  padding: 12px 48px 26px;
+  text-align: left;
+}
+.slides-card.is-fullscreen .slides-text-area h3 {
+  color: #ffffff;
+  max-width: 1100px;
+  margin: 0 auto 6px;
+}
+.slides-card.is-fullscreen .slides-text-area p {
+  color: rgba(247, 243, 234, 0.88);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.slides-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 4px;
+}
+.slide-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.slide-dot.is-active {
+  background: var(--game-accent, var(--ink));
+  border-color: var(--game-accent, var(--ink));
+  transform: scale(1.18);
+}
+.slides-text-area {
+  padding: 12px 24px 22px;
+  text-align: left;
+}
+.slides-text-area h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+.slides-text-area p {
+  font-size: 15.5px;
+  line-height: 1.64;
+  color: var(--ink-soft);
+  max-width: none;
+  margin: 0;
+}
 .gallery-frame {
   border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--paper-surface);
+}
+.gallery-frame.is-contain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.zoomable-img {
+  position: relative;
+  cursor: zoom-in;
+}
+.zoomable-img::after {
+  content: '⤢ Click to zoom';
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(20, 19, 17, 0.78);
+  padding: 4px 8px;
+  border-radius: 5px;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+}
+.zoomable-img:hover::after {
+  opacity: 1;
 }
 .embed-frame {
   position: relative;
