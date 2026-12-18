@@ -1,0 +1,71 @@
+[
+  {
+    "id": "dota-timer",
+    "slug": "dota-timer",
+    "title": "Dota Timer — Productivity Tool to Control Gaming Time",
+    "category": "blog",
+    "date": "2025-11-04",
+    "readTime": "2 min read",
+    "excerpt": "After 3,000+ hours in Dota 2, I built a small desktop tool to set healthy session limits and regain balance.",
+    "cardStyle": "overlay",
+    "coverImage": "/img/blogs/dota2_social.jpg",
+    "published": true,
+    "blocks": [
+      {
+        "id": "dt-prose",
+        "type": "prose",
+        "eyebrow": "Why I Built It",
+        "title": "Regaining Balance, Not Quitting Gaming",
+        "paragraphs": [
+          "After spending over 3,000 hours in Dota 2, I realized how easy it is to lose track of time while gaming. I built a small desktop tool that helps me (and anyone else who wants it) set healthy limits on play sessions."
+        ]
+      },
+      {
+        "id": "dt-how",
+        "type": "features",
+        "eyebrow": "How It Works",
+        "title": "Simple & Consent-First",
+        "items": [
+          "Quietly monitors how long Dota 2 has been running.",
+          "Once it reaches the set limit (default: 3 hours), it closes the game reminding you to take a break.",
+          "Planned: Steam integration, custom daily play-time limits, and multi-game support."
+        ]
+      },
+      {
+        "id": "dt-quote",
+        "type": "quote",
+        "text": "This project started as a personal experiment in self-discipline, shared so others can use it responsibly."
+      },
+      {
+        "id": "dt-link",
+        "type": "linkCta",
+        "label": "GitHub Download Link",
+        "url": "https://github.com/Behram-Khan-1/Dota-2-Limiter",
+        "note": "Source code and setup instructions"
+      }
+    ]
+  },
+  {
+    "id": "startup-kickoff",
+    "slug": "startup-kickoff",
+    "title": "Startup Update #01 — Edit Me in /editor",
+    "category": "startup",
+    "date": "2026-12-19",
+    "readTime": "1 min read",
+    "excerpt": "Starter post for your startup progress, course launch notes, and behind-the-scenes lessons.",
+    "cardStyle": "overlay",
+    "coverImage": "",
+    "published": true,
+    "blocks": [
+      {
+        "id": "su-prose",
+        "type": "prose",
+        "eyebrow": "Startup Update",
+        "title": "Share What You’re Building",
+        "paragraphs": [
+          "Use the local /editor to update this post with real milestones, screenshots, stats, quotes, and links to your startup or course."
+        ]
+      }
+    ]
+  }
+]

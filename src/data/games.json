@@ -1,0 +1,759 @@
+[
+  {
+    "id": "pathfall",
+    "slug": "pathfall",
+    "title": "Pathfall",
+    "tagline": "New project — details, GIFs, design decisions, and systems breakdown coming next.",
+    "category": "games",
+    "year": "2026",
+    "status": "Draft / Fill Details",
+    "company": "",
+    "featured": true,
+    "published": true,
+    "accentColor": "#2b6b59",
+    "coverMedia": "",
+    "mediaKind": "image",
+    "tags": ["Unity", "Game Design", "New Project"],
+    "specs": {
+      "role": "Designer & Developer",
+      "engine": "Unity",
+      "teamSize": "TBD",
+      "timeline": "TBD",
+      "platform": "TBD"
+    },
+    "links": [],
+    "pageMode": "both",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "pf-overview",
+        "type": "prose",
+        "eyebrow": "Overview",
+        "title": "About Pathfall",
+        "paragraphs": [
+          "Ready to fill in 1-by-1: pitch, core fantasy, target audience, and your exact role on Pathfall."
+        ]
+      }
+    ],
+    "systemsBlocks": [
+      {
+        "id": "pf-sys-intro",
+        "type": "prose",
+        "eyebrow": "Systems & Code",
+        "title": "Architecture & Key Mechanics",
+        "paragraphs": [
+          "Ready to add isolated mechanic GIFs, state-machine flows, engineering trade-offs, and annotated code snippets."
+        ]
+      }
+    ],
+    "devlogEntries": []
+  },
+  {
+    "id": "pakistani-folklore-horror",
+    "slug": "pakistani-folklore-horror",
+    "title": "Unannounced — Pakistani Folklore Horror",
+    "tagline": "Atmospheric horror game rooted in Pakistani & Pashtun folklore (in early development).",
+    "category": "games",
+    "year": "2026",
+    "status": "In Development",
+    "company": "",
+    "featured": false,
+    "published": true,
+    "accentColor": "#7f2d26",
+    "coverMedia": "",
+    "mediaKind": "image",
+    "tags": ["Horror", "Folklore", "Narrative Design"],
+    "specs": {
+      "role": "Creator / Designer & Dev",
+      "engine": "TBD",
+      "teamSize": "TBD",
+      "timeline": "Ongoing",
+      "platform": "PC"
+    },
+    "links": [],
+    "pageMode": "both",
+    "devlogEnabled": true,
+    "designBlocks": [
+      {
+        "id": "pfh-overview",
+        "type": "prose",
+        "eyebrow": "Overview",
+        "title": "Concept & Cultural Direction",
+        "paragraphs": [
+          "Unannounced horror project drawing on authentic Pakistani folklore, atmosphere, and cultural storytelling. We will flesh out non-spoiler design pillars and tension mechanics here."
+        ]
+      }
+    ],
+    "systemsBlocks": [
+      {
+        "id": "pfh-sys",
+        "type": "prose",
+        "eyebrow": "Systems & Code",
+        "title": "Atmosphere & Horror Systems",
+        "paragraphs": [
+          "Placeholder for AI stalker logic, audio triggers, lighting systems, or narrative state management."
+        ]
+      }
+    ],
+    "devlogEntries": [
+      {
+        "id": "pfh-d1",
+        "date": "2026",
+        "title": "Early Pre-Production",
+        "body": "Placeholder entry — toggle Devlog off in /editor if you'd rather keep this game quiet until announcement."
+      }
+    ]
+  },
+  {
+    "id": "a-rangers-journey",
+    "slug": "a-rangers-journey",
+    "title": "A Ranger’s Journey",
+    "tagline": "Educational wildlife conservation adventure teaching kids to protect forests and coexist with wildlife.",
+    "category": "games",
+    "year": "2024",
+    "status": "Completed (FYP)",
+    "company": "UET Peshawar",
+    "featured": false,
+    "published": true,
+    "accentColor": "#015b07",
+    "coverMedia": "/img/projects/rangersjourney.gif",
+    "mediaKind": "gif",
+    "tags": ["Unreal Engine 4", "Lead Designer", "Project Manager", "Educational"],
+    "specs": {
+      "role": "Lead Designer & PM",
+      "engine": "Unreal Engine 4",
+      "teamSize": "3 People",
+      "timeline": "Final Year Project",
+      "platform": "PC"
+    },
+    "links": [
+      { "label": "Play on itch.io", "url": "https://jangomango2001.itch.io/a-rangers-journey", "style": "accent" },
+      { "label": "Game Videos", "url": "https://drive.google.com/drive/folders/1cJa68Bm0u3rgnsHMbNpEJabtnn90x8qg", "style": "secondary" }
+    ],
+    "pageMode": "both",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "rj-overview",
+        "type": "prose",
+        "eyebrow": "Overview",
+        "title": "Inspired by the 2022 Pakistan Floods",
+        "paragraphs": [
+          "A Ranger’s Journey is an educational adventure game created as my Final Year Project, aimed at teaching children about wildlife conservation through exploration and storytelling. Players take on the role of a forest ranger, guided by a senior ranger over radio communication, learning how to interact with wild animals and protect nature responsibly.",
+          "The idea was inspired by the 2022 floods in Pakistan, which devastated wildlife sanctuaries and forests, leading many locals to rely on firewood for survival — a short-term solution with long-term ecological costs.",
+          "I handled the complete visual and experiential design — Environment and Level Design, Scenario Planning, Storytelling Materials, Lighting, World Building, Sound Design, and Character Animations (using Cascadeur & Blender)."
+        ]
+      },
+      {
+        "id": "rj-features",
+        "type": "features",
+        "eyebrow": "Core Features",
+        "title": "What Players Do",
+        "items": [
+          "Camera System — Capture photos and videos of animals to update an in-game logbook with educational facts.",
+          "Exploration & Learning — Observe animals in their natural habitats and discover how to care for the environment.",
+          "Kid-Friendly Design — Built to educate safely, avoiding actions children could imitate in real life (like giving medicine to animals)."
+        ]
+      },
+      {
+        "id": "rj-pm",
+        "type": "postmortem",
+        "eyebrow": "Reflection",
+        "title": "Team & Production Notes",
+        "wentWell": [
+          "Cohesive visual mood, storytelling, and educational safety framing.",
+          "Strong end-to-end ownership across level design, lighting, audio, and animation."
+        ],
+        "doDifferently": [
+          "Communication with two quiet coders was the hardest part — structured design docs and visual references earlier would have helped a lot."
+        ]
+      }
+    ],
+    "systemsBlocks": [
+      {
+        "id": "rj-sys-note",
+        "type": "prose",
+        "eyebrow": "Systems & Pipeline",
+        "title": "Animation, Level & Logbook Pipeline",
+        "paragraphs": [
+          "Placeholder ready for deeper technical breakdown: Cascadeur & Blender animation workflow, UE4 level streaming/lighting setup, and camera-to-logbook capture logic."
+        ]
+      }
+    ],
+    "devlogEntries": []
+  },
+  {
+    "id": "dna-racing",
+    "slug": "dna-racing",
+    "title": "DNA Racing — Deterministic Racing Simulation",
+    "tagline": "Seed-identical competitive racing simulation replacing erratic physics AI with custom deterministic race logic.",
+    "category": "systems",
+    "year": "2025",
+    "status": "Shipped / Reused",
+    "company": "Aptech Media",
+    "featured": false,
+    "published": true,
+    "accentColor": "#2f5c7a",
+    "coverMedia": "/img/projects/DNARACING.gif",
+    "mediaKind": "gif",
+    "tags": ["Unity", "Deterministic AI", "Core Systems", "C#"],
+    "specs": {
+      "role": "Core Systems & Algorithm Dev",
+      "engine": "Unity",
+      "teamSize": "2 Developers",
+      "timeline": "Core System in 1 Week",
+      "platform": "Web / Competitive"
+    },
+    "links": [
+      { "label": "Live Link", "url": "https://fbike.dnaracing.run/claim-trainer?", "style": "accent" }
+    ],
+    "pageMode": "both",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "dna-overview",
+        "type": "prose",
+        "eyebrow": "Overview",
+        "title": "Exciting Races With Guaranteed Outcomes",
+        "paragraphs": [
+          "DNA Racing is a deterministic racing simulation where every race, when replayed with the same seed, produces identical results — including player paths, positions, and timings.",
+          "I developed the main algorithm and core race logic, while another developer worked on UI and visual presentation. The system was approved as the project's core architecture and is now being reused for a horse racing simulation."
+        ]
+      },
+      {
+        "id": "dna-gallery",
+        "type": "gallery",
+        "eyebrow": "Screenshots",
+        "title": "In-Game Views",
+        "layout": "phones",
+        "items": [
+          { "url": "https://i.ibb.co/dwPWvSRW/rac3.png", "caption": "Race view" },
+          { "url": "https://i.ibb.co/wZJSH117/rac2.png", "caption": "Overtaking" },
+          { "url": "https://i.ibb.co/TDcGV3V5/rac1.png", "caption": "Finish state" }
+        ]
+      }
+    ],
+    "systemsBlocks": [
+      {
+        "id": "dna-metrics",
+        "type": "metrics",
+        "eyebrow": "Technical Highlights",
+        "title": "By the Numbers",
+        "items": [
+          { "value": "100%", "label": "Deterministic Replay" },
+          { "value": "1 Week", "label": "Independent Rewrite" },
+          { "value": "2 Games", "label": "Reused Across Titles" },
+          { "value": "0 Drift", "label": "Physics Desyncs" }
+        ]
+      },
+      {
+        "id": "dna-eng-decision",
+        "type": "decision",
+        "eyebrow": "Engineering Decision",
+        "title": "Replacing Unity Physics AI Agents With Custom Race Logic",
+        "tag": "Architecture",
+        "problem": "The initial AI-agent simulation using Unity physics could not guarantee deterministic behavior due to floating-point/physics inconsistencies across replays.",
+        "options": "Keep fighting Unity physics determinism settings vs. design a fully custom deterministic path/overtake race algorithm driven by seed and database timings.",
+        "decision": "Built a custom race logic system where racers dynamically turn, overtake, corner realistically, and avoid collisions while hitting pre-defined timings and outcomes.",
+        "result": "Delivered the complete system independently in one week while preserving natural racing feel. Approved as the production core and reused for horse racing."
+      }
+    ],
+    "devlogEntries": []
+  },
+  {
+    "id": "be-cute",
+    "slug": "be-cute",
+    "title": "BE CUTE",
+    "tagline": "Round is cute, Squares are cool — an absurd isometric jam game about forcefully making everything round.",
+    "category": "jams",
+    "year": "2025",
+    "status": "Game Jam Entry",
+    "company": "Aalto University GN Jam 2025",
+    "featured": false,
+    "published": true,
+    "accentColor": "#148761",
+    "coverMedia": "https://i.ibb.co/QvcGNz4r/61873874-7f31-4352-9b8d-43c33de36f2b-1.jpg",
+    "mediaKind": "image",
+    "tags": ["Unity", "Isometric", "Combat", "Game Jam"],
+    "specs": {
+      "role": "Solo Developer & Designer",
+      "engine": "Unity",
+      "teamSize": "Solo",
+      "timeline": "GN Jam 2025",
+      "platform": "PC (itch.io)"
+    },
+    "links": [
+      { "label": "Play on itch.io", "url": "https://behram-khan.itch.io/be-cute", "style": "accent" }
+    ],
+    "pageMode": "design",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "bc-embed",
+        "type": "embed",
+        "eyebrow": "Gameplay Video",
+        "title": "Watch BE CUTE in Action",
+        "url": "https://youtu.be/XVRsFk7axu8"
+      },
+      {
+        "id": "bc-overview",
+        "type": "prose",
+        "eyebrow": "Overview & Iteration",
+        "title": "From Face-Cutting to Cute Slapstick Warfare",
+        "paragraphs": [
+          "Made for Aalto University GN Jam 2025 with the theme CUTE. Initially I considered a game about tearing characters' faces into perfect round shapes with NPCs reacting to your cutting skills, but dropped that idea.",
+          "Instead, you grow up in a world where round shapes fought wars against other shapes and now you 'help' squares and animals become round forcefully. It was my first isometric game, first combat/combo system, and first time making cutscenes — plus I gave Miss Solip the Naruto run and a grenade launcher."
+        ]
+      },
+      {
+        "id": "bc-features",
+        "type": "features",
+        "eyebrow": "Built During the Jam",
+        "title": "Main Features",
+        "items": [
+          "Isometric Controller",
+          "Cutscenes (first time building them)",
+          "Combat System + Combo System",
+          "Custom Character Animations & Shape Conversion"
+        ]
+      },
+      {
+        "id": "bc-gallery",
+        "type": "gallery",
+        "eyebrow": "Screenshots & Concepts",
+        "title": "Visual Gallery",
+        "layout": "phones",
+        "items": [
+          { "url": "https://i.ibb.co/SX9q5yXF/image.png" },
+          { "url": "https://i.ibb.co/67WpCmj7/image.png" },
+          { "url": "https://i.ibb.co/bRqHGXmx/image.png" },
+          { "url": "https://i.ibb.co/d0krqJ7s/image.png" },
+          { "url": "https://i.ibb.co/B2KP0g9j/image.png" },
+          { "url": "https://i.ibb.co/LVSScmJ/b1.png" },
+          { "url": "https://i.ibb.co/t0LCT4v/anna-round.jpg" }
+        ]
+      }
+    ],
+    "systemsBlocks": [],
+    "devlogEntries": []
+  },
+  {
+    "id": "youtopia-sports",
+    "slug": "youtopia-sports",
+    "title": "Youtopia Sports — Mobile Mini-Games & Originals",
+    "tagline": "Curated collection of original prototypes and rapid tap/swipe arcade sports games shipped at Youtopia Sports.",
+    "category": "games",
+    "year": "2026",
+    "status": "Studio Collection",
+    "company": "Youtopia Sports",
+    "featured": false,
+    "published": true,
+    "accentColor": "#c84b31",
+    "coverMedia": "",
+    "mediaKind": "image",
+    "tags": ["Mobile", "Arcade", "Rapid Production", "Original + Reskins"],
+    "specs": {
+      "role": "Game Developer",
+      "engine": "Unity",
+      "teamSize": "Studio Team",
+      "timeline": "Multiple Titles",
+      "platform": "iOS / Android"
+    },
+    "links": [],
+    "pageMode": "both",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "ys-intro",
+        "type": "prose",
+        "eyebrow": "Curated Collection",
+        "title": "Keeping the Portfolio Focused",
+        "paragraphs": [
+          "Rather than crowding the main grid with lots of small hyper-casual titles, this single page collects everything shipped at Youtopia Sports — highlighting the original games first and grouping the tap/swipe arcade sports games together as rapid mobile production experience."
+        ]
+      },
+      {
+        "id": "ys-features",
+        "type": "features",
+        "eyebrow": "Planned Sections",
+        "title": "Games to Add Here",
+        "items": [
+          "Original Games (highlight gameplay feel, controls & mechanics)",
+          "Tap / Swipe Arcade Sports Games (compact GIF gallery showing polish & shipping speed)"
+        ]
+      }
+    ],
+    "systemsBlocks": [
+      {
+        "id": "ys-sys",
+        "type": "prose",
+        "eyebrow": "Reusable Architecture",
+        "title": "Rapid Mobile Shipping Patterns",
+        "paragraphs": [
+          "Placeholder ready for reusable input controllers, swipe/ball-trajectory physics, UI templates, and mobile optimization notes."
+        ]
+      }
+    ],
+    "devlogEntries": []
+  },
+  {
+    "id": "roguelike-shooter",
+    "slug": "roguelike-shooter",
+    "title": "Roguelike Shooter (Pure Java)",
+    "tagline": "Engine-free top-down roguelike shooter built in pure Java AWT/Swing to teach OOP, AI state machines, and GitHub.",
+    "category": "systems",
+    "year": "2025",
+    "status": "Teaching Project",
+    "company": "UET Peshawar",
+    "featured": false,
+    "published": true,
+    "accentColor": "#970707",
+    "coverMedia": "/img/projects/6.gif",
+    "mediaKind": "gif",
+    "tags": ["Pure Java", "AI State Machine", "OOP", "No Engine"],
+    "specs": {
+      "role": "Developer & Instructor",
+      "engine": "None (Java AWT/Swing)",
+      "teamSize": "Solo Teaching Demo",
+      "timeline": "2025",
+      "platform": "Desktop (Java)"
+    },
+    "links": [
+      { "label": "GitHub Repo", "url": "https://github.com/Behram-Khan-1/RougeLike2025", "style": "accent" }
+    ],
+    "pageMode": "both",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "rl-embed",
+        "type": "embed",
+        "eyebrow": "Demo Video",
+        "title": "Gameplay Showcase",
+        "url": "https://youtu.be/4XZgP4AaV9Y"
+      },
+      {
+        "id": "rl-overview",
+        "type": "prose",
+        "eyebrow": "Overview",
+        "title": "Waves, Synergy & Chest Progression",
+        "paragraphs": [
+          "A top-down roguelike shooter built entirely in pure Java as a teaching project for students at UET Peshawar — demonstrating OOP, AI state machines, dynamic difficulty, and GitHub without any external game engine.",
+          "Four distinct enemy archetypes create team synergy: Square (standard shooter), Diamond (durable tank providing cover), Circle (fast triple-spread assault), and Healer (non-attacking support that heals nearby allies)."
+        ]
+      },
+      {
+        "id": "rl-features",
+        "type": "features",
+        "eyebrow": "Core Features",
+        "title": "Mechanics Included",
+        "items": [
+          "Player movement, shooting & wall-blocked projectiles",
+          "4 distinct enemy types with tank/healer synergy",
+          "State-based AI system (Idle/Patrol, Chase, Attack)",
+          "Coin drops, hearts, random rarity chests & stat upgrades",
+          "Dynamic difficulty scaling with time and performance"
+        ]
+      }
+    ],
+    "systemsBlocks": [
+      {
+        "id": "rl-metrics",
+        "type": "metrics",
+        "eyebrow": "Technical Highlights",
+        "title": "Built From Scratch",
+        "items": [
+          { "value": "0 Engines", "label": "Pure Java AWT/Swing" },
+          { "value": "4 Types", "label": "Enemy AI Archetypes" },
+          { "value": "3 States", "label": "FSM Per Enemy" },
+          { "value": "Custom", "label": "Wall/Entity Collision" }
+        ]
+      },
+      {
+        "id": "rl-flow",
+        "type": "flow",
+        "eyebrow": "State Machine",
+        "title": "Enemy AI Flow",
+        "description": "AI behavior updates dynamically based on distance, line-of-sight obstacles, and player actions.",
+        "nodes": [
+          { "label": "Idle / Patrol" },
+          { "label": "Player Detected", "highlight": true },
+          { "label": "Chase" },
+          { "label": "Attack in Range", "highlight": true }
+        ]
+      }
+    ],
+    "devlogEntries": []
+  },
+  {
+    "id": "poha-elab",
+    "slug": "poha-elab",
+    "title": "Poha eLab — Educational Simulation Initiative",
+    "tagline": "Trilingual (English, Urdu, Pashto) interactive physics, chemistry, and biology simulations for students in Pakistan.",
+    "category": "apps",
+    "year": "2023–2024",
+    "status": "Milestone / Unlaunched",
+    "company": "KPK Government / EncoderByte",
+    "featured": false,
+    "published": true,
+    "accentColor": "#1d2b8a",
+    "coverMedia": "/img/projects/PohaLab.jpg",
+    "mediaKind": "image",
+    "tags": ["Unity", "WebGL", "Android", "Team Lead"],
+    "specs": {
+      "role": "Intern → Team Lead",
+      "engine": "Unity",
+      "teamSize": "Multi-discipline Team",
+      "timeline": "2023–2024",
+      "platform": "WebGL & Android"
+    },
+    "links": [
+      { "label": "News Article", "url": "https://www.thenews.com.pk/print/1078214-virtual-science-laboratory-on-cards-to-empower-students", "style": "secondary" }
+    ],
+    "pageMode": "design",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "pe-overview",
+        "type": "prose",
+        "eyebrow": "Overview",
+        "title": "Accessible Science Learning Across Three Languages",
+        "paragraphs": [
+          "I contributed to Poha eLab, a provincial government initiative developing educational science simulations for underprivileged, orphaned, and refugee students across Pakistan in English, Urdu, and Pashto.",
+          "I started as an intern after presenting a prototype and advanced to Team Lead, coordinating between government officials, 3D modelers, and fellow developers."
+        ]
+      },
+      {
+        "id": "pe-features",
+        "type": "features",
+        "eyebrow": "Scope",
+        "title": "Main Features",
+        "items": [
+          "Class 9–10 physics, chemistry, and biology experiments gamified",
+          "Trilingual support: English, Urdu, and Pashto",
+          "Deployed for both WebGL and Android"
+        ]
+      },
+      {
+        "id": "pe-gallery",
+        "type": "gallery",
+        "eyebrow": "Screenshots",
+        "title": "Simulation Views",
+        "layout": "phones",
+        "items": [
+          { "url": "https://i.ibb.co/ZzWNfyyZ/IMG-20251103-WA0021.jpg" },
+          { "url": "https://i.ibb.co/fYFqH2kX/IMG-20251103-WA0020.jpg" },
+          { "url": "https://i.ibb.co/XrZNjdys/IMG-20251103-WA0019.jpg" },
+          { "url": "https://i.ibb.co/1fPRk8Xn/IMG-20251103-WA0018.jpg" },
+          { "url": "https://i.ibb.co/7dMsdsLn/IMG-20251103-WA0017.jpg" }
+        ]
+      }
+    ],
+    "systemsBlocks": [],
+    "devlogEntries": []
+  },
+  {
+    "id": "flying-endless-runner",
+    "slug": "flying-endless-runner",
+    "title": "Flying Endless Runner",
+    "tagline": "Mobile flying endless runner focused on responsive controls, difficulty curves, and research-backed pacing.",
+    "category": "games",
+    "year": "2025",
+    "status": "In Development",
+    "company": "Aptech Media",
+    "featured": false,
+    "published": true,
+    "accentColor": "#930b5a",
+    "coverMedia": "/img/projects/SegaOfWings.png",
+    "mediaKind": "image",
+    "coverOrientation": "portrait",
+    "tags": ["Unity", "Level Design", "Object Pooling", "Mobile"],
+    "specs": {
+      "role": "Sole Game Designer & Dev",
+      "engine": "Unity",
+      "teamSize": "Solo Dev + Artist/UI",
+      "timeline": "2025",
+      "platform": "Mobile"
+    },
+    "links": [],
+    "pageMode": "both",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "fer-overview",
+        "type": "prose",
+        "eyebrow": "Overview",
+        "title": "Designing Satisfying Flight & Pacing",
+        "paragraphs": [
+          "A mobile flying endless runner developed at Aptech Media focused on smooth, responsive flying controls and engaging obstacle-dodging flow.",
+          "I studied research papers and analyzed successful endless runners to refine difficulty scaling, rhythm, and obstacle patterns, while collaborating with a Figma UI designer and 3D artist."
+        ]
+      },
+      {
+        "id": "fer-features",
+        "type": "features",
+        "eyebrow": "Responsibilities",
+        "title": "What I Owned",
+        "items": [
+          "Level Design & Game Flow — balancing speed, distance, and difficulty curves",
+          "Game Design Research — studying runner pacing and obstacle pattern papers",
+          "Object Pooling & Optimization — efficient mobile spawning systems",
+          "UI/UX Animation — implementing Figma interfaces inside Unity"
+        ]
+      }
+    ],
+    "systemsBlocks": [
+      {
+        "id": "fer-sys",
+        "type": "prose",
+        "eyebrow": "Optimization",
+        "title": "Object Pooling & Dynamic Spawner",
+        "paragraphs": [
+          "Placeholder ready for spawning curve math, pooling architecture, and frame-time notes."
+        ]
+      }
+    ],
+    "devlogEntries": []
+  },
+  {
+    "id": "joygram",
+    "slug": "joygram",
+    "title": "Joygram — AI Animated Greeting App",
+    "tagline": "iOS Unity app turning short text prompts into personalized voice-acted, lip-synced 3D cartoon greetings.",
+    "category": "apps",
+    "year": "2025",
+    "status": "On Hold",
+    "company": "Aptech Media",
+    "featured": false,
+    "published": true,
+    "accentColor": "#a22020",
+    "coverMedia": "/img/projects/mickey.gif",
+    "mediaKind": "gif",
+    "coverOrientation": "portrait",
+    "tags": ["Unity", "AI Voice", "Lip Sync", "iOS"],
+    "specs": {
+      "role": "Sole Unity Programmer",
+      "engine": "Unity",
+      "teamSize": "1 Dev + Art/Rig/UI",
+      "timeline": "2025",
+      "platform": "iOS"
+    },
+    "links": [],
+    "pageMode": "systems",
+    "devlogEnabled": false,
+    "designBlocks": [],
+    "systemsBlocks": [
+      {
+        "id": "jg-overview",
+        "type": "prose",
+        "eyebrow": "Overview",
+        "title": "Real-Time AI Performance Pipeline",
+        "paragraphs": [
+          "Joygram lets users pick a stylized cartoon character, enter a prompt (e.g., 'Happy birthday Behram'), expand it into a 30–40 second script, generate an AI voice, and play a synchronized animated performance in Unity.",
+          "As the sole programmer, I integrated rigged assets, animations, and UI while optimizing runtime playback for iOS."
+        ]
+      },
+      {
+        "id": "jg-features",
+        "type": "features",
+        "eyebrow": "Core Systems",
+        "title": "Built End-to-End",
+        "items": [
+          "AI Prompt Expansion — converts short inputs into personalized scripts",
+          "Voice AI Integration — generates speech in matching character voices",
+          "Animation Selection Algorithm — picks body animations & gestures based on speech timing and emotion",
+          "Lip Sync & Facial Expressions — custom synchronization driven by generated audio"
+        ]
+      }
+    ],
+    "devlogEntries": []
+  },
+  {
+    "id": "chemistry-experiment-prototype",
+    "slug": "chemistry-experiment-prototype",
+    "title": "Chemistry Experiment Prototype",
+    "tagline": "Data-driven Unity simulation prototype using ScriptableObjects and modular design patterns.",
+    "category": "systems",
+    "year": "2024",
+    "status": "Prototype",
+    "company": "Aptech Media",
+    "featured": false,
+    "published": true,
+    "accentColor": "#5f6368",
+    "coverMedia": "https://i.ibb.co/tND4x4V/sim.png",
+    "mediaKind": "image",
+    "tags": ["Unity", "ScriptableObjects", "Design Patterns"],
+    "specs": {
+      "role": "Unity Developer",
+      "engine": "Unity",
+      "teamSize": "Solo Prototype",
+      "timeline": "2024",
+      "platform": "PC / WebGL"
+    },
+    "links": [],
+    "pageMode": "systems",
+    "devlogEnabled": false,
+    "designBlocks": [],
+    "systemsBlocks": [
+      {
+        "id": "ch-embed",
+        "type": "embed",
+        "eyebrow": "Prototype Video",
+        "title": "Simulation Demo",
+        "url": "https://www.youtube.com/embed/VdqLiiDq4nY"
+      },
+      {
+        "id": "ch-features",
+        "type": "features",
+        "eyebrow": "Architecture",
+        "title": "Key Technical Decisions",
+        "items": [
+          "ScriptableObject-driven experiment steps for rapid iteration",
+          "Combined multiple design patterns to keep steps reusable and adjustable"
+        ]
+      }
+    ],
+    "devlogEntries": []
+  },
+  {
+    "id": "metal-heart-clones",
+    "slug": "metal-heart-clones",
+    "title": "Spider-Man & Assassin’s Creed Mobile Clones",
+    "tagline": "Early commercial mobile game work adapting action mechanics, UI, and Leap of Faith animations.",
+    "category": "games",
+    "year": "2023",
+    "status": "Shipped Mobile",
+    "company": "Metal Heart Game Studio",
+    "featured": false,
+    "published": true,
+    "accentColor": "#19828a",
+    "coverMedia": "/img/projects/spidermanswing.jpg",
+    "mediaKind": "image",
+    "tags": ["Unity", "Mobile", "Animation", "Junior Dev"],
+    "specs": {
+      "role": "Junior Game Developer",
+      "engine": "Unity",
+      "teamSize": "Studio Team",
+      "timeline": "2023",
+      "platform": "Android"
+    },
+    "links": [
+      { "label": "Studio Site", "url": "https://metalheartgame.com", "style": "secondary" }
+    ],
+    "pageMode": "design",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "mh-overview",
+        "type": "prose",
+        "eyebrow": "Studio Experience",
+        "title": "Learning Full Mobile Production Cycles",
+        "paragraphs": [
+          "At Metal Heart Game Studio, I contributed to two mobile titles — including a Spider-Man–style action game for Android and animation work recreating Assassin’s Creed’s iconic Leap of Faith.",
+          "Working closely with a senior developer taught me how commercial studios polish releases, reuse systems across projects, and optimize mobile performance."
+        ]
+      }
+    ],
+    "systemsBlocks": [],
+    "devlogEntries": []
+  }
+]

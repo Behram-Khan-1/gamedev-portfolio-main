@@ -1,0 +1,98 @@
+{
+  "summary": [
+    "I'm Behram Khan, a Game Designer, Developer, and Educator focused on creating meaningful, interactive experiences — combining strong gameplay systems with clear design intent.",
+    "I build games and tools in Unity & Unreal, teach Programming Fundamentals and OOP as a Visiting Lecturer at UET Peshawar, and aim to bring Pashtun culture and folklore into future games."
+  ],
+  "pdfUrl": "/d/BehramCV.pdf",
+  "photoUrl": "/img/behram.png",
+  "experience": [
+    {
+      "role": "Game Developer",
+      "company": "Youtopia Sports",
+      "period": "Current",
+      "description": "Building original mobile prototypes and rapid tap/swipe arcade sports titles for iOS and Android.",
+      "tags": ["Unity", "Mobile", "Arcade", "Rapid Production"]
+    },
+    {
+      "role": "Visiting Lecturer",
+      "company": "CSIT Department, UET Peshawar",
+      "period": "Jan 2025 – Present",
+      "description": "Teaching Programming Fundamentals and OOP to 200+ undergraduates using live coding projects, visual learning, and AI-assisted teaching.",
+      "tags": ["C++", "Java", "Unity", "Education Design"]
+    },
+    {
+      "role": "Game Developer",
+      "company": "Aptech Media",
+      "period": "Jan 2025 – Dec 2025",
+      "description": "Built a deterministic bike racing AI with realistic racing behavior and a character animation app with facial expressions, animation blending, and real-time lip sync.",
+      "tags": ["Unity", "C#", "Animation", "AI Systems"]
+    },
+    {
+      "role": "Backend Developer (Remote)",
+      "company": "MkProHub, Congo",
+      "period": "Sept 2024 – Dec 2024",
+      "description": "Developed a healthcare web platform using .NET and MySQL, integrated Pawapay API for mobile payments, and used Hangfire for background jobs.",
+      "tags": [".NET", "MySQL", "Pawapay API", "Hangfire"]
+    },
+    {
+      "role": "Lead Game Developer",
+      "company": "EncoderByte (Poha eLab Project)",
+      "period": "2023 – 2024",
+      "description": "Led modular science simulation development (physics, chemistry, biology). Designed reusable systems for interactive education deployed on WebGL and Android.",
+      "tags": ["Unity", "WebGL", "Educational Simulations"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc Computer Science",
+      "school": "University of Engineering and Technology, Peshawar",
+      "period": "2020 – 2024",
+      "highlights": [
+        "2nd Position Holder in BS Computer Science.",
+        "Final Year Project: A Ranger’s Journey — an educational wildlife simulation game.",
+        "Relevant Coursework: Data Science, Machine Learning, Game Development, Automata, Blockchain."
+      ]
+    }
+  ],
+  "awards": [
+    "Merit-Based Scholarship (2020–2024) — awarded 4 consecutive years",
+    "ETEA Topper (Non-Engineering) — highest marks in entrance exam 2020",
+    "2nd Position Holder in BS Computer Science (2024)"
+  ],
+  "volunteering": [
+    { "title": "HR Computer Cell Society – UET Peshawar (2022–2024)", "description": "Mediated student issues, organized departmental events, and supervised member recruitment." },
+    { "title": "Event Host & Organizer – Departmental Functions", "description": "Hosted orientation, farewell nights, and annual department events." },
+    { "title": "Game Development Workshop (2025)", "description": "Taught 8-hour weekend sessions on Unity and live-coded 5 projects with students." },
+    { "title": "Charity & Drives (2022–Present)", "description": "Organized and participated in charity, iftar, and blood donation drives." }
+  ],
+  "skillGroups": [
+    {
+      "title": "Game Development",
+      "items": [
+        { "name": "Unity (2D/3D)", "level": 5 },
+        { "name": "Gameplay Programming", "level": 5 },
+        { "name": "AI Systems", "level": 4 },
+        { "name": "Game Design", "level": 4 },
+        { "name": "Procedural Generation", "level": 3 }
+      ]
+    },
+    {
+      "title": "Software & Backend",
+      "items": [
+        { "name": ".NET / C#", "level": 4 },
+        { "name": "MySQL / Databases", "level": 4 },
+        { "name": "REST APIs", "level": 4 },
+        { "name": "Python", "level": 3 }
+      ]
+    },
+    {
+      "title": "Soft Skills",
+      "items": [
+        { "name": "Teaching & Mentoring", "level": 5 },
+        { "name": "Problem Solving", "level": 5 },
+        { "name": "Public Speaking", "level": 4 },
+        { "name": "Team Leadership", "level": 4 }
+      ]
+    }
+  ]
+}
