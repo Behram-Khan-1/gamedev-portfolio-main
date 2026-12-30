@@ -130,7 +130,12 @@ function formatBold(raw: string): string {
               <div
                 class="ph zoomable-img"
                 style="padding:0;overflow:hidden;"
+                :role="block.beforeMedia ? 'button' : undefined"
+                :tabindex="block.beforeMedia ? 0 : undefined"
+                :aria-label="block.beforeMedia ? `Zoom ${block.beforeCaption || block.title + ' before image'}` : undefined"
                 @click="openLightbox(block.beforeMedia, block.beforeCaption || `${block.title} — Before`)"
+                @keydown.enter.prevent="block.beforeMedia && openLightbox(block.beforeMedia, block.beforeCaption || `${block.title} — Before`)"
+                @keydown.space.prevent="block.beforeMedia && openLightbox(block.beforeMedia, block.beforeCaption || `${block.title} — Before`)"
               >
                 <MediaSmart :src="block.beforeMedia" label="Before" :sub="block.beforeCaption" />
               </div>
@@ -140,7 +145,12 @@ function formatBold(raw: string): string {
               <div
                 class="ph zoomable-img"
                 style="padding:0;overflow:hidden;"
+                :role="block.afterMedia ? 'button' : undefined"
+                :tabindex="block.afterMedia ? 0 : undefined"
+                :aria-label="block.afterMedia ? `Zoom ${block.afterCaption || block.title + ' after image'}` : undefined"
                 @click="openLightbox(block.afterMedia, block.afterCaption || `${block.title} — After`)"
+                @keydown.enter.prevent="block.afterMedia && openLightbox(block.afterMedia, block.afterCaption || `${block.title} — After`)"
+                @keydown.space.prevent="block.afterMedia && openLightbox(block.afterMedia, block.afterCaption || `${block.title} — After`)"
               >
                 <MediaSmart :src="block.afterMedia" label="After" :sub="block.afterCaption" />
               </div>
@@ -181,7 +191,12 @@ function formatBold(raw: string): string {
           <div
             class="system-card-media"
             :class="{ 'zoomable-img': !!block.mediaUrl }"
+            :role="block.mediaUrl ? 'button' : undefined"
+            :tabindex="block.mediaUrl ? 0 : undefined"
+            :aria-label="block.mediaUrl ? `Zoom ${block.title}` : undefined"
             @click="openLightbox(block.mediaUrl, block.title)"
+            @keydown.enter.prevent="block.mediaUrl && openLightbox(block.mediaUrl, block.title)"
+            @keydown.space.prevent="block.mediaUrl && openLightbox(block.mediaUrl, block.title)"
           >
             <MediaSmart :src="block.mediaUrl" label="System Demo GIF" sub="Upload mechanic preview in /editor" />
           </div>
@@ -211,7 +226,12 @@ function formatBold(raw: string): string {
           <div
             class="zoomable-img"
             style="border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden;"
+            role="button"
+            tabindex="0"
+            :aria-label="`Zoom ${block.diagramCaption || block.title || 'diagram'}`"
             @click="openLightbox(block.diagramUrl, block.diagramCaption || block.title || 'Diagram')"
+            @keydown.enter.prevent="openLightbox(block.diagramUrl, block.diagramCaption || block.title || 'Diagram')"
+            @keydown.space.prevent="openLightbox(block.diagramUrl, block.diagramCaption || block.title || 'Diagram')"
           >
             <MediaSmart :src="block.diagramUrl" fit="contain" :alt="block.diagramCaption || block.title" />
           </div>
@@ -313,6 +333,8 @@ function formatBold(raw: string): string {
               v-for="(_, si) in block.slides"
               :key="si"
               type="button"
+              role="tab"
+              :aria-selected="getSlideIndex(block.id, block.slides.length) === si"
               class="slide-dot"
               :class="{ 'is-active': getSlideIndex(block.id, block.slides.length) === si }"
               :aria-label="`Go to slide ${si + 1}`"
@@ -370,6 +392,9 @@ function formatBold(raw: string): string {
             <div
               class="gallery-frame"
               :class="{ 'zoomable-img': !!item.url, 'is-contain': block.fit === 'contain' }"
+              :role="item.url ? 'button' : undefined"
+              :tabindex="item.url ? 0 : undefined"
+              :aria-label="item.url ? `Zoom ${item.caption || block.title || 'image preview'}` : undefined"
               :style="
                 block.fit === 'contain' && block.layout === 'wide'
                   ? { maxHeight: '560px' }
@@ -379,6 +404,8 @@ function formatBold(raw: string): string {
                     }
               "
               @click="openLightbox(item.url, item.caption || block.title || 'Image preview')"
+              @keydown.enter.prevent="item.url && openLightbox(item.url, item.caption || block.title || 'Image preview')"
+              @keydown.space.prevent="item.url && openLightbox(item.url, item.caption || block.title || 'Image preview')"
             >
               <MediaSmart
                 :src="item.url"
@@ -562,6 +589,7 @@ function formatBold(raw: string): string {
   background: #141312;
   flex: 0 0 auto;
   max-height: 28vh;
+  max-height: 28dvh;
   overflow-y: auto;
   padding: 12px 48px 26px;
   text-align: left;
@@ -584,14 +612,20 @@ function formatBold(raw: string): string {
   padding: 14px 16px 4px;
 }
 .slide-dot {
-  width: 10px;
-  height: 10px;
+  position: relative;
+  width: 11px;
+  height: 11px;
   padding: 0;
   border-radius: 50%;
   border: 1.5px solid var(--line-strong);
   background: transparent;
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease;
+}
+.slide-dot::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
 }
 .slide-dot.is-active {
   background: var(--game-accent, var(--ink));
@@ -671,8 +705,25 @@ function formatBold(raw: string): string {
   transition: opacity 0.16s ease;
   pointer-events: none;
 }
-.zoomable-img:hover::after {
+.zoomable-img:hover::after,
+.zoomable-img:focus-visible::after {
   opacity: 1;
+}
+@media (hover: none) {
+  .zoomable-img::after {
+    content: '⤢ Tap to zoom';
+    opacity: 0.9;
+  }
+}
+@media (max-width: 768px), (pointer: coarse) {
+  .slide-fs-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .slides-dots {
+    gap: 18px;
+    padding: 18px 16px 10px;
+  }
 }
 .embed-frame {
   position: relative;

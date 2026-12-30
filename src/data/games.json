@@ -3,16 +3,16 @@
     "id": "pathfall",
     "slug": "pathfall",
     "title": "Pathfall",
-    "tagline": "A portrait mobile lane-battler where you draw each unit’s exact route. It works as a playable prototype, and it taught me a lot about why interesting mechanics do not always create deep strategy.",
+    "tagline": "A solo mobile Unity RTS and card-battler inspired by Clash Royale’s two bridges, testing what happens when players draw custom unit paths across connected lanes.",
     "category": "games",
-    "year": "2025–2026",
+    "year": "2026 - ongoing",
     "status": "Playable Prototype",
     "company": "Independent Project",
     "featured": true,
     "published": true,
     "accentColor": "#2b6b59",
-    "coverMedia": "",
-    "mediaKind": "gif",
+    "coverMedia": "/uploads/1798647886228-pathfall.webm",
+    "mediaKind": "video",
     "coverOrientation": "portrait",
     "tags": [
       "Unity",
@@ -27,7 +27,12 @@
       "timeline": "Ongoing Prototype",
       "platform": "Android / Mobile"
     },
-    "links": [],
+    "links": [
+      {
+        "label": "Play on itch.io",
+        "url": "https://behram-khan.itch.io/pathfall"
+      }
+    ],
     "pageMode": "both",
     "devlogEnabled": true,
     "designBlocks": [
@@ -40,39 +45,40 @@
         "slides": [
           {
             "imageUrl": "",
-            "title": "1. The Idea",
-            "text": "In Clash Royale, every unit crosses the same bridge. I wanted to expand that bridge into connecting lanes so players draw each unit’s exact route with **Diamonds**."
+            "title": "1. The Bridge Idea",
+            "text": "In Clash Royale, every unit crosses one of two bridges. I asked what would happen if those bridges expanded into connected lanes where players draw custom routes with **Diamonds**."
           },
           {
             "imageUrl": "",
-            "title": "2. Research & Feedback",
-            "text": "After building the path-drawing prototype, Indonesian game designer Arya Rakha pushed me to check market demand (**Castle Crush** already proved 3-lane mobile demand) and weigh **cognitive load**."
+            "title": "2. Sketching & Lane Count",
+            "text": "I sketched the map in MS Paint and greyboxed it in Unity. After designer **Arya Rakha** asked why I used three lanes instead of two, I tested both: two felt predictable, while three kept opponents guessing."
           },
           {
             "imageUrl": "",
-            "title": "3. Playtest Data",
-            "text": "Tested with **40–50 students** at a UET Peshawar event, then **13 players** in Round 2 (**5m 30s** avg session on Discord). Analytics showed most players drew straight lines and ignored turns."
+            "title": "3. Authority Bias vs. Real Data",
+            "text": "Testing with 50 of my own students brought glowing feedback from **authority bias**. Sharing builds on the **Pakistan Game Developers Discord** and checking **Unity Dashboard** data showed the real issue: card spamming beat planning, and players mostly drew straight lines."
           },
           {
             "imageUrl": "",
-            "title": "4. What Failed Honestly",
-            "text": "Adding 5 turn-based units and a Dota-style diagonal mid-lane did not fix depth. Opponents countered turn-units early, and the diagonal shortcut dragged every fight into the middle lane."
+            "title": "4. Two Failed Fixes",
+            "text": "I tried adding 5 path-reactive units and a **Dota 2-inspired** diagonal middle lane. Neither fixed depth. Opponents countered turn units early, and the diagonal pulled every fight into the middle."
           },
           {
             "imageUrl": "",
-            "title": "5. Status & Engineering",
-            "text": "Playable prototype with **Unity NGO** multiplayer, **UnitData ScriptableObjects**, and a **carrot-on-a-stick** NavMesh movement workaround with **mass-based collision**."
+            "title": "5. Back to MS Paint",
+            "text": "After two failed fixes, I went back to MS Paint to rethink the core loop. The prototype runs on **Unity NGO** multiplayer, **ScriptableObject** decks, **mass-based collision**, AI, and a live balance menu."
           }
-        ]
+        ],
+        "showImages": false
       },
       {
         "id": "pf-overview",
         "type": "prose",
-        "eyebrow": "01 / Overview",
+        "eyebrow": "01 / Origin & Concept",
         "title": "Starting With the Bridge Problem",
         "paragraphs": [
-          "Pathfall started with a simple observation while playing Clash Royale. Every ground unit heading left or right gets funneled through the same narrow bridge. I wondered what would happen if I expanded that bridge into connecting middle lanes and let players draw each unit’s exact route.",
-          "The goal was to build a portrait mobile strategy battler where picking a route matters as much as picking a card. It is currently a playable prototype. The core interaction works, even though the overall game feel is not yet where I want it."
+          "Pathfall started as a multi-lane **Age of War** experiment. When I switched from 2D to 3D and from landscape to portrait, it started looking much closer to **Clash Royale**, where every ground unit heading left or right gets funneled through the same two bridges.",
+          "I wondered what would happen if those bridges expanded into connected parallel lanes where players draw custom unit paths, making route choice matter as much as card choice. I wanted matches to feel tense and reward players who outplayed their opponents."
         ]
       },
       {
@@ -80,7 +86,7 @@
         "type": "gallery",
         "eyebrow": "",
         "title": "",
-        "description": "clash royale with 3 bridges",
+        "description": "Clash Royale with 3 bridges",
         "layout": "pair",
         "fit": "cover",
         "items": [
@@ -93,11 +99,11 @@
       {
         "id": "pf-refs",
         "type": "prose",
-        "eyebrow": "02 / Design Idea & Reference Gathering",
-        "title": "References, Sketches & Market Research",
+        "eyebrow": "02 / Sketching, References & Scope",
+        "title": "MS Paint, References & Greyboxing",
         "paragraphs": [
-          "Before locking down features, I defined what I wanted from the project and collected references from **Clash Royale** and its clones, **Castle Crush**, **Dota 2**, and **League of Legends**. Visual inspiration came from Supercell’s readable fantasy style, though I kept visuals intentionally unfinished until the gameplay felt right.",
-          "Early planning stayed lightweight: rough **MS Paint sketches** for lane layouts, a **Figma GDD** for notes and flows, and a simple **cube greybox** in Unity to test the path-drawing mechanic before spending time on art."
+          "Before coding, I sketched the arena and played through ideas in **MS Paint** and on paper, where flanking and switching lanes felt exciting. I also studied **Clash Royale**, **Castle Crush**, **Dota 2**, and **League of Legends**, keeping art rough until the gameplay worked.",
+          "In Unity, I greyboxed the map and path drawing. I briefly lost MVP focus by over-engineering three complex movement systems before catching myself and switching to simple **mass-based collision**, basic DPS combat, **wave AI**, and **analytics** so I could playtest quickly."
         ]
       },
       {
@@ -132,17 +138,17 @@
           {
             "num": "01 / RESOURCE",
             "title": "Generate Diamonds",
-            "detail": "Accumulate Diamonds and decide whether to spend now or hold for defense."
+            "detail": "Save Diamonds and decide whether to attack now or hold for defense."
           },
           {
             "num": "02 / INPUT",
             "title": "Select & Draw Route",
-            "detail": "Drag a unit card onto a lane and draw a path across connecting middle lanes."
+            "detail": "Drag a unit card onto a lane and draw a path across the connecting middle lanes."
           },
           {
             "num": "03 / COMBAT",
             "title": "Follow & Fight",
-            "detail": "Units follow your route, enter aggro range, fight, and resume their remaining path."
+            "detail": "Units follow your path, fight enemies in range, and continue along the rest of the route."
           },
           {
             "num": "04 / GOAL",
@@ -159,7 +165,7 @@
         "items": [
           {
             "title": "Routes need trade-offs",
-            "detail": "Drawing a longer or curved path should cost something and pay off in a specific situation."
+            "detail": "Taking a longer or curved route should cost something and pay off in the right moment."
           },
           {
             "title": "Units need distinct jobs",
@@ -167,32 +173,33 @@
           },
           {
             "title": "Spending costs opportunity",
-            "detail": "Dropping Diamonds on a slow setup should leave a window for the opponent to punish."
+            "detail": "Spending Diamonds on a slow setup should leave an opening for the opponent to punish."
           },
           {
             "title": "Counterplay over solo math",
-            "detail": "The opponent needs a fair chance to read and respond to every route."
+            "detail": "The opponent needs a fair chance to read and answer every route."
           }
         ]
       },
       {
-        "id": "pf-arya",
-        "type": "prose",
-        "eyebrow": "05 / First Prototype & Mentor Review",
-        "title": "Meeting With Arya Rakha",
-        "paragraphs": [
-          "Right after I got the path-drawing prototype working, I met with **Arya Rakha**, an Indonesian game designer with experience in arena battlers. He pushed me on practical questions before I built more content: Is there a real market for this genre? Why does 3 lanes beat 2? And can players handle the **cognitive load** of 3 lanes on a small phone screen? What fantasy does the game fulfill? What's unique without the path-drawing? Why would players choose this over other games?",
-          "For **market research**, I looked at **Castle Crush**, which already used a 3-lane mobile format with strong download numbers. That confirmed players would accept a 3-lane screen. Then I tested **2 lanes vs. 3 lanes** myself with a friend. With 2 lanes plus one connecting bridge, turning felt predictable: if a unit turned, you immediately knew which lane it would end up in. With 3 lanes, a unit turning from right to left could still turn again at the middle lane. That uncertainty kept you on edge, even when visual clarity needed work."
-        ]
+        "id": "pf-d-lanes",
+        "type": "decision",
+        "eyebrow": "05 / Mentor Review & Lane Count",
+        "title": "Why Three Lanes Instead of Two",
+        "tag": "Map Structure",
+        "problem": "Indonesian game designer Arya Rakha (an Erasmus Mundus graduate) challenged my setup early: why use three lanes instead of two, and would three lanes overload mobile players?",
+        "options": "Drop to 2 connected lanes for simplicity, or keep 3 connected lanes.",
+        "decision": "After seeing **Castle Crush** succeed with 3 lanes on mobile, I tested both 2-lane and 3-lane versions linked across the center.",
+        "result": "Two lanes felt predictable because once a unit turned, its destination was obvious. Three lanes kept opponents guessing whether a unit would turn again at the middle lane."
       },
       {
         "id": "pf-balance",
         "type": "prose",
-        "eyebrow": "06 / Mechanics, Balancing & Pacing",
+        "eyebrow": "06 / Mechanics & Balancing",
         "title": "Spreadsheets, DPS, TTK & Radar Charts",
         "paragraphs": [
-          "To avoid guessing unit stats, I studied unit-balancing breakdowns and built a **balancing spreadsheet** in Google Sheets tracking **Diamond cost**, health, attack speed, **DPS**, 1v1 **Time-to-Kill (TTK)**, and **tower damage as a percentage** instead of raw numbers. Seeing tower damage in percentages made it much easier to compare the Diamond-to-damage ratio across units.",
-          "Raw stats could not capture special powers, so I added a **radar chart** (nested triangles from 1 to 10) scoring each unit on **Utility**, **Health**, and **Attack**. Connecting those three points let me spot right away if a unit had too much utility on top of strong stats."
+          "Instead of guessing unit stats, I built a **balancing spreadsheet** in Google Sheets tracking **Diamond cost**, health, attack speed, **DPS**, 1v1 **Time-to-Kill (TTK)**, and **tower damage as a percentage**. Looking at tower damage in percentages made it much easier to compare each unit’s cost against its value.",
+          "Numbers alone could not show special powers, so I added a **radar chart** (nested triangles scored 1 to 10) for **Utility**, **Health**, and **Attack** to spot overpowered units quickly."
         ]
       },
       {
@@ -218,12 +225,12 @@
         "id": "pf-playtest-metrics",
         "type": "metrics",
         "eyebrow": "07 / Playtesting & Telemetry",
-        "title": "Testing Rounds & Session Data",
-        "description": "I tracked feedback in **Google Sheets** and monitored match behavior through the **Unity Dashboard** across a gaming event at UET Peshawar (where I previously taught), the Pakistan Game Dev Discord, and friends.",
+        "title": "Authority Bias vs. Honest Strangers",
+        "description": "I logged feedback in **Google Sheets** and tracked match behavior in the **Unity Dashboard** across UET Peshawar, the **Pakistan Game Developers Discord**, **NIC Peshawar**, and **Aptech**.",
         "items": [
           {
-            "value": "40–50",
-            "label": "UET Event Testers"
+            "value": "~50",
+            "label": "Own Students (UET)"
           },
           {
             "value": "13",
@@ -231,7 +238,11 @@
           },
           {
             "value": "5m 30s",
-            "label": "Avg play Session (Discord)"
+            "label": "Avg Session (Discord)"
+          },
+          {
+            "value": "< 450 / 1800",
+            "label": "Paths Using Turns"
           }
         ]
       },
@@ -239,11 +250,10 @@
         "id": "pf-playtest-arc",
         "type": "prose",
         "eyebrow": "Round 1 → Round 2",
-        "title": "What Players Actually Said",
+        "title": "What Players Actually Did",
         "paragraphs": [
-          "In Round 1, students liked drawing paths immediately. The complaints were about feel and pacing: matches felt too fast and casual to think ahead, towers lacked destruction audio, and combat feedback was weak. I added sound effects, screen shake, and hit feedback using Unity asset packs and KayKit models so I could keep iterating fast.",
-          "Round 2 (13 testers) brought harder feedback. Players wanted a proper tutorial, flagged overpowered spells, and still said the match felt casual. Checking the **Unity Dashboard** analytics explained why: most players were just drawing straight paths and rarely touching the connecting middle lanes.",
-          "I noted all feedback, saw frequency of similar feedback and ordered them by how they affect the core game."
+          "My first playtest with **~50 of my own students** at UET Peshawar brought overwhelmingly positive feedback. That was **authority bias**, not good design. Students did not want to criticize their teacher.",
+          "When I shared builds on the **Pakistan Game Developers Discord**, I got real criticism: matches felt casual, **card spamming beat planning**, and **Unity Dashboard** data showed players mostly drew straight lines instead of switching lanes. Testers at **NIC Peshawar** and **Aptech** also pointed out flat visuals and weak combat feedback."
         ]
       },
       {
@@ -269,7 +279,7 @@
           },
           {
             "url": "/uploads/1797735968861-screenshot-2026-12-20-080421.png",
-            "caption": "Players used pathdrawing less than 450 times out of 1800 "
+            "caption": "Players used pathdrawing less than 450 times out of 1800"
           }
         ]
       },
@@ -279,10 +289,10 @@
         "eyebrow": "08 / Iteration A — Unit Mechanics",
         "title": "Adding 5 Path-Reactive Units",
         "tag": "Incentives",
-        "problem": "Analytics showed players drew straight lines because turning gave no mechanical reward.",
-        "options": "Force turns, remove extra lanes, or tie unit abilities directly to path shape and distance.",
-        "decision": "I added 5 path-reactive units: Growth Tank, Splitting Unit, Distance-Scaling Damage Unit, Straight-Path Sprinter, and Stealth Assassin, then added 1v1 multiplayer to test them against a friend.",
-        "result": "Both of us learned to counter turn-units right at the predictable turn junctions before their powers triggered. The game still felt more casual than strategic."
+        "problem": "Longer routes had no real risk or reward, so players stuck to straight lines.",
+        "options": "Force turns with rules, or build units whose abilities reward turning, distance, or straight paths.",
+        "decision": "I designed five path-reactive units and built a **live developer menu** on itch.io so a friend and I could tweak stats and lane values during 1v1 matches.",
+        "result": "The game still felt the same. Both of us countered turn units at predictable corners before their abilities mattered."
       },
       {
         "id": "pf-units",
@@ -290,57 +300,69 @@
         "eyebrow": "Unit Roster Experiments",
         "title": "Five Path-Reactive Archetypes",
         "items": [
-          "Growth Tank: gains bonus HP (+60% per turn iteration) when turning, trading travel time for durability.",
-          "Splitting Unit: splits into two smaller units (~60% stats each) along its route to threaten multiple targets.",
-          "Distance-Based Damage Unit: scales/restores damage with distance travelled (tested up to a 200 cap).",
-          "Straight-Path Sprinter: gains speed and damage in a straight line, losing the bonus if it turns.",
-          "Stealth Assassin: Undetected if behind an enemy unit, flanks from behind and reveals on attack."
+          "Grover (Growth Tank, inspired by Tiny in Dota 2): starts fragile and grows bigger and tougher (+60% HP per turn iteration) when turning.",
+          "Splitting Unit (inspired by Monkey King): splits into two ~60% halves when it turns, up to four units.",
+          "Charging Unit: gains +30% speed and 2x damage after running straight for 1–2 seconds; turning resets the charge.",
+          "Stored-Damage Unit (inspired by One Piece): builds up damage as it travels (capped at 200) and releases it on its first hit.",
+          "Stealth Assassin (inspired by Riki in Dota 2): stays invisible behind enemies for a 2x ambush hit, then turns invisible again behind the next target."
         ]
       },
       {
         "id": "pf-d2",
         "type": "decision",
         "eyebrow": "09 / Iteration B — Map Geometry",
-        "title": "Diagonal Middle Lane (Dota / LoL Inspired)",
+        "title": "Dota 2-Inspired Diagonal Center Lane",
         "tag": "Map Design",
-        "problem": "Symmetrical bridges made turn-units too easy to shut down early, and equal-length lanes did not give strong reasons to pick one side over another.",
-        "options": "Keep symmetrical 3 lanes, drop to 2 lanes, or tilt the middle connections diagonally (short left lane near own base, equal center, long right lane near enemy).",
-        "decision": "2 lanes had already felt boring. I tested the asymmetrical diagonal middle lane so players could trigger turn abilities closer to their own towers.",
-        "result": "It backfired in an interesting way: both players started spamming turn-units down the shortest left lane into the diagonal center. Instead of widening choices, the shortcut pulled every fight into the middle.",
+        "problem": "When the five new units did not fix depth, I blamed the map instead of revisiting my design pillars.",
+        "options": "Keep symmetrical 3 lanes, or build an asymmetrical Dota 2-inspired map with uneven lane lengths and a diagonal center lane.",
+        "decision": "I built a **Dota 2-inspired diagonal center lane**, hoping uneven travel times would create more tactical choices.",
+        "result": "It backfired. Both players deployed from their closer sides straight into the diagonal, pulling every match into the middle lane.",
         "beforeMedia": "/uploads/1797734731451-game-view.png",
         "afterMedia": "/uploads/1797734740453-dota-map-ingame.png"
       },
       {
+        "id": "pf-d-shortest",
+        "type": "decision",
+        "eyebrow": "10 / Iteration C — Input Convenience",
+        "title": "Shortest-Path Auto-Completion Backfired",
+        "tag": "UX Trade-Off",
+        "problem": "Drawing a full route all the way to the enemy base felt tiring on a phone.",
+        "options": "Make players draw the whole route, or auto-finish the shortest remaining path when they lift their finger.",
+        "decision": "I added **shortest-path auto-completion** so players only had to draw the start of a route.",
+        "result": "Players stopped experimenting with paths. They just drew tiny straight lines and let the game finish the rest."
+      },
+      {
         "id": "pf-d3",
         "type": "decision",
-        "eyebrow": "10 / Iteration C — Economy & Pacing",
+        "eyebrow": "11 / Iteration D — Economy & Pacing",
         "title": "Testing 2x Diamond Overtime",
         "tag": "Economy & Clarity",
-        "problem": "After early testers called matches casual, faster resource flow was tested to see if tempo would create excitement.",
-        "options": "Double Diamond generation in overtime vs. keep Diamonds slower so each drop carries weight.",
-        "decision": "Tested 2x Diamonds in matches, then pulled back.\nSlowered normal diamond generation and increased game time from 2:30 minute to 5 minutes.",
-        "result": "Too many units hit the field at once. Lanes clogged up, drawn routes became hard to read, and single deployments stopped feeling important."
+        "problem": "Because testers called matches casual, I tested faster Diamond generation to see if speed would add tension.",
+        "options": "Double Diamond generation in overtime, or slow normal generation and make matches longer.",
+        "decision": "I tested **2x Diamonds**, saw lanes turn into spam, then slowed normal generation and extended matches from 2:30 to 5 minutes.",
+        "result": "2x Diamonds crowded the map, made drawn routes hard to read, and made individual deployments feel unimportant."
       },
       {
         "id": "pf-postmortem",
         "type": "postmortem",
-        "eyebrow": "11 / Lessons & Current State",
+        "eyebrow": "12 / Back to MS Paint & Key Lessons",
         "title": "What I Learned",
         "wentWell": [
-          "Drawing paths immediately clicked with 40–50 student testers and Discord players.",
-          "Combining Google Sheets balancing (TTK, DPS, tower %, radar charts) with Unity Dashboard analytics kept decisions grounded in data.",
-          "Arya Rakha’s questions early on saved time by forcing me to think about market precedent and cognitive load."
+          "Going back to MS Paint and paper after two failed fixes let me rethink the core loop instead of wasting more weeks coding.",
+          "Keeping MVP tech simple (mass-based collision, basic DPS, wave AI, and analytics) let me test ideas much faster.",
+          "Pairing Google Sheets balancing (TTK, DPS, tower %, radar charts) with Unity Dashboard data showed what players actually did instead of what I hoped they did."
         ],
         "doDifferently": [
-          "Shortcuts and extra lanes do not automatically add depth. One strong diagonal route can collapse an entire map into mid.",
-          "Keep visuals rough until the core game feel holds up in repeated 1v1 playtests.",
-          "Add a short, event-driven tutorial earlier so testers judge strategy instead of guessing controls."
+          "Extra features, whether five new units or a diagonal lane, cannot fix a core design flaw.",
+          "Return to the drawing board early instead of coding around an unsolved design problem.",
+          "Reliable playtesting needs unbiased strangers and real data, not your own students.",
+          "Stop copying features straight from Clash Royale (like 2x overtime or standard movement rules). Every game has its own mechanics and what works in one game does not automatically fit another."
         ]
       },
       {
         "id": "pf-quote",
         "type": "quote",
-        "text": "The open question I still care about: how do you make choosing a route as meaningful as choosing which unit to deploy?",
+        "text": "After two failed fixes, I went back to MS Paint to rethink the core loop: how do you make choosing a route matter as much as choosing which unit to deploy?",
         "attribution": "Pathfall — Open Design Problem"
       }
     ],
@@ -352,100 +374,153 @@
         "title": "Built in Unity (Portrait Mobile)",
         "items": [
           {
+            "value": "BFS Graph",
+            "label": "Path Drawing"
+          },
+          {
             "value": "NGO",
             "label": "1v1 Multiplayer"
           },
           {
-            "value": "NavMesh",
-            "label": "Carrot-on-a-Stick"
+            "value": "Mass Push",
+            "label": "Unit Separation"
           },
           {
-            "value": "Mass",
-            "label": "Custom Shoving"
-          },
-          {
-            "value": "SO-Driven",
-            "label": "UnitData Decks"
+            "value": "Live Menu",
+            "label": "Runtime Balancing"
           }
         ]
       },
       {
-        "id": "pf-sys-path",
-        "type": "systemCard",
-        "eyebrow": "02 / Input System",
-        "badge": "Path Drawing",
-        "title": "Smooth Lane Highlight & Arrow Preview",
-        "description": "When you drag a card over a lane, the lane highlights with an arrow. Dragging across into another lane smoothly connects the arrow so you can read the full path before releasing the card.",
-        "mediaUrl": "",
-        "tags": [
-          "Touch Input",
-          "Arrow Preview",
-          "Waypoints"
-        ]
-      },
-      {
-        "id": "pf-sys-mass",
-        "type": "systemCard",
-        "eyebrow": "03 / Movement & Collision",
-        "badge": "Core Workaround",
-        "title": "Carrot-on-a-Stick + Mass-Based Collision",
-        "description": "Built so heavy, slow units stay readable while fast, small units slip around them instead of clogging lanes. Default NavMesh avoidance pushed units off the map, stuck them in corners, and broke shoving.",
-        "mediaUrl": "",
-        "tags": [
-          "NavMesh",
-          "Mass Weighting",
-          "Sidestep Logic"
-        ]
-      },
-      {
-        "id": "pf-sys-flow",
+        "id": "pf-sys-path-flow",
         "type": "flow",
-        "eyebrow": "04 / Unit Lifecycle",
-        "title": "Movement, Sidestep & Combat Flow",
-        "description": "Units chase a short waypoint target ahead on the NavMesh, sidestep if occupied, fight inside aggro range, and resume their drawn path afterward.",
+        "eyebrow": "02 / Path Drawing Pipeline",
+        "title": "From Touch Input to Animated 3D Route",
+        "description": "Dragging a card onto the arena turns finger movement into a valid unit route and a smooth 3D arrow preview.",
         "nodes": [
           {
-            "label": "Store Drawn Waypoints"
+            "label": "Connected Lane Graph"
           },
           {
-            "label": "Set Short Target Ahead",
+            "label": "Touch Hover & Cancel Zone",
             "highlight": true
           },
           {
-            "label": "Occupied? Shift Left/Right"
+            "label": "Auto-Bridge Skipped Lanes"
           },
           {
-            "label": "Enemy in Aggro Range"
+            "label": "Join Waypoints"
           },
           {
-            "label": "Fight & Resolve",
+            "label": "Smooth Scrolling Arrows",
             "highlight": true
-          },
-          {
-            "label": "Resume Path"
           }
+        ]
+      },
+      {
+        "id": "pf-sys-path-prose",
+        "type": "features",
+        "eyebrow": "03 / Path Drawing System",
+        "title": "Arena Graph, Fast Swipes & Arrow Preview",
+        "items": [
+          "Connected lane graph: instead of freehand drawing that can clip walls, the arena is built from connected lane segments storing waypoints, neighbors, team rules, and one-way locks after a Princess Tower falls.",
+          "Ghost preview & cancel zone: a raycast tracks which lane your finger is over while a flat backup plane keeps the 3D preview moving smoothly. Dragging back into the bottom card bar cancels the play and refunds the card.",
+          "Fast-swipe bridging: dragging back undoes one step, moving to another valid start lane resets cleanly, and Breadth-First Search (BFS) fills in any skipped lanes before trimming extra detours.",
+          "Waypoint stitching & arrows: on release, segments join into one path (flipping any entered from the far end) up to the enemy King Tower. A Catmull-Rom spline rounds sharp corners and scales the scrolling arrow texture by exact line length so arrows never stretch."
+        ]
+      },
+      {
+        "id": "pf-sys-turn-dec",
+        "type": "decision",
+        "eyebrow": "04 / Gameplay Turn Detection",
+        "title": "Separating Visual Curves From Real Turns",
+        "tag": "Unit Abilities",
+        "problem": "Small lane shifts and smoothed visual curves should not trigger turn-based unit abilities like Grover or the Splitting Unit.",
+        "options": "Trigger turn abilities on every lane change, or measure real corner angles along the path.",
+        "decision": "The path system tracks where each lane segment starts and ends, and a turn detector only triggers when the path changes direction by more than **60 degrees**.",
+        "result": "Turn abilities fire on real corners without false triggers from visual smoothing."
+      },
+      {
+        "id": "pf-sys-movement-prose",
+        "type": "features",
+        "eyebrow": "05 / Movement System",
+        "title": "Custom Lane-Following, Wall Sliding & Knockback",
+        "items": [
+          "Single frame controller: I disabled Unity’s built-in NavMesh navigation so one controller decides what runs each frame—knockback pauses movement, out-of-combat units follow their path, and attacking units stop so they do not slide.",
+          "Carrot-on-a-stick following: each unit finds its spot on the path and walks toward a target point slightly ahead, searching only a short forward window so U-turns or combat chases never snap it backward.",
+          "End-of-route fallback: once a unit reaches the end of its drawn path with no target, it marches straight to the enemy King Tower.",
+          "Wall sliding & knockback: a forward check lets units slide along arena walls instead of getting stuck, while knockback runs after movement with an ease-out push and brief stun so path-following does not cancel it."
         ]
       },
       {
         "id": "pf-sys-dec",
         "type": "decision",
-        "eyebrow": "05 / Engineering Decision",
-        "title": "Why I Replaced Cell-Based, Boids & Raycasts",
-        "tag": "Movement Trade-Off",
-        "problem": "Default NavMesh collision avoidance sent units off the map, got them stuck in corners, and failed to produce heavy-vs-light pushing.",
-        "options": "1) Cell-based movement from scratch (like Clash Royale) — movement felt off. 2) Boids flocking — too time-consuming for a prototype. 3) Raycast avoidance — too many edge cases.",
-        "decision": "I switched to a simple carrot-on-a-stick approach: follow waypoints by picking a short target just ahead on the NavMesh. If another unit occupies that spot, shift left or right across the lane. On top of that, heavier units push lighter ones while fast units route around heavy blockers.",
-        "result": "Fast to implement, predictable inside tight lanes, and kept the prototype moving so I could focus on playtesting."
+        "eyebrow": "06 / Movement Engineering Decision",
+        "title": "Lightweight Mass Separation Over NavMesh & Raycasts",
+        "tag": "MVP Discipline",
+        "problem": "Unity’s default NavMesh avoidance pushed units off the map, and my first three custom attempts (a cell grid, boids flocking, and heavy raycasting) took too long and risked ~100 physics checks per frame on mobile.",
+        "options": "Keep fighting NavMesh avoidance, run per-unit raycast cones, or build a simple mass-based push system.",
+        "decision": "I wrote a lightweight **mass-based overlap check** around each unit that avoids memory spikes on mobile. Heavy units ignore light ones, light units get pushed sideways, equal-mass units approaching head-on steer around each other, and final speed is capped so units never get launched.",
+        "result": "Swarms flow around heavy blockers smoothly on mobile, and I could move on to combat and playtesting."
+      },
+      {
+        "id": "pf-sys-combat-prose",
+        "type": "features",
+        "eyebrow": "07 / Combat System",
+        "title": "Target Scanning, Modular Attacks & Synced Health",
+        "items": [
+          "Smart target scanning: pairs trigger zones with a 0.2-second area scan so units spawning inside range are caught right away, filtering by team, target type, stealth, and forward direction on buildings.",
+          "Priority swapping: if an enemy troop walks up while a unit is hitting a tower, it drops the tower to fight back.",
+          "Edge-to-edge range checks: units measure distance to the nearest edge of a target’s collider instead of its center so they stop cleanly outside large towers, firing hits on animation events with a backup timer.",
+          "Modular attacks & synced HP: units plug in damage boosts (like charge bonuses), homing/arcing/piercing projectiles, or frontal melee cleave. Only the host applies damage in multiplayer, and max HP scales cleanly when units grow mid-match."
+        ]
+      },
+      {
+        "id": "pf-sys-deck-prose",
+        "type": "features",
+        "eyebrow": "08 / Unit Data & Deck System",
+        "title": "Data-Driven Cards, Deck Rules & Hand Cycling",
+        "items": [
+          "Single card asset: every card, unit, spell, and structure lives in one ScriptableObject holding team prefabs, squad size, weight, combat stats, and UI text.",
+          "Rename-safe IDs: each card uses a fixed ID separate from its file name so renaming assets never breaks saved decks, with duplicate-ID checks in the master card list.",
+          "Standalone 8-card rules: one shared loadout class handles the menu, match, and AI—swapping slots to prevent duplicates, enforcing minimum deck size, calculating average Diamond cost, and saving Player/Enemy decks as JSON.",
+          "Hand & draw queue: shuffles the deck at match start, deals 4 cards plus a 5th Next preview card, and cycles played cards to the bottom (even on small 1–4 card test decks)."
+        ]
+      },
+      {
+        "id": "pf-sys-devtools-prose",
+        "type": "features",
+        "eyebrow": "09 / Developer Testing & Live Tuning",
+        "title": "Live Balance Menu, Tester IDs & Visualizers",
+        "items": [
+          "Reflection balance menu: any stat marked as tunable on cards, match rules, attacks, or unit prefabs is picked up automatically via C# reflection and grouped into an in-game menu without rebuilding.",
+          "Enemy mirroring & dual saves: shared assets avoid duplicates, player edits mirror to enemy prefabs so the AI stays synced, Editor saves write to project files, and standalone builds save to a local JSON override.",
+          "Tester ID tagging: playtesters enter a nickname or Discord handle in the UI so Unity Dashboard analytics tie match data to specific players.",
+          "Debug toggles & Gizmos: includes non-shuffled test deck switches, a team-switch drag mode, and Unity Gizmo overlays for aggro ranges, attack arcs, push vectors, and turn points."
+        ]
+      },
+      {
+        "id": "pf-sys-ai",
+        "type": "features",
+        "eyebrow": "10 / Solo Test AI Opponent",
+        "title": "Mirrored Economy, Threat Awareness & Dynamic Counters",
+        "items": [
+          "Mirrored Diamond economy & banking: regenerates Diamonds up to 10 at the same rate as the player (including 2x overtime). When a lane is safe, it banks at least 4 Diamonds instead of spamming cards at zero, waiting 1.8–3.2s after each play.",
+          "Auto-discovered lanes & threat choice: finds towers and lane segments left-to-right automatically so it works on both 2-lane and 3-lane test maps. It tracks living player troops by lane and defends an active push 75% of the time.",
+          "Cross-lane flanking: 40% of the time, the AI picks a different unblocked target lane after checking that a valid connecting bridge path exists.",
+          "Role-based counters (no hardcoded card names): classifies cards dynamically into Tank, Splash, Ranged, or Melee DPS. It drops Wall structures against pushes (85% vs. tanks, 60% vs. swarms, never on empty lanes), picks Splash against swarms, Melee DPS against tanks, and opens empty lanes with a Tank 45% of the time.",
+          "Spells, BFS routing & live rerouting: builds multi-segment BFS paths for troops, lobs arcing Bomb spells at troops or towers, places Walls at lane midpoints, and reroutes marching units on the fly when walls go up or break. Includes playtest toggles to lock lanes, force specific cards, or pause movement."
+        ]
       },
       {
         "id": "pf-sys-data",
         "type": "features",
-        "eyebrow": "06 / Data, Networking & Telemetry",
-        "title": "Supporting Architecture",
+        "eyebrow": "11 / Multiplayer, Analytics & WebGL",
+        "title": "Supporting Systems",
         "items": [
-          "UnitData ScriptableObjects — stores stats, Diamond cost, unlock state, and 8-card non-duplicate deck data.",
-          "Unity Netcode for GameObjects (NGO) — handles 1v1 multiplayer deployments, routes, and combat sync.",
-          "Unity Dashboard Analytics — logs route choices (exposing straight-line dominance) and session duration percentiles."
+          "Unity Netcode for GameObjects (NGO): syncs 1v1 deployments, drawn routes, and combat.",
+          "Unity Dashboard Analytics: logs straight-line vs. turn pathing, session lengths, and Tester ID tags.",
+          "Low-Poly WebGL Switch: swapped high-poly models for low-poly assets to cut itch.io build size and load times."
         ]
       }
     ],
@@ -464,7 +539,7 @@
     "title": "Unannounced - Pakistani Folklore Horror",
     "tagline": "A first-person UE5 horror game set in a haunted bus station, mixing familiar stealth-camera horror with Pakistani and Pashtun folklore.",
     "category": "games",
-    "year": "2026",
+    "year": "2026 - Paused",
     "status": "Paused Prototype (Startup)",
     "company": "Startup Project",
     "featured": false,
@@ -734,14 +809,7 @@
       }
     ],
     "systemsBlocks": [],
-    "devlogEntries": [
-      {
-        "id": "pfh-d1",
-        "date": "2026",
-        "title": "Early Pre-Production",
-        "body": "Placeholder entry — toggle Devlog off in /editor if you'd rather keep this game quiet until announcement."
-      }
-    ]
+    "devlogEntries": []
   },
   {
     "id": "a-rangers-journey",
@@ -1173,7 +1241,7 @@
     "id": "dna-racing",
     "slug": "dna-racing",
     "title": "DNA Racing — Deterministic Racing Simulation",
-    "tagline": "Seed-identical competitive racing simulation replacing erratic physics AI with custom deterministic race logic.",
+    "tagline": "A deterministic bike-racing simulation where a backend race code replays the exact same competitive race every time.",
     "category": "systems",
     "year": "2025",
     "status": "Shipped / Reused",
@@ -1181,20 +1249,21 @@
     "featured": false,
     "published": true,
     "accentColor": "#2f5c7a",
-    "coverMedia": "/img/projects/DNARACING.gif",
+    "coverMedia": "/uploads/1798651221940-racing-cover.webm",
     "mediaKind": "gif",
     "tags": [
       "Unity",
       "Deterministic AI",
-      "Core Systems",
+      "Unity Splines",
+      "Cinemachine",
       "C#"
     ],
     "specs": {
       "role": "Core Systems & Algorithm Dev",
       "engine": "Unity",
-      "teamSize": "2 Developers",
-      "timeline": "Core System in 1 Week",
-      "platform": "Web / Competitive"
+      "teamSize": "2 Developers + 3D Modeler",
+      "timeline": "2025",
+      "platform": "WebGL / Competitive"
     },
     "links": [
       {
@@ -1207,13 +1276,43 @@
     "devlogEnabled": false,
     "designBlocks": [
       {
+        "id": "dna-tldr",
+        "type": "slides",
+        "eyebrow": "TL;DR",
+        "title": "DNA Racing in 4 Slides",
+        "fit": "contain",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "1. The Problem",
+            "text": "The backend sends a race code along with finish times and track distance. Every time that code runs, the race must replay identically without feeling like a scripted cutscene."
+          },
+          {
+            "imageUrl": "",
+            "title": "2. What Failed",
+            "text": "Waypoints looked robotic. NavMesh agents collided, stalled, and needed unrealistic late-race speed spikes to hit the guaranteed finish order."
+          },
+          {
+            "imageUrl": "",
+            "title": "3. The Solution",
+            "text": "I moved to **Unity Splines** with a seeded random generator, normalized speed sections so overtakes cancel out by the finish line, lateral offset swapping, and corner apex merging."
+          },
+          {
+            "imageUrl": "",
+            "title": "4. Outcome",
+            "text": "Shipped with Cinemachine broadcast cameras and race polish. The architecture was approved as the core simulation and reused for a horse-racing game."
+          }
+        ],
+        "showImages": false
+      },
+      {
         "id": "dna-overview",
         "type": "prose",
-        "eyebrow": "Overview",
+        "eyebrow": "01 / Overview",
         "title": "Exciting Races With Guaranteed Outcomes",
         "paragraphs": [
-          "DNA Racing is a deterministic racing simulation where every race, when replayed with the same seed, produces identical results — including player paths, positions, and timings.",
-          "I developed the main algorithm and core race logic, while another developer worked on UI and visual presentation. The system was approved as the project's core architecture and is now being reused for a horse racing simulation."
+          "In **DNA Racing**, the backend sends an API race code along with the track length (such as 500m or 1km) and each bike’s finish time. Whenever that same code is loaded, the race has to play out the exact same way every single time.",
+          "It is not a recorded replay like in FIFA. It is a **deterministic simulation** that has to look and feel like a real, competitive bike race—with overtaking, corner tilting, and close finishes—while still hitting the exact API results."
         ]
       },
       {
@@ -1225,7 +1324,7 @@
         "items": [
           {
             "url": "https://i.ibb.co/dwPWvSRW/rac3.png",
-            "caption": "Race view"
+            "caption": "Finsh Line"
           },
           {
             "url": "https://i.ibb.co/wZJSH117/rac2.png",
@@ -1233,8 +1332,100 @@
           },
           {
             "url": "https://i.ibb.co/TDcGV3V5/rac1.png",
-            "caption": "Finish state"
+            "caption": "Race view"
           }
+        ]
+      },
+      {
+        "id": "dna-dec-cornering",
+        "type": "decision",
+        "eyebrow": "02 / Design Decision 01",
+        "title": "Real-World Cornering & Apex Merging",
+        "tag": "Race Feel",
+        "problem": "Bikes riding in parallel lanes around a curve looked artificial compared to real racing footage.",
+        "options": "Keep bikes evenly spaced around turns, or move them closer to the inside corner.",
+        "decision": "I studied real racing reference videos and made bikes **tilt into each turn** while merging toward the nearest inner spline positions while keeping safe spacing.",
+        "result": "Corners read like actual racing packs instead of bikes locked on invisible rails."
+      },
+      {
+        "id": "b-1798650623907-rmez",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "",
+        "layout": "pair",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "/uploads/1798650631844-banking-turn.webm",
+            "caption": "Bikes closing in on turns"
+          },
+          {
+            "url": "/uploads/1798650657230-whatsapp-image-2025-12-29-at-3-34-43-pm.jpeg",
+            "caption": "Concept"
+          }
+        ]
+      },
+      {
+        "id": "dna-polish",
+        "type": "features",
+        "eyebrow": "04 / Presentation & Polish",
+        "title": "Broadcast Camera & Race UI",
+        "items": [
+          "Cinemachine broadcast cameras: placed camera spots along the track that track whichever bike is currently in first place, cutting cleanly between angles as the race progresses.",
+          "Race HUD & polish: added a race start timer, live position tracking (1st, 2nd, etc.), updated track visuals, and speed lines behind the bikes to sell momentum."
+        ]
+      },
+      {
+        "id": "dna-compare-camera",
+        "type": "gallery",
+        "eyebrow": "05 / Before & After — Camera",
+        "title": "Older Camera System vs. Current Broadcast View",
+        "description": "Comparison showing the shift from the early camera setup to the Cinemachine leader-tracking angles.",
+        "layout": "pair",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1798650926398-old-vamera.webm",
+            "caption": "Older camera system video — upload in /editor"
+          },
+          {
+            "url": "/uploads/1798650928975-new-camera.webm",
+            "caption": "Current camera system video — upload in /editor"
+          }
+        ]
+      },
+      {
+        "id": "dna-compare-look",
+        "type": "gallery",
+        "eyebrow": "06 / Early Build vs. Final Look",
+        "title": "Unpolished Prototypes & Final Race Videos",
+        "description": "Early single-bike testing, older unpolished screenshots",
+        "layout": "pair",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1798651342689-1-bike.webm",
+            "caption": "1-bike testing video "
+          },
+          {
+            "url": "/uploads/1798651255593-whatsapp-image-2025-12-29-at-3-34-44-pm-1.jpeg",
+            "caption": "Older unpolished game screenshot"
+          }
+        ]
+      },
+      {
+        "id": "dna-postmortem",
+        "type": "postmortem",
+        "eyebrow": "07 / Reflection",
+        "title": "What I Learned & What I’d Do Differently",
+        "wentWell": [
+          "Switching to a spline-based math approach solved determinism cleanly enough that the team reused the same system for a horse-racing simulation.",
+          "Studying real racing footage directly improved how corners and pack movement looked in Unity."
+        ],
+        "doDifferently": [
+          "Research the game’s exact constraints first to pick the right approach up front instead of cycling through waypoints and NavMesh.",
+          "Divide responsibilities more evenly across the team rather than taking too much of the core workload on myself."
         ]
       }
     ],
@@ -1242,7 +1433,7 @@
       {
         "id": "dna-metrics",
         "type": "metrics",
-        "eyebrow": "Technical Highlights",
+        "eyebrow": "01 / Technical Highlights",
         "title": "By the Numbers",
         "items": [
           {
@@ -1250,29 +1441,67 @@
             "label": "Deterministic Replay"
           },
           {
-            "value": "1 Week",
-            "label": "Independent Rewrite"
+            "value": "Seeded",
+            "label": "API Race Code"
+          },
+          {
+            "value": "Splines",
+            "label": "Unity Track Path"
           },
           {
             "value": "2 Games",
-            "label": "Reused Across Titles"
+            "label": "Bike + Horse Racing"
+          }
+        ]
+      },
+      {
+        "id": "dna-flow",
+        "type": "flow",
+        "eyebrow": "02 / Simulation Pipeline",
+        "title": "From Backend Code to Single-Pass Movement",
+        "description": "Each race generates identical behavior from the backend code without relying on unpredictable physics.",
+        "nodes": [
+          {
+            "label": "API Code + Timings"
           },
           {
-            "value": "0 Drift",
-            "label": "Physics Desyncs"
+            "label": "Seeded Random",
+            "highlight": true
+          },
+          {
+            "label": "Spline Offset Lanes"
+          },
+          {
+            "label": "Normalized Segments"
+          },
+          {
+            "label": "Single-Pass Move & Raycast",
+            "highlight": true
           }
         ]
       },
       {
         "id": "dna-eng-decision",
         "type": "decision",
-        "eyebrow": "Engineering Decision",
-        "title": "Replacing Unity Physics AI Agents With Custom Race Logic",
+        "eyebrow": "03 / Engineering Decision",
+        "title": "Why Waypoints & NavMesh Failed",
         "tag": "Architecture",
-        "problem": "The initial AI-agent simulation using Unity physics could not guarantee deterministic behavior due to floating-point/physics inconsistencies across replays.",
-        "options": "Keep fighting Unity physics determinism settings vs. design a fully custom deterministic path/overtake race algorithm driven by seed and database timings.",
-        "decision": "Built a custom race logic system where racers dynamically turn, overtake, corner realistically, and avoid collisions while hitting pre-defined timings and outcomes.",
-        "result": "Delivered the complete system independently in one week while preserving natural racing feel. Approved as the production core and reused for horse racing."
+        "problem": "Waypoints looked flat and robotic, while Unity NavMesh agents collided, stalled, and behaved inconsistently across runs. Trying to force the finish order using the distance formula (D = S × T) caused unrealistic speed bursts right before the finish line.",
+        "options": "Keep patching NavMesh agents and physics settings, or build a custom spline-driven race algorithm.",
+        "decision": "I switched to **Unity Splines**, tracing a single center line along the track and offsetting all 8 bikes from it.",
+        "result": "Smooth, deterministic racing with zero physics drift—later reused by the company for a horse-racing simulation."
+      },
+      {
+        "id": "dna-sys-features",
+        "type": "features",
+        "eyebrow": "04 / Core Systems Breakdown",
+        "title": "How the Spline Race Engine Works",
+        "items": [
+          "Seeded randomness: the backend race code seeds the random generator, so lane offsets, speed shifts, and overtakes repeat identically on every run.",
+          "Normalized speed sections: the center spline is split into 10–20+ sections. Bikes get small speed boosts or slowdowns per section to trade positions, but every bike’s adjustments normalize across the full track (a +0.2 boost early means less speed later) so the API winner always finishes first.",
+          "Neighbor-swap overtaking: all 8 bikes stay offset from the center spline. To overtake, a bike simply swaps offsets with an immediate neighbor while keeping safe spacing so riders never crash into each other.",
+          "Single-pass movement & ramp alignment: early on, three separate scripts updated movement, rotation, and elevation at the same time, causing bikes to clip into ramps. With the other developer’s help, we merged them so movement applies once per frame after collecting a single Vector3—using a downward raycast to hold a fixed height above the track and tilt the bike to the slope angle."
+        ]
       }
     ],
     "devlogEntries": []
@@ -1281,7 +1510,7 @@
     "id": "be-cute",
     "slug": "be-cute",
     "title": "BE CUTE",
-    "tagline": "Round is cute, Squares are cool — an absurd isometric jam game about forcefully making everything round.",
+    "tagline": "Round is cute, Squares are cool — a dark-comedy isometric jam game made solo in 3–4 days without AI coding.",
     "category": "jams",
     "year": "2025",
     "status": "Game Jam Entry",
@@ -1301,7 +1530,7 @@
       "role": "Solo Developer & Designer",
       "engine": "Unity",
       "teamSize": "Solo",
-      "timeline": "GN Jam 2025",
+      "timeline": "3–4 Days (GN Jam 2025)",
       "platform": "PC (itch.io)"
     },
     "links": [
@@ -1322,31 +1551,110 @@
         "url": "https://youtu.be/XVRsFk7axu8"
       },
       {
-        "id": "bc-overview",
-        "type": "prose",
-        "eyebrow": "Overview & Iteration",
-        "title": "From Face-Cutting to Cute Slapstick Warfare",
-        "paragraphs": [
-          "Made for Aalto University GN Jam 2025 with the theme CUTE. Initially I considered a game about tearing characters' faces into perfect round shapes with NPCs reacting to your cutting skills, but dropped that idea.",
-          "Instead, you grow up in a world where round shapes fought wars against other shapes and now you 'help' squares and animals become round forcefully. It was my first isometric game, first combat/combo system, and first time making cutscenes — plus I gave Miss Solip the Naruto run and a grenade launcher."
+        "id": "bc-tldr",
+        "type": "slides",
+        "eyebrow": "TL;DR",
+        "title": "BE CUTE in 4 Slides",
+        "fit": "contain",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "1. The Jam Challenge",
+            "text": "Made solo in 3–4 days for **Aalto University GN Jam 2025** (Theme: *CUTE*) as part of my push to build games without AI coding."
+          },
+          {
+            "imageUrl": "",
+            "title": "2. Concept Pivot",
+            "text": "Dropped an early face-cutting task idea in favor of dark-comedy isometric action set in a war between round shapes and squares."
+          },
+          {
+            "imageUrl": "",
+            "title": "3. Three-Area Pacing",
+            "text": "Escalates from a safe intro area (convert 10 targets) to a hold-Space parachute parkour section, then a playground filled with knockback grenade launchers, ending with a mirror cutscene."
+          },
+          {
+            "imageUrl": "",
+            "title": "4. Readability Hack",
+            "text": "Replaced 3D character face meshes with oversized circular 2D pixel-art faces (with 4–5 progressive damage states) so faces and hits read clearly from the isometric camera."
+          }
         ]
       },
       {
-        "id": "bc-features",
-        "type": "features",
-        "eyebrow": "Built During the Jam",
-        "title": "Main Features",
-        "items": [
-          "Isometric Controller",
-          "Cutscenes (first time building them)",
-          "Combat System + Combo System",
-          "Custom Character Animations & Shape Conversion"
+        "id": "bc-overview",
+        "type": "prose",
+        "eyebrow": "01 / Concept Pivot & Story",
+        "title": "From Face-Cutting Tasks to Dark-Comedy Action",
+        "paragraphs": [
+          "I built **BE CUTE** solo in 3–4 days for **Aalto University GN Jam 2025** (Theme: *CUTE*) during a period after leaving my job when I focused on making games without AI coding. It was my first isometric game, my first combo and lock-on combat system, and my first time making cutscenes.",
+          "At first, I imagined playing as paper and completing tasks—or tearing people’s faces into circles. I dropped that idea and turned it into a dark-comedy action game set in a war between round shapes and squares. You play as a chaotic character who goes around forcefully turning humans, cows, and horses into circles because *round is cute, squares are cool*."
         ]
+      },
+      {
+        "id": "bc-loop",
+        "type": "coreLoop",
+        "eyebrow": "02 / Core Gameplay",
+        "title": "Core Loop",
+        "steps": [
+          {
+            "num": "01 / TARGET",
+            "title": "Explore & Lock On",
+            "detail": "Move around the area and lock onto a target so your character stays facing them."
+          },
+          {
+            "num": "02 / FIGHT",
+            "title": "Combo & Dodge",
+            "detail": "Land combo hits while avoiding grenade knockback in later areas."
+          },
+          {
+            "num": "03 / CONVERT",
+            "title": "Make Them Round",
+            "detail": "Defeat humans and animals to turn them into circles."
+          },
+          {
+            "num": "04 / ADVANCE",
+            "title": "Open the Next Gate",
+            "detail": "Clear the objective to unlock the next area and reach the ending cutscene."
+          }
+        ]
+      },
+      {
+        "id": "bc-areas",
+        "type": "features",
+        "eyebrow": "03 / Level Structure",
+        "title": "Three-Area Pacing & Ending Cutscene",
+        "items": [
+          "Area 1 (Intro & 10-target gate): teaches controls against harmless enemies. Features the two jam hosts—Miss Solip (spared, with a playful joke that she is already cute) and Miss Annakaisa (converted into a circle). Turning 10 targets opens the next gate.",
+          "Area 2 (Parachute parkour): a short pacing break where players jump and hold Space to glide across gaps using a LlamAcademy-inspired character controller.",
+          "Area 3 (Grenade-launcher playground): enemies realize what you are doing, run away with exaggerated animations, and fire high-knockback grenade launchers. You have to clear everyone without getting knocked off the map.",
+          "Ending cutscene: after clearing the final area, you see yourself in a mirror covered in blood—realizing what you did, yet deciding to head to the next place: **C.U.T.E.** (Cult Under The Earth)."
+        ]
+      },
+      {
+        "id": "bc-dec-faces",
+        "type": "decision",
+        "eyebrow": "04 / Design Decision 01",
+        "title": "Oversized 2D Pixel-Art Faces on 3D Bodies",
+        "tag": "Readability",
+        "problem": "Standard 3D character faces are tiny and hard to read from a pulled-back isometric camera, especially when showing damage.",
+        "options": "Keep standard 3D heads with small health bars, or replace the face mesh with something bold and exaggerated.",
+        "decision": "I removed the 3D face meshes on the player and teacher characters and replaced them with **big circular 2D pixel-art faces** (generated as assets) that swap across 4–5 progressive blood/damage states when hit.",
+        "result": "Characters became instantly recognizable and damage states read clearly during fast combat without cluttering the screen."
+      },
+      {
+        "id": "bc-dec-pacing",
+        "type": "decision",
+        "eyebrow": "05 / Design Decision 02",
+        "title": "Lock-On Combat & Parachute Pacing Break",
+        "tag": "Game Feel",
+        "problem": "Aiming combo attacks freely in isometric space feels sloppy, and back-to-back combat rooms can get repetitive even in a short jam.",
+        "options": "Free-aim melee only, or add target lock-on plus a movement break between combat arenas.",
+        "decision": "I added **target lock-on** so orbiting around an enemy keeps your character facing them, and placed a **hold-Space parachute parkour** section between the intro area and the grenade-launcher playground.",
+        "result": "Combos felt tighter to land, and the jump in tension from safe targets → gliding → knockback chaos kept the short jam run varied."
       },
       {
         "id": "bc-gallery",
         "type": "gallery",
-        "eyebrow": "Screenshots & Concepts",
+        "eyebrow": "06 / Screenshots & Concepts",
         "title": "Visual Gallery",
         "layout": "phones",
         "items": [
@@ -1372,6 +1680,21 @@
             "url": "https://i.ibb.co/t0LCT4v/anna-round.jpg"
           }
         ]
+      },
+      {
+        "id": "bc-postmortem",
+        "type": "postmortem",
+        "eyebrow": "07 / Reflection",
+        "title": "What I Learned & What I’d Do Differently",
+        "wentWell": [
+          "Building without AI coding under a tight 3–4 day jam deadline forced me to solve problems directly and proved I could ship my first isometric game, combo/lock-on system, and cutscene on my own.",
+          "Simple visual hacks (like swapping 3D face meshes for oversized 2D pixel-art faces) gave the game a stronger, more readable identity than chasing realistic models.",
+          "Breaking up combat with a parachute parkour section gave a short jam game a clear beginning, middle, and ending."
+        ],
+        "doDifferently": [
+          "Give the first area a bit more tension or a faster hook so players reach the funnier animations and grenade-launcher chaos sooner.",
+          "Spend a little extra time polishing camera angles and hit feedback during the jam rather than rushing everything at the very end."
+        ]
       }
     ],
     "systemsBlocks": [],
@@ -1380,28 +1703,28 @@
   {
     "id": "youtopia-sports",
     "slug": "youtopia-sports",
-    "title": "Youtopia Sports — Mobile Mini-Games & Originals",
-    "tagline": "Curated collection of original prototypes and rapid tap/swipe arcade sports games shipped at Youtopia Sports.",
+    "title": "Youtopia Sports — Studio Work (NDA)",
+    "tagline": "Ongoing mobile sports games built under NDA at Youtopia Sports, including the original 1v1 portrait game Dashball.",
     "category": "games",
     "year": "2026",
-    "status": "Studio Collection",
+    "status": "Ongoing · NDA Signed",
     "company": "Youtopia Sports",
     "featured": false,
     "published": true,
     "accentColor": "#c84b31",
-    "coverMedia": "",
+    "coverMedia": "/uploads/1798655094954-unnamed.png",
     "mediaKind": "image",
     "tags": [
+      "Unity",
       "Mobile",
-      "Arcade",
-      "Rapid Production",
-      "Original + Reskins"
+      "NDA",
+      "Arcade Sports"
     ],
     "specs": {
       "role": "Game Developer",
       "engine": "Unity",
       "teamSize": "Studio Team",
-      "timeline": "Multiple Titles",
+      "timeline": "Ongoing (2026)",
       "platform": "iOS / Android"
     },
     "links": [],
@@ -1411,31 +1734,27 @@
       {
         "id": "ys-intro",
         "type": "prose",
-        "eyebrow": "Curated Collection",
-        "title": "Keeping the Portfolio Focused",
+        "eyebrow": "01 / NDA & Studio Context",
+        "title": "Ongoing Mobile Work Under NDA",
         "paragraphs": [
-          "Rather than crowding the main grid with lots of small hyper-casual titles, this single page collects everything shipped at Youtopia Sports — highlighting the original games first and grouping the tap/swipe arcade sports games together as rapid mobile production experience."
-        ]
-      },
-      {
-        "id": "ys-features",
-        "type": "features",
-        "eyebrow": "Planned Sections",
-        "title": "Games to Add Here",
-        "items": [
-          "Original Games (highlight gameplay feel, controls & mechanics)",
-          "Tap / Swipe Arcade Sports Games (compact GIF gallery showing polish & shipping speed)"
+          "I am currently working at **Youtopia Sports** on mobile arcade sports titles. Because these are active studio projects covered by an **NDA**, internal code, unreleased assets, and detailed production pipelines are kept private."
         ]
       }
     ],
     "systemsBlocks": [
       {
-        "id": "ys-sys",
-        "type": "prose",
-        "eyebrow": "Reusable Architecture",
-        "title": "Rapid Mobile Shipping Patterns",
-        "paragraphs": [
-          "Placeholder ready for reusable input controllers, swipe/ball-trajectory physics, UI templates, and mobile optimization notes."
+        "id": "ys-sys-private",
+        "type": "gallery",
+        "eyebrow": "Private Repository",
+        "title": "Systems & Code — Under NDA",
+        "description": "Source code and technical architecture for Youtopia Sports titles are private under an active studio NDA.",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/PRIVATE.png",
+            "caption": "Private under NDA — code cannot be shared publicly."
+          }
         ]
       }
     ],
@@ -1482,17 +1801,17 @@
         "id": "rl-embed",
         "type": "embed",
         "eyebrow": "Demo Video",
-        "title": "Gameplay Showcase",
+        "title": "Gameplay Demo",
         "url": "https://youtu.be/4XZgP4AaV9Y"
       },
       {
         "id": "rl-overview",
         "type": "prose",
         "eyebrow": "Overview",
-        "title": "Waves, Synergy & Chest Progression",
+        "title": "Waves, Enemy Roles & Chest Upgrades",
         "paragraphs": [
-          "A top-down roguelike shooter built entirely in pure Java as a teaching project for students at UET Peshawar — demonstrating OOP, AI state machines, dynamic difficulty, and GitHub without any external game engine.",
-          "Four distinct enemy archetypes create team synergy: Square (standard shooter), Diamond (durable tank providing cover), Circle (fast triple-spread assault), and Healer (non-attacking support that heals nearby allies)."
+          "A top-down roguelike shooter built in pure Java for students at UET Peshawar to teach OOP, AI state machines, dynamic difficulty, and GitHub without any external game engine.",
+          "Four enemy types work together: Square (standard shooter), Diamond (durable tank providing cover), Circle (fast triple-spread assault), and Healer (support unit that heals nearby allies)."
         ]
       },
       {
@@ -1502,7 +1821,7 @@
         "title": "Mechanics Included",
         "items": [
           "Player movement, shooting & wall-blocked projectiles",
-          "4 distinct enemy types with tank/healer synergy",
+          "4 enemy types with tank and healer roles",
           "State-based AI system (Idle/Patrol, Chase, Attack)",
           "Coin drops, hearts, random rarity chests & stat upgrades",
           "Dynamic difficulty scaling with time and performance"
@@ -1572,7 +1891,7 @@
     "featured": false,
     "published": true,
     "accentColor": "#1d2b8a",
-    "coverMedia": "/img/projects/PohaLab.jpg",
+    "coverMedia": "/uploads/1798647899170-poha-e.webm",
     "mediaKind": "image",
     "tags": [
       "Unity",
@@ -1789,6 +2108,21 @@
         ]
       },
       {
+        "id": "poha-2026-revisit",
+        "type": "gallery",
+        "eyebrow": "Early 2026 / Just For Fun",
+        "title": "Revisiting Poha eLab in 2026",
+        "description": "At the start of 2026, I tried building a Poha-style science simulation again just for fun to see how much my approach had changed since 2022–2023. This time I used **ScriptableObjects** instead of switch statements and structured the code with **design patterns** I had learned since then.",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1798648005688-poha-2.webm",
+            "caption": "2026 Poha simulation video"
+          }
+        ]
+      },
+      {
         "id": "pe-pm",
         "type": "postmortem",
         "eyebrow": "11 / Reflections",
@@ -1822,13 +2156,14 @@
         ]
       }
     ],
-    "devlogEntries": []
+    "devlogEntries": [],
+    "coverOrientation": "landscape"
   },
   {
     "id": "flying-endless-runner",
     "slug": "flying-endless-runner",
     "title": "Saga of Wings",
-    "tagline": "A mobile flying endless runner built solo at Aptech Media, replacing three-lane tracks with free-drag flight through a bounded canyon.",
+    "tagline": "A mobile flying endless runner I built solo at Aptech Media, swapping three-lane tracks for free-drag flight through a canyon.",
     "category": "games",
     "year": "2025",
     "status": "Shipped",
@@ -1871,19 +2206,19 @@
         "slides": [
           {
             "image": "",
-            "caption": "1. The Concept — Built solo at Aptech Media, Saga of Wings puts the player in control of a Pegasus flying freely across a 2D corridor instead of locking movement to three lanes."
+            "caption": "1. Concept: Built solo at Aptech Media, Saga of Wings lets you steer a Pegasus freely across a 2D corridor instead of locking you to three lanes."
           },
           {
             "image": "",
-            "caption": "2. Controls & Flight Feel — Players drag anywhere on screen (including below the Pegasus so thumbs stay clear). Gravity makes diving faster than climbing, and boost rings layer in wind audio and screen-edge speed lines."
+            "caption": "2. Controls: Drag anywhere on screen, including below the Pegasus so your thumb stays out of the way. Gravity makes diving faster than climbing, and boost rings add wind audio and speed lines."
           },
           {
             "image": "",
-            "caption": "3. Pacing & Risk-Reward — Obstacles are split into Easy, Medium, and Hard pools with recovery chunks early on. Ceiling coin lines and boost rings pull players into tight dodges."
+            "caption": "3. Pacing: Obstacles are split into Easy, Medium, and Hard pools with breather chunks early on. Ceiling coin lines and boost rings pull players into tight dodges."
           },
           {
             "image": "",
-            "caption": "4. Mobile Optimization — Powered by object pooling, state-based chunk transitions (A → B/C), distance fog culling, GPU instancing, back-face stripped meshes, and zero real-time lights."
+            "caption": "4. Optimization: Built with object pooling, state-based chunk transitions (A → B/C), distance fog culling, GPU instancing, back-face stripped meshes, and zero real-time lights."
           }
         ]
       },
@@ -1893,9 +2228,9 @@
         "eyebrow": "Research & Concept",
         "title": "Breaking Out of Three Lanes",
         "paragraphs": [
-          "Before writing code, I read design breakdowns and blogs on **Subway Surfers**, **Temple Run**, and **Sonic Dash**. Even when runners dress up the track with curves or loops, almost all of them keep movement locked to three lanes.",
-          "While looking for alternatives, I came across **Wind Rider** on Steam. Instead of switching lanes, players fly freely up, down, left, right, and diagonally inside a bounded space. That became the core direction for Saga of Wings, with the player steering a **Pegasus** through a canyon.",
-          "Aptech Media liked *Wind Rider*'s visual framing and wanted to mirror its environment cues: steep cliffs along the sides, wooden planks barring the roof, and a foggy forest floor below. I gathered reference screenshots from the game and passed clear prop and obstacle briefs to our 3D artist."
+          "Before writing code, I read design breakdowns and blogs on **Subway Surfers**, **Temple Run**, and **Sonic Dash**. Even when runners dress up the track with curves or loops, almost all of them lock movement to three lanes.",
+          "Looking for something different, I found **Wind Rider** on Steam. Instead of switching lanes, players fly up, down, left, right, and diagonally inside a bounded space. That became the direction for Saga of Wings, with the player steering a **Pegasus** through a canyon.",
+          "Aptech Media liked *Wind Rider*'s look and wanted to follow its framing: steep cliffs on the sides, wooden planks barring the roof, and a foggy forest floor below. I took reference screenshots from the game and sent prop and obstacle briefs to our 3D artist."
         ]
       },
       {
@@ -1906,7 +2241,7 @@
         "steps": [
           {
             "title": "Drag to fly",
-            "description": "Move your finger anywhere on screen to steer the Pegasus across the corridor."
+            "description": "Move your finger anywhere on screen to steer the Pegasus."
           },
           {
             "title": "Read the space ahead",
@@ -1918,7 +2253,7 @@
           },
           {
             "title": "Push the run farther",
-            "description": "Survive as chunks transition from Easy into Medium and Hard obstacle patterns."
+            "description": "Survive as chunks move from Easy into Medium and Hard patterns."
           }
         ]
       },
@@ -1926,32 +2261,61 @@
         "id": "sow-dec-controls",
         "type": "decision",
         "eyebrow": "Design Decision 01",
-        "title": "Free-Drag Flight & Gravity-Weighted Diving",
-        "problem": "Swipe-to-lane controls didn't fit a flying Pegasus, and touching directly on the character in portrait mode hides upcoming obstacles under the player's thumb.",
+        "title": "Free-Drag Controls Anywhere on Screen",
+        "problem": "Three-lane swipe controls did not fit a flying Pegasus, and touching directly on the character in portrait mode hides upcoming obstacles under your thumb.",
         "options": "Three-lane swipe controls, a fixed virtual joystick, or continuous free drag anywhere on screen.",
-        "decision": "I used **free-drag movement** anywhere on the screen (so players can steer from the bottom area with a clear view) and tuned downward movement to be faster than climbing up to mimic **gravity**.",
-        "result": "Diagonal weaving felt natural on touchscreens, and the faster dive let me place risky coin lines near the ceiling right before an obstacle so players could grab them and swoop down cleanly."
+        "decision": "I used **free-drag movement** anywhere on the screen, so players can steer from the bottom area with a clear view ahead.",
+        "result": "Players could weave diagonally without losing sight of incoming hazards."
+      },
+      {
+        "id": "sow-dec-gravity",
+        "type": "decision",
+        "eyebrow": "Design Decision 02",
+        "title": "Gravity-Weighted Diving",
+        "problem": "Equal vertical speed in both directions made flying feel flat and floaty.",
+        "options": "Same vertical speed up and down, or faster downward speed weighted by gravity.",
+        "decision": "I made **downward movement faster than climbing up** so diving feels natural.",
+        "result": "Swooping down to dodge hazards felt quick, while climbing took a bit more planning."
       },
       {
         "id": "sow-dec-pacing",
         "type": "decision",
-        "eyebrow": "Design Decision 02",
+        "eyebrow": "Design Decision 03",
         "title": "Three-Tier Difficulty & Breather Chunks",
-        "problem": "Dropping players straight into dense hazards causes frustrating early deaths, while pure random spawning creates uneven spikes.",
-        "options": "A single flat obstacle pool with speed scaling, or separated difficulty tiers with controlled pacing.",
-        "decision": "I opened every run with an easy stretch so players could get used to the drag controls, then split obstacles into **Easy**, **Medium**, and **Hard** pools. Early in a run, hard chunks are followed by a few easy breather chunks; in late-game Medium and Hard stretches, those breathers drop out.",
-        "result": "New players learn the flight boundaries without cheap hits, while longer runs settle into steady pressure."
+        "problem": "Dropping players straight into dense hazards causes cheap early deaths, while pure random spawning creates uneven spikes.",
+        "options": "One flat obstacle pool with speed scaling, or separated difficulty tiers with controlled pacing.",
+        "decision": "I opened every run with an easy stretch so players could learn the drag controls, then split obstacles into **Easy**, **Medium**, and **Hard** pools. Early in a run, hard chunks are followed by a few easy breather chunks; in late-game Medium and Hard stretches, those breathers drop out.",
+        "result": "New players learn the flight boundaries without early frustration, while longer runs stay demanding."
+      },
+      {
+        "id": "sow-dec-coins",
+        "type": "decision",
+        "eyebrow": "Design Decision 04",
+        "title": "Risky Ceiling Coin Lines",
+        "problem": "Standard coin trails did not give players any reason to take risks.",
+        "options": "Safe center-path coin lines, or placing coins near hazards to tempt players.",
+        "decision": "Following how *Subway Surfers* hides collectibles in tight spots, I placed the last few **ceiling coins** right before an obstacle.",
+        "result": "Players had to decide whether to grab the extra coins and quickly swoop down using the faster dive."
+      },
+      {
+        "id": "sow-dec-boosts",
+        "type": "decision",
+        "eyebrow": "Design Decision 05",
+        "title": "Speed-Boost Rings & Flight Feedback",
+        "problem": "Higher speed needed to feel exciting while also working as a level-design tool.",
+        "options": "Passive speed scaling over time only, or active boost rings placed in the canyon.",
+        "decision": "I placed **speed-boost rings** to help players clear hazards, push them into the next obstacle at higher speed, or chain from one ring into another, backed by **wind SFX**, **screen-edge speed lines**, and tight coin rings.",
+        "result": "Boosts became a risk-reward beat instead of just a passive timer."
       },
       {
         "id": "sow-obstacles",
         "type": "features",
-        "eyebrow": "Level Elements",
-        "title": "Obstacles, Boosts & Risk-Reward",
+        "eyebrow": "Power-Ups & Hazards",
+        "title": "Canyon Obstacles & Pickups",
         "items": [
-          "Canyon hazards — cliffs and rocks blocking sightlines, traps that open and close, rotating lasers, and spinning circular wheels with wooden logs between them.",
-          "Tight coin lines — inspired by Subway Surfers hiding collectibles in risky spots, the last few coins along the ceiling sit right before an obstacle, forcing a fast dive.",
-          "Speed-boost rings — placed to help clear a hazard, push players into the next obstacle at higher speed, or chain back-to-back for momentum. Boosts trigger wind SFX and screen-edge speed lines, often leading into tight coin rings.",
-          "Shield and Magnet — Shield absorbs one obstacle hit, while Magnet pulls nearby coins in so players can stay focused on dodging."
+          "Canyon hazards: cliffs and rocks blocking sightlines, traps that open and close, rotating lasers, and spinning wheels with wooden logs between them.",
+          "Shield: absorbs one obstacle hit so players can recover from a mistake.",
+          "Magnet: pulls nearby coins in so players can focus on dodging."
         ]
       },
       {
@@ -1960,13 +2324,13 @@
         "eyebrow": "Reflection",
         "title": "What I Learned & What I'd Do Differently",
         "wentWell": [
-          "Pre-production research saves time. Studying runner pacing and coin placement before opening Unity gave me concrete design targets instead of guessing.",
-          "Taking inspiration is useful, but the best work comes when you reshape references into your own ideas rather than mirroring them.",
-          "Working under strict mobile rendering caps taught me how much performance comes from combining code optimizations with disciplined 3D asset rules."
+          "Doing research before opening Unity saved time. Studying runner pacing and coin placement gave me clear targets instead of guessing.",
+          "Taking inspiration from another game is fine, but it works best when you reshape those ideas into your own.",
+          "Working under strict mobile rendering caps taught me how much performance comes from combining code fixes with smart 3D asset rules."
         ],
         "doDifferently": [
-          "Push earlier to give the canyon its own visual identity beyond Wind Rider's planked ceiling and foggy forest floor so the Pegasus theme stands out more.",
-          "Record short gameplay clips and UI captures during development so the portfolio has video proof of the flight feel, boosts, and menus."
+          "Push earlier to give the canyon its own look beyond Wind Rider's planked ceiling and foggy forest floor so the Pegasus theme stands out more.",
+          "Record short gameplay clips and UI captures during development so I have video proof of the flight feel, boosts, and menus."
         ]
       }
     ],
@@ -1978,7 +2342,7 @@
         "title": "Object Pooling & Chunk Transition Spawner",
         "paragraphs": [
           "To avoid runtime instantiation spikes on mobile, I built an **object pooling** system that recycles long map chunks and their obstacle variations as the Pegasus passes them.",
-          "Rather than picking the next chunk completely at random, I wrote a **state-based transition map** (**A → B or C**, **B → X, Y, or Z**). After chunk A spawns, the spawner selects from its allowed follow-up chunks and picks one of that chunk's obstacle variations. This prevented obstacles from clipping into each other across seams and stopped the same pattern from repeating back-to-back.",
+          "Rather than picking the next chunk at random, I wrote a **state-based transition map** (**A → B or C**, **B → X, Y, or Z**). After chunk A spawns, the spawner picks from its allowed follow-up chunks and chooses one of that chunk's obstacle variations. That kept obstacles from clipping into each other across seams and stopped the same pattern from repeating back-to-back.",
           "Because players can see far down the corridor, I added **distance fog** ahead of the camera to cull distant geometry and hide new chunks spawning in."
         ]
       },
@@ -1988,10 +2352,10 @@
         "eyebrow": "Mobile Performance",
         "title": "Hitting Strict Batch & Vertex Budgets",
         "items": [
-          "Project Manager thresholds — early Unity builds grew past the target budget (keeping draw-call batches under ~200 and capping scene vertices), so I optimized both rendering and meshes.",
-          "GPU Instancing — enabled instancing on repeated canyon and obstacle materials to cut draw-call batches back under the limit.",
-          "Back-face mesh stripping — worked with the 3D artist to remove back faces on obstacle models, keeping only the front, top, and bottom faces visible to the camera to slash polygon and vertex counts.",
-          "Zero real-time lights — removed all dynamic light sources from the scene and kept lighting minimal for smooth frame rates on low-end Android phones."
+          "Project Manager thresholds: early Unity builds grew past our target budget (keeping draw-call batches under ~200 and capping scene vertices), so I cut both rendering and mesh cost.",
+          "GPU Instancing: enabled instancing on repeated canyon and obstacle materials to bring draw-call batches back under the limit.",
+          "Back-face mesh stripping: worked with the 3D artist to remove back faces on obstacle models, keeping only the front, top, and bottom faces visible to the camera.",
+          "Zero real-time lights: removed all dynamic light sources from the scene and kept lighting minimal for smooth frame rates on low-end Android phones."
         ]
       },
       {
@@ -2000,7 +2364,7 @@
         "eyebrow": "Integration",
         "title": "UI & Art Pipeline",
         "paragraphs": [
-          "As the solo developer on the project, I also wired up the main menu and in-game HUD from **Figma** designs and coordinated directly with the 3D artist to keep every new obstacle mesh within our polygon and lighting constraints."
+          "As the solo developer, I also wired up the main menu and in-game HUD from **Figma** designs and worked directly with the 3D artist to keep every new obstacle mesh within our polygon and lighting limits."
         ]
       }
     ],
@@ -2010,7 +2374,7 @@
     "id": "joygram",
     "slug": "joygram",
     "title": "Joygram — AI Animated Greeting App",
-    "tagline": "iOS Unity app turning short text prompts into personalized voice-acted, lip-synced 3D cartoon greetings.",
+    "tagline": "An iOS Unity app built for a USA client that turns short text prompts into 30–40 second voiced, lip-synced 3D cartoon greetings.",
     "category": "apps",
     "year": "2025",
     "status": "On Hold",
@@ -2018,152 +2382,232 @@
     "featured": false,
     "published": true,
     "accentColor": "#a22020",
-    "coverMedia": "/img/projects/mickey.gif",
+    "coverMedia": "/uploads/1798653846532-joggram-cover.webm",
     "mediaKind": "gif",
     "coverOrientation": "portrait",
     "tags": [
       "Unity",
       "AI Voice",
-      "Lip Sync",
+      "uLipSync",
       "iOS"
     ],
     "specs": {
       "role": "Sole Unity Programmer",
       "engine": "Unity",
-      "teamSize": "1 Dev + Art/Rig/UI",
+      "teamSize": "1 Dev + UI Designer, 3D Modeler & PM",
       "timeline": "2025",
       "platform": "iOS"
     },
-    "links": [],
-    "pageMode": "systems",
+    "links": [
+      {
+        "label": "uLipSync (GitHub)",
+        "url": "https://github.com/hecomi/uLipSync"
+      }
+    ],
+    "pageMode": "both",
     "devlogEnabled": false,
-    "designBlocks": [],
-    "systemsBlocks": [
+    "designBlocks": [
+      {
+        "id": "jg-tldr",
+        "type": "slides",
+        "eyebrow": "TL;DR",
+        "title": "Joygram in 4 Slides",
+        "fit": "contain",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "1. The Concept",
+            "text": "An iOS Unity app for a **USA client** (currently **On Hold**). Pick a 3D cartoon character, type a short message, and watch the character perform a 30–40 second voiced greeting."
+          },
+          {
+            "imageUrl": "",
+            "title": "2. UX & Preview Flow",
+            "text": "Includes a custom swipe carousel with edge bounce, a bounded 360° character preview with sample animations, and pre-built prompts for common occasions."
+          },
+          {
+            "imageUrl": "",
+            "title": "3. AI Pipeline",
+            "text": "Character animation data goes into **ChatGPT** to generate a timed script, **ElevenLabs** creates the voice audio, and **uLipSync** + **BlendShapes** animate the face."
+          },
+          {
+            "imageUrl": "",
+            "title": "4. What I Learned",
+            "text": "Start with a simple system and refactor later, keep a record of what was built, and draw an architecture diagram on longer projects."
+          }
+        ],
+        "showImages": false
+      },
       {
         "id": "jg-overview",
         "type": "prose",
-        "eyebrow": "Overview",
-        "title": "Real-Time AI Performance Pipeline",
+        "eyebrow": "01 / Overview",
+        "title": "Turning Short Prompts Into Animated Greetings",
         "paragraphs": [
-          "Joygram lets users pick a stylized cartoon character, enter a prompt (e.g., 'Happy birthday Behram'), expand it into a 30–40 second script, generate an AI voice, and play a synchronized animated performance in Unity.",
-          "As the sole programmer, I integrated rigged assets, animations, and UI while optimizing runtime playback for iOS."
+          "**Joygram** was an iOS project at Aptech Media for a **USA client**, built by a small team: a UI designer, a 3D modeler, a project manager, and me as the Unity programmer. The project is currently **On Hold**.",
+          "The idea is simple: users pick a cartoon character, type a short line like *“Happy birthday Behram”*, and the app expands it into a 30–40 second spoken greeting performed with voice audio, lip sync, body animations, and facial expressions."
+        ]
+      },
+      {
+        "id": "jg-loop",
+        "type": "coreLoop",
+        "eyebrow": "02 / User Flow",
+        "title": "How the App Works",
+        "steps": [
+          {
+            "num": "01 / SELECT",
+            "title": "Pick a Character",
+            "detail": "Swipe through characters and preview them in 360° before confirming."
+          },
+          {
+            "num": "02 / PROMPT",
+            "title": "Write or Choose a Message",
+            "detail": "Type a custom prompt or pick a pre-built template."
+          },
+          {
+            "num": "03 / GENERATE",
+            "title": "Build Script & Voice",
+            "detail": "Wait on the loading screen while AI generates the script, timings, and audio."
+          },
+          {
+            "num": "04 / WATCH",
+            "title": "Play, Save & Share",
+            "detail": "Watch the animated greeting, save it to the gallery, or share it."
+          }
+        ]
+      },
+      {
+        "id": "jg-dec-carousel",
+        "type": "decision",
+        "eyebrow": "03 / Design Decision 01",
+        "title": "Edge-Bounce Character Carousel",
+        "tag": "UX Feedback",
+        "problem": "On a horizontal swipe carousel, users hitting the first or last character could not tell immediately that they had reached the end.",
+        "options": "Stop scrolling hard at the edges, wrap around endlessly, or bounce inward at the ends.",
+        "decision": "I built the swipe system by hand and added an **edge bounce** that pushes users back toward the side with the remaining characters.",
+        "result": "Users immediately read which way to swipe to find more characters without needing extra arrows or text."
+      },
+      {
+        "id": "jg-dec-preview",
+        "type": "decision",
+        "eyebrow": "04 / Design Decision 02",
+        "title": "Bounded 360° Character Preview",
+        "tag": "Character Selection",
+        "problem": "The initial selection flow had no way to inspect a character properly before picking it.",
+        "options": "Static character images only, free-orbit 3D camera, or a restricted 360° preview with sample animations.",
+        "decision": "I added a tap-to-preview screen where users can rotate the character 360° with **vertical limits** (no peeking above the head or below the knees/feet) while sample animations play.",
+        "result": "Users could see the character in motion from clean angles and feel confident in their pick."
+      },
+      {
+        "id": "b-1798653738497-yytc",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1798653748526-char-preview.webm",
+            "caption": "character preview screen"
+          }
         ]
       },
       {
         "id": "jg-features",
         "type": "features",
-        "eyebrow": "Core Systems",
-        "title": "Built End-to-End",
+        "eyebrow": "05 / App Features",
+        "title": "Templates, Loading & Output",
         "items": [
-          "AI Prompt Expansion — converts short inputs into personalized scripts",
-          "Voice AI Integration — generates speech in matching character voices",
-          "Animation Selection Algorithm — picks body animations & gestures based on speech timing and emotion",
-          "Lip Sync & Facial Expressions — custom synchronization driven by generated audio"
+          "Pre-built prompts: included ready-made, tuned templates like Happy Birthday, Welcome Back to School, and Graduation so users could generate good scripts without writing much.",
+          "Loading & navigation: added a loading screen with an option to go back while waiting for the APIs.",
+          "Save & share: finished greetings can be kept in the app, saved to the phone gallery, or shared directly."
         ]
-      }
-    ],
-    "devlogEntries": []
-  },
-  {
-    "id": "chemistry-experiment-prototype",
-    "slug": "chemistry-experiment-prototype",
-    "title": "Chemistry Experiment Prototype",
-    "tagline": "Data-driven Unity simulation prototype using ScriptableObjects and modular design patterns.",
-    "category": "systems",
-    "year": "2024",
-    "status": "Prototype",
-    "company": "Aptech Media",
-    "featured": false,
-    "published": true,
-    "accentColor": "#5f6368",
-    "coverMedia": "https://i.ibb.co/tND4x4V/sim.png",
-    "mediaKind": "image",
-    "tags": [
-      "Unity",
-      "ScriptableObjects",
-      "Design Patterns"
-    ],
-    "specs": {
-      "role": "Unity Developer",
-      "engine": "Unity",
-      "teamSize": "Solo Prototype",
-      "timeline": "2024",
-      "platform": "PC / WebGL"
-    },
-    "links": [],
-    "pageMode": "systems",
-    "devlogEnabled": false,
-    "designBlocks": [],
-    "systemsBlocks": [
-      {
-        "id": "ch-embed",
-        "type": "embed",
-        "eyebrow": "Prototype Video",
-        "title": "Simulation Demo",
-        "url": "https://www.youtube.com/embed/VdqLiiDq4nY"
       },
       {
-        "id": "ch-features",
-        "type": "features",
-        "eyebrow": "Architecture",
-        "title": "Key Technical Decisions",
+        "id": "b-1798653766828-or0e",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "Prebuild prompts screen",
+        "layout": "wide",
+        "fit": "contain",
         "items": [
-          "ScriptableObject-driven experiment steps for rapid iteration",
-          "Combined multiple design patterns to keep steps reusable and adjustable"
+          {
+            "url": "/uploads/1798653778516-pre-built-prompts.webm",
+            "caption": "Prebuild promts "
+          }
+        ]
+      },
+      {
+        "id": "jg-postmortem",
+        "type": "postmortem",
+        "eyebrow": "06 / Reflection",
+        "title": "What I Learned & What I’d Do Differently",
+        "wentWell": [
+          "Got the full end-to-end flow working in Unity on iOS, from custom UI and character previews to live AI voice and lip sync.",
+          "Pairing ScriptableObject animation metadata with ChatGPT gave the app a clean way to align gestures with spoken lines."
+        ],
+        "doDifferently": [
+          "Start with a simpler version of the system first and refine or refactor it once the core flow works.",
+          "Keep a running document of completed work and an architecture diagram on longer projects so details do not get lost."
         ]
       }
     ],
-    "devlogEntries": []
-  },
-  {
-    "id": "metal-heart-clones",
-    "slug": "metal-heart-clones",
-    "title": "Spider-Man & Assassin’s Creed Mobile Clones",
-    "tagline": "Early commercial mobile game work adapting action mechanics, UI, and Leap of Faith animations.",
-    "category": "games",
-    "year": "2023",
-    "status": "Shipped Mobile",
-    "company": "Metal Heart Game Studio",
-    "featured": false,
-    "published": true,
-    "accentColor": "#19828a",
-    "coverMedia": "/img/projects/spidermanswing.jpg",
-    "mediaKind": "image",
-    "tags": [
-      "Unity",
-      "Mobile",
-      "Animation",
-      "Junior Dev"
-    ],
-    "specs": {
-      "role": "Junior Game Developer",
-      "engine": "Unity",
-      "teamSize": "Studio Team",
-      "timeline": "2023",
-      "platform": "Android"
-    },
-    "links": [
+    "systemsBlocks": [
       {
-        "label": "Studio Site",
-        "url": "https://metalheartgame.com",
-        "style": "secondary"
-      }
-    ],
-    "pageMode": "design",
-    "devlogEnabled": false,
-    "designBlocks": [
+        "id": "b-1798653684019-xl7s",
+        "type": "gallery",
+        "eyebrow": "Architecture",
+        "title": "Project Architecture",
+        "description": "",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1798653701524-joygram-2x.png",
+            "caption": "Click image to view fullscreen"
+          }
+        ]
+      },
       {
-        "id": "mh-overview",
-        "type": "prose",
-        "eyebrow": "Studio Experience",
-        "title": "Learning Full Mobile Production Cycles",
-        "paragraphs": [
-          "At Metal Heart Game Studio, I contributed to two mobile titles — including a Spider-Man–style action game for Android and animation work recreating Assassin’s Creed’s iconic Leap of Faith.",
-          "Working closely with a senior developer taught me how commercial studios polish releases, reuse systems across projects, and optimize mobile performance."
+        "id": "jg-flow",
+        "type": "flow",
+        "eyebrow": "01 / AI Performance Pipeline",
+        "title": "From Short Prompt to Synchronized 3D Greeting",
+        "description": "Each greeting passes through four connected stages before playing inside the character scene.",
+        "nodes": [
+          {
+            "label": "ScriptableObject Animations"
+          },
+          {
+            "label": "ChatGPT Script & Timings",
+            "highlight": true
+          },
+          {
+            "label": "ElevenLabs Voice Audio"
+          },
+          {
+            "label": "uLipSync + BlendShapes",
+            "highlight": true
+          },
+          {
+            "label": "Play, Save & Share"
+          }
+        ]
+      },
+      {
+        "id": "jg-sys-features",
+        "type": "features",
+        "eyebrow": "02 / Core Systems Breakdown",
+        "title": "How the App Was Built",
+        "items": [
+          "Persistent data & ScriptableObjects: a single data class carried across scenes holds the active request, while each character uses a ScriptableObject listing animations, short descriptions, and exact durations (for example, hand raise, hold, and lower).",
+          "Timed ChatGPT prompt expansion: the app sends both the user’s prompt and the character’s animation data to ChatGPT, which returns a 30–40 second script with matching timestamps and pauses. Getting accurate timings was the hardest technical part and took continuous prompt tuning.",
+          "ElevenLabs voice & uLipSync: the generated script goes to ElevenLabs (voice setup handled by the PM) to create character audio. In the playback scene, the open-source uLipSync package drives mouth movement while BlendShapes set up by the 3D modeler handle facial expressions.",
+          "UI & iOS fixes: built all UI screens and themes from approved designs and fixed an iOS-specific bug where the on-screen keyboard refused to close."
         ]
       }
     ],
-    "systemsBlocks": [],
     "devlogEntries": []
   }
 ]

@@ -55,7 +55,7 @@
     "excerpt": "Starter post for your startup progress, course launch notes, and behind-the-scenes lessons.",
     "cardStyle": "overlay",
     "coverImage": "",
-    "published": true,
+    "published": false,
     "blocks": [
       {
         "id": "su-prose",

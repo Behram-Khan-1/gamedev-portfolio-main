@@ -12,7 +12,7 @@ const post = computed(() =>
 </script>
 
 <template>
-  <main v-if="post" class="container" style="padding:48px 0 88px;">
+  <main id="main-content" v-if="post" class="container" style="padding:48px 0 88px;">
     <router-link to="/journal" class="back-link">← Back to Journal</router-link>
 
     <article class="journal-reader" style="margin-top:14px;">
@@ -25,8 +25,13 @@ const post = computed(() =>
 
       <div
         v-if="post.coverImage"
+        role="button"
+        tabindex="0"
+        :aria-label="`Open ${post.title} cover fullscreen`"
         style="max-height:420px;overflow:hidden;border-bottom:1.5px solid var(--line-strong);cursor:zoom-in;"
         @click="openLightbox(post.coverImage, post.title)"
+        @keydown.enter.prevent="openLightbox(post.coverImage, post.title)"
+        @keydown.space.prevent="openLightbox(post.coverImage, post.title)"
       >
         <img :src="post.coverImage" :alt="post.title" style="width:100%;height:100%;object-fit:cover;display:block;" />
       </div>
@@ -37,7 +42,7 @@ const post = computed(() =>
     </article>
   </main>
 
-  <main v-else class="container" style="padding:100px 0;">
+  <main id="main-content" v-else class="container" style="padding:100px 0;">
     <h1 class="section-title">Post not found</h1>
     <router-link to="/journal" class="btn btn-primary" style="margin-top:20px;">← Back to Journal</router-link>
   </main>

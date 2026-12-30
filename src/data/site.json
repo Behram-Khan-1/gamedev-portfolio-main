@@ -8,56 +8,80 @@
   "heroHeadlineHighlight": "playful systems",
   "heroHeadlineLine3": "and odd worlds.",
   "heroSub": "Game designer, gameplay programmer, and educator crafting expressive games, deterministic systems, and meaningful stories in Unity & Unreal.",
-  "mascotCustomImage": "",
+  "mascotCustomImage": "/uploads/Pixel Art Bearded Character Crew-Photoroom.png",
   "mascotSpeechLines": [
     "honk! (click me)",
-    "carved in schist, coded in C#.",
-    "ask me about state machines.",
     "click any game to read how I built it.",
-    "future games: Pashtun folklore!"
+    "Talk to me about Anime",
+    "I love spiderman",
+    "I am a duck QUACK!",
+    "You can't beat me in 1v1 mid in Dota 2"
   ],
   "email": "khanbehram66@gmail.com",
-  "githubUrl": "https://github.com/Behram-Khan-1",
+  "githubUrl": "",
   "linkedinUrl": "https://www.linkedin.com/in/behramkhan66/",
-  "itchUrl": "https://behram-khan.itch.io/",
+  "itchUrl": "",
   "resumePdfUrl": "/d/BehramCV.pdf",
   "aboutPhotoUrl": "/img/behram.png",
   "aboutParagraphs": [
-    "I'm Behram Khan, a Game Designer & Developer who loves bringing ideas to life through gameplay systems, design craft, and code. I mostly work in Unity and Unreal, building games that tackle social themes, educate players, or just feel great to play.",
-    "I also teach Programming Fundamentals and OOP as a Visiting Lecturer at UET Peshawar, and in the future I aim to create games celebrating Pashtun culture and folklore."
+    "I'm Behram Khan, a Game Designer & Developer who builds games and interactive systems in Unity and Unreal—focused on clear design intent, playable prototypes, and tools that feel good to use.",
+    "I previously taught Programming Fundamentals, OOP, and Game Development as a Visiting Lecturer at UET Peshawar."
   ],
-  "craftCards": [
+  "craftCards": [],
+  "tools": [
     {
-      "title": "Game Design",
-      "description": "Core loops, pillars, level pacing, playtest iteration, and meaningful player choices."
+      "name": "Unity",
+      "icon": "unity"
     },
     {
-      "title": "Engineering",
-      "description": "Gameplay systems, AI state machines, deterministic algorithms, and reusable tooling."
+      "name": "Unreal",
+      "icon": "unreal"
+    },
+    {
+      "name": "C#",
+      "icon": "csharp"
+    },
+    {
+      "name": "Java",
+      "icon": "java"
+    },
+    {
+      "name": "Blender",
+      "icon": "blender"
+    },
+    {
+      "name": "Figma",
+      "icon": "figma"
+    },
+    {
+      "name": "Cascadeur",
+      "icon": "cascadeur"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
     }
-  ],
-  "tools": [
-    { "name": "Unity", "icon": "unity" },
-    { "name": "Unreal", "icon": "unreal" },
-    { "name": "C#", "icon": "csharp" },
-    { "name": "Java", "icon": "java" },
-    { "name": "Blender", "icon": "blender" },
-    { "name": "Figma", "icon": "figma" },
-    { "name": "Cascadeur", "icon": "cascadeur" },
-    { "name": "Git", "icon": "git" }
   ],
   "startup": {
     "enabled": true,
     "badge": "Currently Building · Startup",
-    "name": "Your Startup Name (Edit in /editor)",
-    "summary": "Short 1–2 line summary of your startup, game studio, or indie venture. Showcase your course and behind-the-scenes updates right here.",
-    "logoUrl": "",
-    "websiteUrl": "",
+    "name": "Qilaforge Studio",
+    "summary": "Three missions: crafting unique, unconventional games, representing Pakistan in global games, and educating Pakistan in AAA animation.",
+    "logoUrl": "/uploads/1798655235376-qilaforge-logo.png",
+    "websiteUrl": "https://qilaforge.com/",
     "subItems": [
-      { "label": "Course · Edit Link", "url": "", "external": true },
-      { "label": "Startup Game →", "url": "/games/pathfall", "external": false }
+      {
+        "label": "Achilles Animation Academy",
+        "url": "https://www.achilles3dacademy.com/",
+        "external": true
+      },
+      {
+        "label": "Startup Game →",
+        "url": "/games/pathfall",
+        "external": false
+      }
     ]
   },
   "footerHeadline": "Let’s build something worth playing.",
-  "footerSub": "Open for game design & development roles, collaborations, or chatting about mechanics and folklore."
+  "footerSub": "Open for game design & development roles, collaborations, or chatting about mechanics and systems."
 }

@@ -8,13 +8,15 @@ const props = withDefaults(
     label?: string
     sub?: string
     fit?: 'cover' | 'contain'
+    eager?: boolean
   }>(),
   {
     src: '',
     alt: '',
     label: 'Media Slot',
     sub: 'Add image, GIF, or video in /editor',
-    fit: 'cover'
+    fit: 'cover',
+    eager: false
   }
 )
 
@@ -36,7 +38,8 @@ const isVideo = computed(() => /\.(mp4|webm|ogg)(\?.*)?$/i.test(props.src || '')
     v-else-if="src"
     :src="src"
     :alt="alt"
-    loading="lazy"
+    :loading="eager ? 'eager' : 'lazy'"
+    :decoding="eager ? 'sync' : 'async'"
     class="smart-media"
     :style="{ objectFit: fit }"
   />

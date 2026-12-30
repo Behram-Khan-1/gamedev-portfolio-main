@@ -1,12 +1,46 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { lightboxState, closeLightbox } from '@/data/lightbox'
 
 const isVideo = computed(() => /\.(mp4|webm|ogg)(\?.*)?$/i.test(lightboxState.src || ''))
+const closeBtnRef = ref<HTMLButtonElement | null>(null)
+const backdropRef = ref<HTMLElement | null>(null)
+let lastFocused: HTMLElement | null = null
+
+watch(
+  () => lightboxState.open,
+  async (open) => {
+    if (open) {
+      lastFocused = document.activeElement as HTMLElement | null
+      await nextTick()
+      closeBtnRef.value?.focus()
+    } else if (lastFocused) {
+      lastFocused.focus()
+      lastFocused = null
+    }
+  }
+)
 
 function onKeyDown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && lightboxState.open) {
+  if (!lightboxState.open) return
+  if (e.key === 'Escape') {
     closeLightbox()
+    return
+  }
+  if (e.key === 'Tab' && backdropRef.value) {
+    const focusables = backdropRef.value.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])'
+    )
+    if (!focusables.length) return
+    const first = focusables[0]
+    const last = focusables[focusables.length - 1]
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
+    }
   }
 }
 
@@ -18,6 +52,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
   <Teleport to="body">
     <div
       v-if="lightboxState.open"
+      ref="backdropRef"
       class="lightbox-backdrop"
       role="dialog"
       aria-modal="true"
@@ -25,6 +60,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
       @click.self="closeLightbox"
     >
       <button
+        ref="closeBtnRef"
         type="button"
         class="lightbox-close"
         aria-label="Close fullscreen image"
@@ -96,14 +132,15 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
   position: fixed;
   top: 20px;
   right: 22px;
+  min-height: 44px;
   appearance: none;
   background: rgba(251, 248, 243, 0.14);
   color: #fff;
   border: 1.5px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
-  padding: 8px 16px;
+  padding: 10px 18px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;

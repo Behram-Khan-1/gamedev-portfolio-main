@@ -8,7 +8,7 @@ const site = computed(() => portfolioStore.site)
 </script>
 
 <template>
-  <main class="container" style="padding:52px 0 88px;">
+  <main id="main-content" class="container" style="padding:52px 0 88px;">
     <div class="about-grid" style="align-items:center;margin-bottom:52px;">
       <div class="about-portrait" style="max-width:300px;">
         <div class="ph" style="padding:0;overflow:hidden;">

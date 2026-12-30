@@ -50,7 +50,7 @@ async function copyEmail() {
 </script>
 
 <template>
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section id="hero" class="hero" :class="{ 'is-poster': site.heroLayout === 'poster' }">
       <div class="container hero-grid">
@@ -73,7 +73,10 @@ async function copyEmail() {
             <a v-if="site.itchUrl" :href="site.itchUrl" target="_blank" rel="noopener">itch.io</a>
             <a v-if="site.githubUrl" :href="site.githubUrl" target="_blank" rel="noopener">GitHub</a>
             <a v-if="site.linkedinUrl" :href="site.linkedinUrl" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="javascript:void(0)" @click="copyEmail">{{ copied ? 'Copied!' : site.email }}</a>
+            <button type="button" class="inline-link-btn" @click="copyEmail">
+              {{ copied ? 'Copied!' : site.email }}
+            </button>
+            <span class="sr-only" aria-live="polite">{{ copied ? 'Email address copied to clipboard' : '' }}</span>
           </div>
         </div>
 
@@ -100,6 +103,8 @@ async function copyEmail() {
               class="filter-pill"
               :class="{ 'is-active': activeFilter === f.id }"
               type="button"
+              role="tab"
+              :aria-selected="activeFilter === f.id"
               @click="activeFilter = f.id"
             >
               {{ f.label }}
@@ -120,9 +125,18 @@ async function copyEmail() {
           >
             <div class="card-accent-strip"></div>
 
-            <router-link :to="`/games/${game.slug}`" class="card-media">
-              <span v-if="game.mediaKind === 'gif'" class="gif-badge">GIF</span>
-              <div v-if="game.links.length" class="card-quick-links" @click.stop>
+            <div class="card-media-wrap">
+              <router-link :to="`/games/${game.slug}`" class="card-media">
+                <span v-if="game.mediaKind === 'gif'" class="gif-badge">GIF</span>
+                <MediaSmart
+                  :src="game.coverMedia"
+                  :alt="game.title"
+                  fit="cover"
+                  :label="game.coverOrientation === 'portrait' ? 'Portrait · 3:4' : 'Cover / GIF Slot · 16:9'"
+                  :sub="game.status"
+                />
+              </router-link>
+              <div v-if="game.links.length" class="card-quick-links">
                 <a
                   v-for="link in game.links.slice(0, 2)"
                   :key="link.url"
@@ -134,14 +148,7 @@ async function copyEmail() {
                   {{ link.label }} ↗
                 </a>
               </div>
-              <MediaSmart
-                :src="game.coverMedia"
-                :alt="game.title"
-                fit="cover"
-                :label="game.coverOrientation === 'portrait' ? 'Portrait · 3:4' : 'Cover / GIF Slot · 16:9'"
-                :sub="game.status"
-              />
-            </router-link>
+            </div>
 
             <div class="card-body">
               <div class="card-meta-row">

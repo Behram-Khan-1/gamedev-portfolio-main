@@ -32,7 +32,7 @@ const catLabels: Record<JournalCategory, string> = {
 </script>
 
 <template>
-  <main>
+  <main id="main-content">
     <section class="journal-hero">
       <div class="container">
         <div class="section-head" style="margin-bottom:24px;">
@@ -45,10 +45,10 @@ const catLabels: Record<JournalCategory, string> = {
             </p>
           </div>
           <div class="filters" role="tablist" aria-label="Filter journal entries">
-            <button class="filter-pill" :class="{ 'is-active': activeFilter === 'all' }" type="button" @click="activeFilter = 'all'">All</button>
-            <button class="filter-pill" :class="{ 'is-active': activeFilter === 'startup' }" type="button" @click="activeFilter = 'startup'">Startup</button>
-            <button class="filter-pill" :class="{ 'is-active': activeFilter === 'life' }" type="button" @click="activeFilter = 'life'">Life Updates</button>
-            <button class="filter-pill" :class="{ 'is-active': activeFilter === 'blog' }" type="button" @click="activeFilter = 'blog'">Blogs</button>
+            <button class="filter-pill" :class="{ 'is-active': activeFilter === 'all' }" type="button" role="tab" :aria-selected="activeFilter === 'all'" @click="activeFilter = 'all'">All</button>
+            <button class="filter-pill" :class="{ 'is-active': activeFilter === 'startup' }" type="button" role="tab" :aria-selected="activeFilter === 'startup'" @click="activeFilter = 'startup'">Startup</button>
+            <button class="filter-pill" :class="{ 'is-active': activeFilter === 'life' }" type="button" role="tab" :aria-selected="activeFilter === 'life'" @click="activeFilter = 'life'">Life Updates</button>
+            <button class="filter-pill" :class="{ 'is-active': activeFilter === 'blog' }" type="button" role="tab" :aria-selected="activeFilter === 'blog'" @click="activeFilter = 'blog'">Blogs</button>
           </div>
         </div>
 

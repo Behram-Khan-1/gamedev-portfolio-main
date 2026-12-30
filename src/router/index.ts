@@ -1,17 +1,12 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
-import GameView from '@/views/GameView.vue'
-import JournalView from '@/views/JournalView.vue'
-import JournalPostView from '@/views/JournalPostView.vue'
-import ResumeView from '@/views/ResumeView.vue'
-import NotFoundView from '@/views/NotFoundView.vue'
 
 const routes: RouteRecordRaw[] = [
   { path: '/', name: 'home', component: HomeView },
-  { path: '/games/:slug', name: 'game', component: GameView },
-  { path: '/journal', name: 'journal', component: JournalView },
-  { path: '/journal/:slug', name: 'journal-post', component: JournalPostView },
-  { path: '/resume', name: 'resume', component: ResumeView },
+  { path: '/games/:slug', name: 'game', component: () => import('@/views/GameView.vue') },
+  { path: '/journal', name: 'journal', component: () => import('@/views/JournalView.vue') },
+  { path: '/journal/:slug', name: 'journal-post', component: () => import('@/views/JournalPostView.vue') },
+  { path: '/resume', name: 'resume', component: () => import('@/views/ResumeView.vue') },
   // Redirect old template paths cleanly
   { path: '/game-projects', redirect: '/#games' },
   { path: '/about', redirect: '/#about' },
@@ -28,7 +23,7 @@ if (import.meta.env.DEV) {
   })
 }
 
-routes.push({ path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView })
+routes.push({ path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') })
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),

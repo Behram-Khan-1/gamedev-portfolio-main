@@ -79,46 +79,98 @@ const tocItems = computed(() =>
 </script>
 
 <template>
-  <main v-if="game" :style="{ '--game-accent': game.accentColor }">
+  <main id="main-content" v-if="game" :style="{ '--game-accent': game.accentColor }">
     <section class="case-hero">
       <div class="container">
         <router-link to="/#games" class="back-link">← Back to All Games</router-link>
 
-        <div class="case-header-top">
-          <div>
-            <span class="tag is-accent">{{ game.status }} · {{ game.year }}</span>
-            <h1 class="case-title">{{ game.title }}</h1>
-            <p class="case-tagline">{{ game.tagline }}</p>
+        <div v-if="game.coverOrientation === 'portrait'" class="case-portrait-split">
+          <div
+            class="case-cover is-portrait"
+            :class="{ 'is-zoomable': !!game.coverMedia }"
+            :role="game.coverMedia ? 'button' : undefined"
+            :tabindex="game.coverMedia ? 0 : undefined"
+            :aria-label="game.coverMedia ? `Open ${game.title} cover fullscreen` : undefined"
+            :style="game.coverMedia ? { cursor: 'zoom-in' } : undefined"
+            @click="openLightbox(game.coverMedia, game.title)"
+            @keydown.enter.prevent="game.coverMedia && openLightbox(game.coverMedia, game.title)"
+            @keydown.space.prevent="game.coverMedia && openLightbox(game.coverMedia, game.title)"
+          >
+            <MediaSmart
+              :src="game.coverMedia"
+              :alt="game.title"
+              fit="cover"
+              eager
+              label="Hero Portrait Cover · 9:16"
+              sub="Add media in local /editor"
+            />
           </div>
-          <div v-if="game.links.length" class="case-ctas">
-            <a
-              v-for="(link, idx) in game.links"
-              :key="link.url"
-              :href="link.url"
-              target="_blank"
-              rel="noopener"
-              class="btn"
-              :class="link.style === 'accent' || idx === 0 ? 'btn-accent' : 'btn-secondary'"
-            >
-              {{ link.label }} ↗
-            </a>
+
+          <div class="case-header-top is-portrait-side">
+            <div>
+              <span class="tag is-accent">{{ game.status }} · {{ game.year }}</span>
+              <h1 class="case-title">{{ game.title }}</h1>
+              <p class="case-tagline">{{ game.tagline }}</p>
+            </div>
+            <div v-if="game.links.length" class="case-ctas">
+              <a
+                v-for="(link, idx) in game.links"
+                :key="link.url"
+                :href="link.url"
+                target="_blank"
+                rel="noopener"
+                class="btn"
+                :class="link.style === 'accent' || idx === 0 ? 'btn-accent' : 'btn-secondary'"
+              >
+                {{ link.label }} ↗
+              </a>
+            </div>
           </div>
         </div>
 
-        <div
-          class="case-cover"
-          :class="{ 'is-portrait': game.coverOrientation === 'portrait', 'is-zoomable': !!game.coverMedia }"
-          :style="game.coverMedia ? { cursor: 'zoom-in' } : undefined"
-          @click="openLightbox(game.coverMedia, game.title)"
-        >
-          <MediaSmart
-            :src="game.coverMedia"
-            :alt="game.title"
-            :fit="game.coverOrientation === 'portrait' ? 'contain' : 'cover'"
-            :label="game.coverOrientation === 'portrait' ? 'Hero Portrait Cover · 9:16' : 'Hero Cover / GIF / Trailer · 16:9'"
-            sub="Add media in local /editor"
-          />
-        </div>
+        <template v-else>
+          <div class="case-header-top">
+            <div>
+              <span class="tag is-accent">{{ game.status }} · {{ game.year }}</span>
+              <h1 class="case-title">{{ game.title }}</h1>
+              <p class="case-tagline">{{ game.tagline }}</p>
+            </div>
+            <div v-if="game.links.length" class="case-ctas">
+              <a
+                v-for="(link, idx) in game.links"
+                :key="link.url"
+                :href="link.url"
+                target="_blank"
+                rel="noopener"
+                class="btn"
+                :class="link.style === 'accent' || idx === 0 ? 'btn-accent' : 'btn-secondary'"
+              >
+                {{ link.label }} ↗
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="case-cover"
+            :class="{ 'is-zoomable': !!game.coverMedia }"
+            :role="game.coverMedia ? 'button' : undefined"
+            :tabindex="game.coverMedia ? 0 : undefined"
+            :aria-label="game.coverMedia ? `Open ${game.title} cover fullscreen` : undefined"
+            :style="game.coverMedia ? { cursor: 'zoom-in' } : undefined"
+            @click="openLightbox(game.coverMedia, game.title)"
+            @keydown.enter.prevent="game.coverMedia && openLightbox(game.coverMedia, game.title)"
+            @keydown.space.prevent="game.coverMedia && openLightbox(game.coverMedia, game.title)"
+          >
+            <MediaSmart
+              :src="game.coverMedia"
+              :alt="game.title"
+              fit="cover"
+              eager
+              label="Hero Cover / GIF / Trailer · 16:9"
+              sub="Add media in local /editor"
+            />
+          </div>
+        </template>
 
         <div class="specs-bar">
           <div class="spec-cell">
@@ -156,6 +208,7 @@ const tocItems = computed(() =>
             :class="{ 'is-active': activeTab === tab.id }"
             type="button"
             role="tab"
+            :aria-selected="activeTab === tab.id"
             @click="selectTab(tab.id)"
           >
             {{ tab.label }}
@@ -226,7 +279,7 @@ const tocItems = computed(() =>
     </div>
   </main>
 
-  <main v-else class="container" style="padding:100px 0;">
+  <main id="main-content" v-else class="container" style="padding:100px 0;">
     <h1 class="section-title">Project not found</h1>
     <p style="margin:12px 0 24px;">That game slug doesn’t exist or isn’t published yet.</p>
     <router-link to="/" class="btn btn-primary">← Back to Portfolio</router-link>

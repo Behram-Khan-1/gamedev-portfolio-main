@@ -10,6 +10,7 @@ const isEditor = computed(() => route.path === '/editor')
 </script>
 
 <template>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <SiteHeader />
   <router-view />
   <SiteFooter v-if="!isEditor" />

@@ -32,6 +32,7 @@ async function copyEmail() {
           <button type="button" class="btn btn-primary" @click="copyEmail">
             {{ copied ? 'Copied Email!' : 'Copy Email' }}
           </button>
+          <span class="sr-only" aria-live="polite">{{ copied ? 'Email address copied to clipboard' : '' }}</span>
           <a v-if="site.itchUrl" :href="site.itchUrl" target="_blank" rel="noopener" class="btn btn-secondary">itch.io ↗</a>
           <a v-if="site.githubUrl" :href="site.githubUrl" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
           <a v-if="site.linkedinUrl" :href="site.linkedinUrl" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
