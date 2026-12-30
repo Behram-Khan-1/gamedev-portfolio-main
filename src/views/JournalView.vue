@@ -40,8 +40,7 @@ const catLabels: Record<JournalCategory, string> = {
             <div class="section-kicker">Personal Space · Block-Based Writing</div>
             <h1 class="section-title" style="font-size:clamp(2.1rem,4vw,3.1rem);">Journal &amp; Updates</h1>
             <p class="section-desc" style="margin-top:8px;">
-              Separate from the games grid so studios stay focused — home for startup updates, life
-              notes, and longer essays.
+              Startup updates, life notes, and longer essays.
             </p>
           </div>
           <div class="filters" role="tablist" aria-label="Filter journal entries">
