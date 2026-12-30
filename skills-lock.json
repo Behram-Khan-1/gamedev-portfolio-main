@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "humanize-writing": {
+      "commit": "da03340e5bb38cdf412f697aca66d113560f75b2",
+      "computedHash": "53a7e80438d56d64e2e1c42d6a4a9fd274aed21244d1b7380a974d1897317686",
+      "skillPath": "SKILL.md",
+      "source": "jpeggdev/humanize-writing",
+      "sourceType": "github"
+    },
+    "personal statement": {
+      "commit": "8686a32f01d5389539d3e9bd5c0421978a7bce9e",
+      "computedHash": "6092a0190144c33b27a348271c43688d85261b2b44a775b28c1236cf3a0fa555",
+      "skillPath": "SKILL.md",
+      "source": "DiamondhunterSA/personal-statement-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

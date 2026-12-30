@@ -8,7 +8,6 @@ export const lightboxState = reactive({
 
 export function openLightbox(src: string | undefined, caption = '') {
   if (!src) return
-  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(src)) return
   lightboxState.src = src
   lightboxState.caption = caption
   lightboxState.open = true

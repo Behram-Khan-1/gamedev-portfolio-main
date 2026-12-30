@@ -3,11 +3,11 @@
     "id": "pathfall",
     "slug": "pathfall",
     "title": "Pathfall",
-    "tagline": "A portrait mobile real-time strategy card battler exploring one core question: how do you make drawing a unit’s exact route as strategic as choosing which card to play?",
+    "tagline": "A portrait mobile lane-battler where you draw each unit’s exact route. It works as a playable prototype, and it taught me a lot about why interesting mechanics do not always create deep strategy.",
     "category": "games",
     "year": "2025–2026",
-    "status": "Active Design Iteration",
-    "company": "Independent / Research Prototype",
+    "status": "Playable Prototype",
+    "company": "Independent Project",
     "featured": true,
     "published": true,
     "accentColor": "#2b6b59",
@@ -24,377 +24,716 @@
       "role": "Solo Designer & Developer",
       "engine": "Unity (Portrait Mobile)",
       "teamSize": "Solo (+ Playtesters)",
-      "timeline": "Ongoing Iteration",
+      "timeline": "Ongoing Prototype",
       "platform": "Android / Mobile"
-    },
-    "links": [],
-    "pageMode": "both",
-    "devlogEnabled": false,
-    "designBlocks": [
-      {
-        "id": "pf-overview",
-        "type": "prose",
-        "eyebrow": "01 / Overview",
-        "title": "The Concept: Turning Movement Into a Decision",
-        "paragraphs": [
-          "Pathfall is a real-time multiplayer lane-battler and tower-defense game inspired by Clash Royale, Age of War, and MOBA lane structure. Players spend mana to deploy cards onto a three-lane sky-island battlefield with three Princess Towers and one King Tower — but instead of dropping units onto a fixed track, players draw the exact route each unit should travel across connecting middle lanes.",
-          "The goal was to move route selection out of passive pathfinding and make it a primary competitive decision: Do you push straight to save time, switch lanes to dodge a counter, take a longer path to empower a unit, or bait your opponent into misreading your push?"
-        ]
-      },
-      {
-        "id": "pf-loop",
-        "type": "coreLoop",
-        "eyebrow": "02 / Core Loop",
-        "title": "Match Flow",
-        "steps": [
-          {
-            "num": "01 / RESOURCE",
-            "title": "Manage Mana",
-            "detail": "Build mana and weigh spending now vs. saving for a counter-push."
-          },
-          {
-            "num": "02 / INPUT",
-            "title": "Select & Draw",
-            "detail": "Drag a unit card onto a lane and smoothly draw its route across bridges."
-          },
-          {
-            "num": "03 / JOURNEY",
-            "title": "Path & Fight",
-            "detail": "Units follow custom routes, trigger path-based abilities, and clash inside aggro range."
-          },
-          {
-            "num": "04 / OBJECTIVE",
-            "title": "Break Towers",
-            "detail": "Out-read the opponent’s routes and destroy the King Tower."
-          }
-        ]
-      },
-      {
-        "id": "pf-pillars",
-        "type": "pillars",
-        "eyebrow": "03 / Evaluation Framework",
-        "title": "Four Design Principles",
-        "items": [
-          {
-            "title": "Every Route Must Be Strategic",
-            "detail": "Drawing a different path needs real gameplay trade-offs — not just a cosmetic line."
-          },
-          {
-            "title": "Every Unit Must Feel Distinct",
-            "detail": "Unit abilities should interact with turning, distance, or lane positioning — not only stats."
-          },
-          {
-            "title": "Every Deployment Costs Opportunity",
-            "detail": "Spending mana on a long setup should risk leaving you exposed to a punish."
-          },
-          {
-            "title": "Every Action Invites Counterplay",
-            "detail": "Routes should let opponents read, intercept, and punish decisions — avoiding solo optimization."
-          }
-        ]
-      },
-      {
-        "id": "b-1797626974019-mnlk",
-        "type": "slides",
-        "eyebrow": "TL;DR / Crux",
-        "title": "Quick Summary",
-        "fit": "cover",
-        "slides": [
-          {
-            "imageUrl": "",
-            "title": "Slide 1 — The Concept",
-            "text": "One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic.One-sentence summary of the game and core mechanic."
-          },
-          {
-            "imageUrl": "",
-            "title": "Slide 2 — Key Finding",
-            "text": "What playtesting or building this taught you."
-          },
-          {
-            "imageUrl": "",
-            "title": "Slide 3 — Tech & Result",
-            "text": "What systems you engineered and the outcome."
-          }
-        ]
-      },
-      {
-        "id": "pf-playtest-metrics",
-        "type": "metrics",
-        "eyebrow": "04 / Playtesting & Evidence",
-        "title": "Multi-Round Testing Results",
-        "description": "Instead of assuming the core gimmick worked, I ran structured playtest rounds across friends, a gaming event at UET Peshawar (where I previously taught), and the Pakistan Game Dev Discord — backed by in-game analytics.",
-        "items": [
-          {
-            "value": "40–50",
-            "label": "UET Event Playtesters"
-          },
-          {
-            "value": "13",
-            "label": "Round 2 Focused Testers"
-          },
-          {
-            "value": "5m 30s",
-            "label": "Avg Session (Discord)"
-          },
-          {
-            "value": "10m",
-            "label": "P90 Session Length"
-          }
-        ]
-      },
-      {
-        "id": "pf-playtest-arc",
-        "type": "prose",
-        "eyebrow": "Iteration History",
-        "title": "From Initial Feedback to the Analytics Surprise",
-        "paragraphs": [
-          "Round 1 testers immediately liked the tactile feel of drawing paths, but flagged pacing and game-feel issues: matches felt too fast and casual to think strategically, tower destruction lacked audio/impact, and combat needed clearer feedback. I addressed these with sound effects, screen shake, and stronger visual/audio cues (rapidly prototyping visuals with Unity asset packs and KayKit models to keep focus on mechanics).",
-          "Round 2 (13 players) surfaced deeper structural lessons: players wanted a guided tutorial, flagged overpowered spells, and still felt decisions were too casual. Crucially, my in-game analytics revealed why — players were overwhelmingly drawing straight paths and rarely using the connecting middle lanes at all."
-        ]
-      },
-      {
-        "id": "pf-d1",
-        "type": "decision",
-        "eyebrow": "Design Decision #1",
-        "title": "Why Adding Turn-Based Units Didn’t Create Depth Alone",
-        "tag": "Incentives & Counterplay",
-        "problem": "Analytics confirmed players ignored lane switching because straight lines reached towers faster with no mechanical reward for turning.",
-        "options": "Option A: Force players to include a turn. Option B: Remove lanes to simplify. Option C: Design unit mechanics that directly reward turns, distance, or straight lines.",
-        "decision": "Chose Option C and prototyped five path-reactive units — Growth Tank, Splitting Unit, Distance-Scaling Damage Unit, Straight-Path Sprinter, and Stealth Assassin — alongside 1v1 multiplayer.",
-        "result": "In live 1v1 tests, novelty improved, but both players learned to intercept turn-units right at the predictable turn junctions before abilities could trigger. The units still failed to create lasting tactical variety."
-      },
-      {
-        "id": "pf-d2",
-        "type": "decision",
-        "eyebrow": "Design Decision #2",
-        "title": "Map Geometry: Two-Lane, Equal Three-Lane & Diagonal Mid-Lane",
-        "tag": "Map Design",
-        "problem": "Turn-based units were consistently countered early at symmetrical central bridges, and equal-length lanes gave players little reason to pick one lane over another.",
-        "options": "Tested a 2-lane layout to reduce clutter, an equal-length 3-lane layout, and a Dota/LoL-inspired asymmetrical 3-lane layout with a diagonal middle connection (short left lane near own base, equal center, long right lane near enemy).",
-        "decision": "Cut the 2-lane version because it felt flat and stripped away the USP’s appeal. Implemented the asymmetrical diagonal middle lane so players could trigger turn abilities closer to their own towers.",
-        "result": "Important negative finding: the diagonal shortcut accidentally made the center the nearest, highest-value path. Both players repeatedly deployed from the short left lane into the diagonal middle — collapsing the entire match into one lane instead of widening choices."
-      },
-      {
-        "id": "pf-d3",
-        "type": "decision",
-        "eyebrow": "Design Decision #3",
-        "title": "Pacing & Combat Readability (2x Mana Overtime)",
-        "tag": "Economy & Clarity",
-        "problem": "Faster mana generation was tested to raise excitement, after players described matches as casual and rushed.",
-        "options": "Escalate tempo via 2x mana overtime vs. restrain mana flow so each unit and route carries weight.",
-        "decision": "Evaluated 2x mana overtime directly in playtests, then stepped back after observing lane overcrowding.",
-        "result": "2x mana flooded lanes, hurt visual readability of drawn routes, and made individual deployments feel disposable — confirming that slower, higher-stakes decisions better suit custom pathing."
-      },
-      {
-        "id": "pf-units",
-        "type": "features",
-        "eyebrow": "Unit Archetype Experiments",
-        "title": "Five Path-Reactive Unit Concepts Tested",
-        "items": [
-          "Growth Tank — Gains bonus HP (+60% per turn iteration) when changing direction, trading travel time and exposure for durability.",
-          "Splitting Unit — Splits into two smaller units (~60% stats each) at a trigger point along its path to threaten multiple targets.",
-          "Distance-Based Damage Unit — Scales/restores damage based on total distance travelled (tested with a 200 cap).",
-          "Straight-Path Sprinter — Gains speed and damage on straight runs, losing bonuses if forced to turn (so long paths aren’t universally optimal).",
-          "Stealth Assassin — Flanks enemies from behind and reveals on attack, emphasizing route timing and positioning over raw stats."
-        ]
-      },
-      {
-        "id": "pf-postmortem",
-        "type": "postmortem",
-        "eyebrow": "Key Takeaways & Next Research",
-        "title": "What Pathfall Taught Me About Game Design",
-        "wentWell": [
-          "Core interaction resonated immediately: players across 40–50 UET students and Discord genuinely enjoyed drawing paths.",
-          "Used real analytics + multi-round playtests to diagnose root causes instead of blindly adding art or content.",
-          "Built clear evaluation criteria (strategic routes, distinct units, opportunity cost, counterplay) to judge every experiment honestly."
-        ],
-        "doDifferently": [
-          "More lanes, more connections, or more units never guarantee more strategy — shortcuts can collapse choice into a dominant lane.",
-          "Validate small routing and counterplay hypotheses on paper/greybox before expanding rosters, menus, or 3D polish.",
-          "Introduce a guided, event-driven onboarding tutorial early so testers evaluate strategy rather than fighting unfamiliar controls."
-        ]
-      },
-      {
-        "id": "pf-quote",
-        "type": "quote",
-        "text": "The open design question going forward: How do we make choosing a route as strategically important as choosing which unit to deploy — without forcing every unit to rely on turns?",
-        "attribution": "Pathfall Design Thesis"
-      }
-    ],
-    "systemsBlocks": [
-      {
-        "id": "pf-sys-metrics",
-        "type": "metrics",
-        "eyebrow": "Technical Overview",
-        "title": "Engineering Architecture",
-        "description": "Built in Unity for portrait mobile with a focus on predictable route-following, tactile card controls, multiplayer parity, and measurable playtesting.",
-        "items": [
-          {
-            "value": "NGO",
-            "label": "Unity Netcode Multiplayer"
-          },
-          {
-            "value": "Custom",
-            "label": "Mass-Based Collision"
-          },
-          {
-            "value": "SO-Driven",
-            "label": "UnitData Architecture"
-          },
-          {
-            "value": "Analytics",
-            "label": "In-Game Telemetry"
-          }
-        ]
-      },
-      {
-        "id": "pf-sys-path",
-        "type": "systemCard",
-        "eyebrow": "System #1",
-        "badge": "Input & UX",
-        "title": "Smooth Path-Drawing & Lane Arrow Preview",
-        "description": "Dragging a card over lanes highlights valid segments and renders a continuous arrow that smoothly links across middle connections, communicating the exact route before commitment.",
-        "mediaUrl": "",
-        "tags": [
-          "Touch / Drag Input",
-          "Route Spline",
-          "Real-Time Preview"
-        ]
-      },
-      {
-        "id": "pf-sys-mass",
-        "type": "systemCard",
-        "eyebrow": "System #2",
-        "badge": "Movement Physics",
-        "title": "Mass-Based Collision & Shoving System",
-        "description": "Built to solve NavMesh sticking and clumping: heavier units physically shove lighter ones aside, while lighter, faster units dynamically steer around heavy blockers and stay readable inside crowded lanes.",
-        "mediaUrl": "",
-        "tags": [
-          "Mass Weighting",
-          "Shoving Resolution",
-          "Lane Readability"
-        ]
-      },
-      {
-        "id": "pf-sys-combat",
-        "type": "systemCard",
-        "eyebrow": "System #3",
-        "badge": "Combat & Routing",
-        "title": "Aggro-Radius Combat With Route Resumption",
-        "description": "Each unit monitors an aggro radius. When two opposing units detect each other, they break formation to engage; once the duel resolves, the surviving unit smoothly resumes its remaining player-drawn route.",
-        "mediaUrl": "",
-        "tags": [
-          "Aggro Radius",
-          "Target Locking",
-          "Path Resumption"
-        ]
-      },
-      {
-        "id": "pf-sys-flow",
-        "type": "flow",
-        "eyebrow": "Unit Lifecycle",
-        "title": "Movement & Combat State Flow",
-        "description": "Units seamlessly alternate between player-authored routing and local reactive combat without abandoning the strategic path.",
-        "nodes": [
-          {
-            "label": "Deploy & Store Route"
-          },
-          {
-            "label": "Follow Drawn Path",
-            "highlight": true
-          },
-          {
-            "label": "Enemy in Aggro Range"
-          },
-          {
-            "label": "Chase & Fight",
-            "highlight": true
-          },
-          {
-            "label": "Winner Resumes Route"
-          },
-          {
-            "label": "Engage Tower"
-          }
-        ]
-      },
-      {
-        "id": "pf-sys-dec",
-        "type": "decision",
-        "eyebrow": "Engineering Decision",
-        "title": "Solving Multi-Unit Route Sticking & Clumping",
-        "tag": "Movement & Networking",
-        "problem": "Pure NavMesh navigation caused units to get stuck, shove each other unpredictably, and drift away from player-drawn routes whenever multiple units met in the same lane.",
-        "options": "Rely solely on NavMesh agent avoidance vs. add mass-based collision/shoving combined with explicit aggro-combat pausing and route resumption.",
-        "decision": "Implemented weighted mass-based collision where heavier units hold momentum and push lighter ones, while fast light units slip around heavy blockers before rejoining their drawn path.",
-        "result": "Improved lane readability and kept movement faithful to the player’s route during fights, laying the groundwork for consistent multiplayer state sync via Unity Netcode for GameObjects (NGO)."
-      },
-      {
-        "id": "pf-sys-data",
-        "type": "features",
-        "eyebrow": "Architecture & Tooling",
-        "title": "Supporting Systems Explored",
-        "items": [
-          "UnitData ScriptableObjects — Data-driven card stats, costs, unlock states, and 8-card non-duplicate deck definitions.",
-          "Multiplayer (Unity NGO) — 1v1 testing ensuring deployments, custom paths, and combat stay synchronized across clients.",
-          "In-Game Analytics — Captured route choice frequency (exposing straight-line dominance) and session duration metrics (10th/50th/90th percentile).",
-          "Event-Driven Onboarding Design — Planned tutorial flow reacting to real deployment/path-drawing events rather than static text screens."
-        ]
-      }
-    ],
-    "devlogEntries": []
-  },
-  {
-    "id": "pakistani-folklore-horror",
-    "slug": "pakistani-folklore-horror",
-    "title": "Unannounced — Pakistani Folklore Horror",
-    "tagline": "Atmospheric horror game rooted in Pakistani & Pashtun folklore (in early development).",
-    "category": "games",
-    "year": "2026",
-    "status": "In Development",
-    "company": "",
-    "featured": false,
-    "published": true,
-    "accentColor": "#7f2d26",
-    "coverMedia": "",
-    "mediaKind": "image",
-    "tags": [
-      "Horror",
-      "Folklore",
-      "Narrative Design"
-    ],
-    "specs": {
-      "role": "Creator / Designer & Dev",
-      "engine": "TBD",
-      "teamSize": "TBD",
-      "timeline": "Ongoing",
-      "platform": "PC"
     },
     "links": [],
     "pageMode": "both",
     "devlogEnabled": true,
     "designBlocks": [
       {
-        "id": "pfh-overview",
-        "type": "prose",
-        "eyebrow": "Overview",
-        "title": "Concept & Cultural Direction",
-        "paragraphs": [
-          "Unannounced horror project drawing on authentic Pakistani folklore, atmosphere, and cultural storytelling. We will flesh out non-spoiler design pillars and tension mechanics here."
+        "id": "pf-tldr",
+        "type": "slides",
+        "eyebrow": "TL;DR / Crux",
+        "title": "Pathfall in 5 Slides",
+        "fit": "contain",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "1. The Idea",
+            "text": "In Clash Royale, every unit crosses the same bridge. I wanted to expand that bridge into connecting lanes so players draw each unit’s exact route with **Diamonds**."
+          },
+          {
+            "imageUrl": "",
+            "title": "2. Research & Feedback",
+            "text": "After building the path-drawing prototype, Indonesian game designer Arya Rakha pushed me to check market demand (**Castle Crush** already proved 3-lane mobile demand) and weigh **cognitive load**."
+          },
+          {
+            "imageUrl": "",
+            "title": "3. Playtest Data",
+            "text": "Tested with **40–50 students** at a UET Peshawar event, then **13 players** in Round 2 (**5m 30s** avg session on Discord). Analytics showed most players drew straight lines and ignored turns."
+          },
+          {
+            "imageUrl": "",
+            "title": "4. What Failed Honestly",
+            "text": "Adding 5 turn-based units and a Dota-style diagonal mid-lane did not fix depth. Opponents countered turn-units early, and the diagonal shortcut dragged every fight into the middle lane."
+          },
+          {
+            "imageUrl": "",
+            "title": "5. Status & Engineering",
+            "text": "Playable prototype with **Unity NGO** multiplayer, **UnitData ScriptableObjects**, and a **carrot-on-a-stick** NavMesh movement workaround with **mass-based collision**."
+          }
         ]
+      },
+      {
+        "id": "pf-overview",
+        "type": "prose",
+        "eyebrow": "01 / Overview",
+        "title": "Starting With the Bridge Problem",
+        "paragraphs": [
+          "Pathfall started with a simple observation while playing Clash Royale. Every ground unit heading left or right gets funneled through the same narrow bridge. I wondered what would happen if I expanded that bridge into connecting middle lanes and let players draw each unit’s exact route.",
+          "The goal was to build a portrait mobile strategy battler where picking a route matters as much as picking a card. It is currently a playable prototype. The core interaction works, even though the overall game feel is not yet where I want it."
+        ]
+      },
+      {
+        "id": "b-1797732713607-mchb",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "clash royale with 3 bridges",
+        "layout": "pair",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "/uploads/1797732722450-3-lane-cr.jpeg",
+            "caption": "Click image to view fullscreen"
+          }
+        ]
+      },
+      {
+        "id": "pf-refs",
+        "type": "prose",
+        "eyebrow": "02 / Design Idea & Reference Gathering",
+        "title": "References, Sketches & Market Research",
+        "paragraphs": [
+          "Before locking down features, I defined what I wanted from the project and collected references from **Clash Royale** and its clones, **Castle Crush**, **Dota 2**, and **League of Legends**. Visual inspiration came from Supercell’s readable fantasy style, though I kept visuals intentionally unfinished until the gameplay felt right.",
+          "Early planning stayed lightweight: rough **MS Paint sketches** for lane layouts, a **Figma GDD** for notes and flows, and a simple **cube greybox** in Unity to test the path-drawing mechanic before spending time on art."
+        ]
+      },
+      {
+        "id": "b-1797733585375-seb7",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "",
+        "layout": "pair",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "/uploads/1797733606714-castle-crush.jpg",
+            "caption": "Castle Crush"
+          },
+          {
+            "url": "/uploads/1797733783577-greybox.png",
+            "caption": "Greybox "
+          },
+          {
+            "url": "/uploads/1797733621660-figma.png",
+            "caption": "Figma "
+          }
+        ]
+      },
+      {
+        "id": "pf-loop",
+        "type": "coreLoop",
+        "eyebrow": "03 / Core Loop",
+        "title": "How a Match Plays",
+        "steps": [
+          {
+            "num": "01 / RESOURCE",
+            "title": "Generate Diamonds",
+            "detail": "Accumulate Diamonds and decide whether to spend now or hold for defense."
+          },
+          {
+            "num": "02 / INPUT",
+            "title": "Select & Draw Route",
+            "detail": "Drag a unit card onto a lane and draw a path across connecting middle lanes."
+          },
+          {
+            "num": "03 / COMBAT",
+            "title": "Follow & Fight",
+            "detail": "Units follow your route, enter aggro range, fight, and resume their remaining path."
+          },
+          {
+            "num": "04 / GOAL",
+            "title": "Break Towers",
+            "detail": "Destroy Princess Towers and push the opponent’s King Tower."
+          }
+        ]
+      },
+      {
+        "id": "pf-pillars",
+        "type": "pillars",
+        "eyebrow": "04 / Design Pillars",
+        "title": "Four Rules for Evaluating Changes",
+        "items": [
+          {
+            "title": "Routes need trade-offs",
+            "detail": "Drawing a longer or curved path should cost something and pay off in a specific situation."
+          },
+          {
+            "title": "Units need distinct jobs",
+            "detail": "Health and damage alone are not enough. Abilities should react to turning, distance, or lane choice."
+          },
+          {
+            "title": "Spending costs opportunity",
+            "detail": "Dropping Diamonds on a slow setup should leave a window for the opponent to punish."
+          },
+          {
+            "title": "Counterplay over solo math",
+            "detail": "The opponent needs a fair chance to read and respond to every route."
+          }
+        ]
+      },
+      {
+        "id": "pf-arya",
+        "type": "prose",
+        "eyebrow": "05 / First Prototype & Mentor Review",
+        "title": "Meeting With Arya Rakha",
+        "paragraphs": [
+          "Right after I got the path-drawing prototype working, I met with **Arya Rakha**, an Indonesian game designer with experience in arena battlers. He pushed me on practical questions before I built more content: Is there a real market for this genre? Why does 3 lanes beat 2? And can players handle the **cognitive load** of 3 lanes on a small phone screen? What fantasy does the game fulfill? What's unique without the path-drawing? Why would players choose this over other games?",
+          "For **market research**, I looked at **Castle Crush**, which already used a 3-lane mobile format with strong download numbers. That confirmed players would accept a 3-lane screen. Then I tested **2 lanes vs. 3 lanes** myself with a friend. With 2 lanes plus one connecting bridge, turning felt predictable: if a unit turned, you immediately knew which lane it would end up in. With 3 lanes, a unit turning from right to left could still turn again at the middle lane. That uncertainty kept you on edge, even when visual clarity needed work."
+        ]
+      },
+      {
+        "id": "pf-balance",
+        "type": "prose",
+        "eyebrow": "06 / Mechanics, Balancing & Pacing",
+        "title": "Spreadsheets, DPS, TTK & Radar Charts",
+        "paragraphs": [
+          "To avoid guessing unit stats, I studied unit-balancing breakdowns and built a **balancing spreadsheet** in Google Sheets tracking **Diamond cost**, health, attack speed, **DPS**, 1v1 **Time-to-Kill (TTK)**, and **tower damage as a percentage** instead of raw numbers. Seeing tower damage in percentages made it much easier to compare the Diamond-to-damage ratio across units.",
+          "Raw stats could not capture special powers, so I added a **radar chart** (nested triangles from 1 to 10) scoring each unit on **Utility**, **Health**, and **Attack**. Connecting those three points let me spot right away if a unit had too much utility on top of strong stats."
+        ]
+      },
+      {
+        "id": "b-1797734128736-pw6p",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1797734138281-triangle.png",
+            "caption": ""
+          },
+          {
+            "url": "/uploads/1797734141779-unit-stats.png",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "id": "pf-playtest-metrics",
+        "type": "metrics",
+        "eyebrow": "07 / Playtesting & Telemetry",
+        "title": "Testing Rounds & Session Data",
+        "description": "I tracked feedback in **Google Sheets** and monitored match behavior through the **Unity Dashboard** across a gaming event at UET Peshawar (where I previously taught), the Pakistan Game Dev Discord, and friends.",
+        "items": [
+          {
+            "value": "40–50",
+            "label": "UET Event Testers"
+          },
+          {
+            "value": "13",
+            "label": "Round 2 Testers"
+          },
+          {
+            "value": "5m 30s",
+            "label": "Avg play Session (Discord)"
+          }
+        ]
+      },
+      {
+        "id": "pf-playtest-arc",
+        "type": "prose",
+        "eyebrow": "Round 1 → Round 2",
+        "title": "What Players Actually Said",
+        "paragraphs": [
+          "In Round 1, students liked drawing paths immediately. The complaints were about feel and pacing: matches felt too fast and casual to think ahead, towers lacked destruction audio, and combat feedback was weak. I added sound effects, screen shake, and hit feedback using Unity asset packs and KayKit models so I could keep iterating fast.",
+          "Round 2 (13 testers) brought harder feedback. Players wanted a proper tutorial, flagged overpowered spells, and still said the match felt casual. Checking the **Unity Dashboard** analytics explained why: most players were just drawing straight paths and rarely touching the connecting middle lanes.",
+          "I noted all feedback, saw frequency of similar feedback and ordered them by how they affect the core game."
+        ]
+      },
+      {
+        "id": "b-1797735024147-7wxe",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "",
+        "layout": "pair",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "/uploads/1797735129974-feedback-2.png",
+            "caption": "Feedback Categorizing"
+          },
+          {
+            "url": "/uploads/1797735132612-feedback-1.png",
+            "caption": "Feedback Categorizing"
+          },
+          {
+            "url": "/uploads/1797735189484-feedback-questions.png",
+            "caption": "Feedback Questions"
+          },
+          {
+            "url": "/uploads/1797735968861-screenshot-2026-12-20-080421.png",
+            "caption": "Players used pathdrawing less than 450 times out of 1800 "
+          }
+        ]
+      },
+      {
+        "id": "pf-d1",
+        "type": "decision",
+        "eyebrow": "08 / Iteration A — Unit Mechanics",
+        "title": "Adding 5 Path-Reactive Units",
+        "tag": "Incentives",
+        "problem": "Analytics showed players drew straight lines because turning gave no mechanical reward.",
+        "options": "Force turns, remove extra lanes, or tie unit abilities directly to path shape and distance.",
+        "decision": "I added 5 path-reactive units: Growth Tank, Splitting Unit, Distance-Scaling Damage Unit, Straight-Path Sprinter, and Stealth Assassin, then added 1v1 multiplayer to test them against a friend.",
+        "result": "Both of us learned to counter turn-units right at the predictable turn junctions before their powers triggered. The game still felt more casual than strategic."
+      },
+      {
+        "id": "pf-units",
+        "type": "features",
+        "eyebrow": "Unit Roster Experiments",
+        "title": "Five Path-Reactive Archetypes",
+        "items": [
+          "Growth Tank: gains bonus HP (+60% per turn iteration) when turning, trading travel time for durability.",
+          "Splitting Unit: splits into two smaller units (~60% stats each) along its route to threaten multiple targets.",
+          "Distance-Based Damage Unit: scales/restores damage with distance travelled (tested up to a 200 cap).",
+          "Straight-Path Sprinter: gains speed and damage in a straight line, losing the bonus if it turns.",
+          "Stealth Assassin: Undetected if behind an enemy unit, flanks from behind and reveals on attack."
+        ]
+      },
+      {
+        "id": "pf-d2",
+        "type": "decision",
+        "eyebrow": "09 / Iteration B — Map Geometry",
+        "title": "Diagonal Middle Lane (Dota / LoL Inspired)",
+        "tag": "Map Design",
+        "problem": "Symmetrical bridges made turn-units too easy to shut down early, and equal-length lanes did not give strong reasons to pick one side over another.",
+        "options": "Keep symmetrical 3 lanes, drop to 2 lanes, or tilt the middle connections diagonally (short left lane near own base, equal center, long right lane near enemy).",
+        "decision": "2 lanes had already felt boring. I tested the asymmetrical diagonal middle lane so players could trigger turn abilities closer to their own towers.",
+        "result": "It backfired in an interesting way: both players started spamming turn-units down the shortest left lane into the diagonal center. Instead of widening choices, the shortcut pulled every fight into the middle.",
+        "beforeMedia": "/uploads/1797734731451-game-view.png",
+        "afterMedia": "/uploads/1797734740453-dota-map-ingame.png"
+      },
+      {
+        "id": "pf-d3",
+        "type": "decision",
+        "eyebrow": "10 / Iteration C — Economy & Pacing",
+        "title": "Testing 2x Diamond Overtime",
+        "tag": "Economy & Clarity",
+        "problem": "After early testers called matches casual, faster resource flow was tested to see if tempo would create excitement.",
+        "options": "Double Diamond generation in overtime vs. keep Diamonds slower so each drop carries weight.",
+        "decision": "Tested 2x Diamonds in matches, then pulled back.\nSlowered normal diamond generation and increased game time from 2:30 minute to 5 minutes.",
+        "result": "Too many units hit the field at once. Lanes clogged up, drawn routes became hard to read, and single deployments stopped feeling important."
+      },
+      {
+        "id": "pf-postmortem",
+        "type": "postmortem",
+        "eyebrow": "11 / Lessons & Current State",
+        "title": "What I Learned",
+        "wentWell": [
+          "Drawing paths immediately clicked with 40–50 student testers and Discord players.",
+          "Combining Google Sheets balancing (TTK, DPS, tower %, radar charts) with Unity Dashboard analytics kept decisions grounded in data.",
+          "Arya Rakha’s questions early on saved time by forcing me to think about market precedent and cognitive load."
+        ],
+        "doDifferently": [
+          "Shortcuts and extra lanes do not automatically add depth. One strong diagonal route can collapse an entire map into mid.",
+          "Keep visuals rough until the core game feel holds up in repeated 1v1 playtests.",
+          "Add a short, event-driven tutorial earlier so testers judge strategy instead of guessing controls."
+        ]
+      },
+      {
+        "id": "pf-quote",
+        "type": "quote",
+        "text": "The open question I still care about: how do you make choosing a route as meaningful as choosing which unit to deploy?",
+        "attribution": "Pathfall — Open Design Problem"
       }
     ],
     "systemsBlocks": [
       {
-        "id": "pfh-sys",
-        "type": "prose",
-        "eyebrow": "Systems & Code",
-        "title": "Atmosphere & Horror Systems",
-        "paragraphs": [
-          "Placeholder for AI stalker logic, audio triggers, lighting systems, or narrative state management."
+        "id": "pf-sys-metrics",
+        "type": "metrics",
+        "eyebrow": "01 / Technical Overview",
+        "title": "Built in Unity (Portrait Mobile)",
+        "items": [
+          {
+            "value": "NGO",
+            "label": "1v1 Multiplayer"
+          },
+          {
+            "value": "NavMesh",
+            "label": "Carrot-on-a-Stick"
+          },
+          {
+            "value": "Mass",
+            "label": "Custom Shoving"
+          },
+          {
+            "value": "SO-Driven",
+            "label": "UnitData Decks"
+          }
+        ]
+      },
+      {
+        "id": "pf-sys-path",
+        "type": "systemCard",
+        "eyebrow": "02 / Input System",
+        "badge": "Path Drawing",
+        "title": "Smooth Lane Highlight & Arrow Preview",
+        "description": "When you drag a card over a lane, the lane highlights with an arrow. Dragging across into another lane smoothly connects the arrow so you can read the full path before releasing the card.",
+        "mediaUrl": "",
+        "tags": [
+          "Touch Input",
+          "Arrow Preview",
+          "Waypoints"
+        ]
+      },
+      {
+        "id": "pf-sys-mass",
+        "type": "systemCard",
+        "eyebrow": "03 / Movement & Collision",
+        "badge": "Core Workaround",
+        "title": "Carrot-on-a-Stick + Mass-Based Collision",
+        "description": "Built so heavy, slow units stay readable while fast, small units slip around them instead of clogging lanes. Default NavMesh avoidance pushed units off the map, stuck them in corners, and broke shoving.",
+        "mediaUrl": "",
+        "tags": [
+          "NavMesh",
+          "Mass Weighting",
+          "Sidestep Logic"
+        ]
+      },
+      {
+        "id": "pf-sys-flow",
+        "type": "flow",
+        "eyebrow": "04 / Unit Lifecycle",
+        "title": "Movement, Sidestep & Combat Flow",
+        "description": "Units chase a short waypoint target ahead on the NavMesh, sidestep if occupied, fight inside aggro range, and resume their drawn path afterward.",
+        "nodes": [
+          {
+            "label": "Store Drawn Waypoints"
+          },
+          {
+            "label": "Set Short Target Ahead",
+            "highlight": true
+          },
+          {
+            "label": "Occupied? Shift Left/Right"
+          },
+          {
+            "label": "Enemy in Aggro Range"
+          },
+          {
+            "label": "Fight & Resolve",
+            "highlight": true
+          },
+          {
+            "label": "Resume Path"
+          }
+        ]
+      },
+      {
+        "id": "pf-sys-dec",
+        "type": "decision",
+        "eyebrow": "05 / Engineering Decision",
+        "title": "Why I Replaced Cell-Based, Boids & Raycasts",
+        "tag": "Movement Trade-Off",
+        "problem": "Default NavMesh collision avoidance sent units off the map, got them stuck in corners, and failed to produce heavy-vs-light pushing.",
+        "options": "1) Cell-based movement from scratch (like Clash Royale) — movement felt off. 2) Boids flocking — too time-consuming for a prototype. 3) Raycast avoidance — too many edge cases.",
+        "decision": "I switched to a simple carrot-on-a-stick approach: follow waypoints by picking a short target just ahead on the NavMesh. If another unit occupies that spot, shift left or right across the lane. On top of that, heavier units push lighter ones while fast units route around heavy blockers.",
+        "result": "Fast to implement, predictable inside tight lanes, and kept the prototype moving so I could focus on playtesting."
+      },
+      {
+        "id": "pf-sys-data",
+        "type": "features",
+        "eyebrow": "06 / Data, Networking & Telemetry",
+        "title": "Supporting Architecture",
+        "items": [
+          "UnitData ScriptableObjects — stores stats, Diamond cost, unlock state, and 8-card non-duplicate deck data.",
+          "Unity Netcode for GameObjects (NGO) — handles 1v1 multiplayer deployments, routes, and combat sync.",
+          "Unity Dashboard Analytics — logs route choices (exposing straight-line dominance) and session duration percentiles."
         ]
       }
     ],
+    "devlogEntries": [
+      {
+        "id": "dl-1797736108356",
+        "date": "2026-12-7",
+        "title": "Devlog 1 ",
+        "body": "https://youtu.be/ByRVJ6OXEHY?si=pEBxPyIJmh8UT2r-"
+      }
+    ]
+  },
+  {
+    "id": "pakistani-folklore-horror",
+    "slug": "pakistani-folklore-horror",
+    "title": "Unannounced - Pakistani Folklore Horror",
+    "tagline": "A first-person UE5 horror game set in a haunted bus station, mixing familiar stealth-camera horror with Pakistani and Pashtun folklore.",
+    "category": "games",
+    "year": "2026",
+    "status": "Paused Prototype (Startup)",
+    "company": "Startup Project",
+    "featured": false,
+    "published": true,
+    "accentColor": "#7f2d26",
+    "coverMedia": "/uploads/1798575281695-1230.webm",
+    "mediaKind": "image",
+    "tags": [
+      "Unreal Engine 5",
+      "Game Design",
+      "Creative Director",
+      "Figma GDD"
+    ],
+    "specs": {
+      "role": "Game Designer & Creative Director",
+      "engine": "Unreal Engine 5",
+      "teamSize": "2 (Designer + Programmer)",
+      "timeline": "Ongoing (Paused)",
+      "platform": "PC"
+    },
+    "links": [],
+    "pageMode": "design",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "pfh-tldr",
+        "type": "slides",
+        "eyebrow": "TL;DR / Crux",
+        "title": "Quick Summary",
+        "showImages": false,
+        "fit": "contain",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "1. Why Make It",
+            "text": "I wanted to put **Pakistan** and our childhood folklore into a horror game without making the controls feel unfamiliar to people outside the region."
+          },
+          {
+            "imageUrl": "",
+            "title": "2. Setting & Premise",
+            "text": "You play a **Peshawar** journalist checking why passengers vanish on a late-night bus. You wake up in a hidden parallel world inside a haunted bus station where the bus opened a **portal**."
+          },
+          {
+            "imageUrl": "",
+            "title": "3. Core Mechanics",
+            "text": "No fighting. You survive with a battery-limited **night vision camera** that reveals **Jinns** (but alerts them if you watch too long) and local hiding spots like **tin blanket chests** and **blue water barrels**."
+          },
+          {
+            "imageUrl": "",
+            "title": "4. Current State",
+            "text": "Paused startup prototype with a **Figma GDD** (pillars, moodboards, room and map layouts) and an early **UE5 greybox** with movement and hiding working."
+          }
+        ]
+      },
+      {
+        "id": "pfh-motivation",
+        "type": "prose",
+        "eyebrow": "01 / Motivation & Positioning",
+        "title": "Local Folklore, Familiar Horror Controls",
+        "paragraphs": [
+          "When I joined my startup, I wanted to build a game that put **Pakistan** on screen properly. Growing up here means hearing stories about **Chudails**, **Jinns**, giants on mountaintops, and goats whose shadows grow behind you at night. When I checked existing Pakistani horror games, most felt rough and unpolished.",
+          "I did not want to reinvent basic horror controls just to stand out. Anyone who has played **Outlast** already knows how to move, hide, and read danger. The mechanics stay familiar while the rooms, props, monsters, and story come straight from here."
+        ]
+      },
+      {
+        "id": "pfh-premise",
+        "type": "prose",
+        "eyebrow": "02 / Premise & Level Structure",
+        "title": "The Bus Portal & Parallel World",
+        "paragraphs": [
+          "You play as a journalist in **Peshawar** investigating a late-night bus route where riders disappear. You get on with your camera, black out, and wake up in a **parallel hidden world** where forgotten folklore lives under different rules of reality. Something attacks the bus and drags the driver away while you hide and slip into a haunted **bus station**.",
+          "The exit paths are blocked, so trapped people are constantly leaving and hunting for escape hints. Later on, you learn the bus accidentally opened a **portal** between our world and theirs, and closing it is the only way out. Rather than one straight hallway, the station is planned as **semi-open zones** that unlock in order toward an outer garden."
+        ]
+      },
+      {
+        "id": "pfh-loop",
+        "type": "coreLoop",
+        "eyebrow": "03 / Core Loop",
+        "title": "How the Player Survives",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Explore",
+            "detail": "Move through dark bus station wings with your camera."
+          },
+          {
+            "num": "02",
+            "title": "Observe",
+            "detail": "Spot threats through sound, sight, or camera distortion."
+          },
+          {
+            "num": "03",
+            "title": "Hide or Run",
+            "detail": "Slip into nearby cover or sprint past traps before getting caught."
+          },
+          {
+            "num": "04",
+            "title": "Unlock Next Zone",
+            "detail": "Clear the wing and push deeper into the station."
+          }
+        ]
+      },
+      {
+        "id": "pfh-pillars",
+        "type": "pillars",
+        "eyebrow": "04 / Design Pillars (From Figma GDD)",
+        "title": "Five Rules Guiding the Horror",
+        "items": [
+          {
+            "title": "You are never safe",
+            "detail": "No weapons and no permanent safe zones."
+          },
+          {
+            "title": "Fear comes from the unknown",
+            "detail": "Dark lighting, heavy environmental audio, and distorted threats."
+          },
+          {
+            "title": "Reality cannot be trusted",
+            "detail": "Looping rooms, statues that move unseen, and surreal shifts."
+          },
+          {
+            "title": "Observation is survival",
+            "detail": "Watching mannequins, peeking from cover, and reading cues."
+          },
+          {
+            "title": "Every horror has a legend",
+            "detail": "Each enemy comes from a real local folktale."
+          }
+        ]
+      },
+      {
+        "id": "pfh-emotions",
+        "type": "features",
+        "eyebrow": "Emotional Pacing",
+        "title": "Four Emotions the Game Targets",
+        "items": [
+          "**Curiosity** pulls you forward through puzzles, lore notes, and finding out how the bus opened the portal.",
+          "**Unease** builds slowly when lights flicker on and off or doors shut on their own.",
+          "**Panic** hits during chases, **Chudail** corridor loops, and jump scares.",
+          "**Helplessness** lands when the rules stop making sense and you have nothing to fight back with."
+        ]
+      },
+      {
+        "id": "pfh-d1",
+        "type": "decision",
+        "eyebrow": "05 / Design Decision #1",
+        "title": "Zero Combat",
+        "tag": "Core Fantasy",
+        "problem": "Giving players weapons lowers tension and does not fit how local folktales actually treat these creatures.",
+        "options": "Add defensive weapons or talismans, or cut combat completely.",
+        "decision": "Like **Outlast**, there is no fighting at all. You can only watch, run, and hide.",
+        "result": "You stay vulnerable the whole time, which matches the real stories people tell here: nobody beats a **Chudail** in a fight, you just try to get away."
+      },
+      {
+        "id": "pfh-d2",
+        "type": "decision",
+        "eyebrow": "06 / Design Decision #2",
+        "title": "Local Hiding Spots",
+        "tag": "World & Stealth",
+        "problem": "Most horror games use Western school lockers and beds, which would look odd inside a Pakistani bus station.",
+        "options": "Stick to generic lockers everywhere, or build hiding spots out of everyday local objects.",
+        "decision": "Alongside lockers, you hide inside **tin blanket chests** (the metal trunks found in almost every South Asian home) and **blue water barrels**. Inside, you listen for footsteps and peek through a small crack, though an enemy grabs you if it sees you climb in.",
+        "result": "Stealth still reads right away, and the rooms feel grounded instead of like a generic horror asset pack."
+      },
+      {
+        "id": "pfh-d3",
+        "type": "decision",
+        "eyebrow": "07 / Design Decision #3",
+        "title": "Camera Risk and Reward: Night Vision vs. Jinn Aggro",
+        "tag": "Tool & Tension",
+        "problem": "If night vision is free forever, dark hallways stop feeling threatening.",
+        "options": "Unlimited camera battery, or tie battery drain to an enemy counter-mechanic.",
+        "decision": "The camera runs on a **battery limit** for night vision and is the only way to see **Jinns** (which show up as distortion on the screen). Stare at a Jinn through the lens for too long and it notices you.",
+        "result": "You cannot walk around with night vision glued on; you have to take quick, nervous peeks."
+      },
+      {
+        "id": "pfh-d4",
+        "type": "decision",
+        "eyebrow": "08 / Design Decision #4",
+        "title": "The Chudail Extending-Arm Loop Chase",
+        "tag": "Set-Piece Design",
+        "problem": "I wanted a playable scene based on the classic Chudail tale where she stretches her arm from bed to shut off the light.",
+        "options": "Make it a cutscene, or turn it into a playable chase.",
+        "decision": "She calls you into a bright room, turns the light off herself, and chases you with her extending arm down a looping hallway. Subtle **visual and audio clues** hint at the right turn; pick wrong and the hall loops back while your stamina drains until she catches you.",
+        "result": "A familiar childhood story becomes an observation test under panic."
+      },
+      {
+        "id": "pfh-d5",
+        "type": "decision",
+        "eyebrow": "09 / Design Decision #5",
+        "title": "Cutting Disappearing Doors & Shifting Rooms",
+        "tag": "Readability vs. Confusion",
+        "problem": "I considered removing doors behind the player and changing room layouts to fit the reality-cannot-be-trusted pillar.",
+        "options": "Swap room geometry mid-exploration, or keep the station layout consistent.",
+        "decision": "I cut shifting doors and changing rooms.",
+        "result": "In semi-open zones, erasing doors is far more likely to confuse navigation and annoy players than scare them. I kept reality-warping for readable moments like the **Chudail** chase loop instead."
+      },
+      {
+        "id": "pfh-why-monsters",
+        "type": "prose",
+        "eyebrow": "Monster Selection",
+        "title": "Why These Monsters and Not Others",
+        "paragraphs": [
+          "Pakistani and Pashtun folklore has dozens of creatures, so I picked ones that force **different habits** from the player instead of repeating the same chase. **Mannequins** punish looking away, **Jinns** punish staring too long through the camera, and the **Chudail** turns a bedtime story into a timed navigation trap.",
+          "I skipped creatures that would just act like generic stalkers in different skins, and stuck to stories almost everyone here grew up hearing."
+        ]
+      },
+      {
+        "id": "pfh-entities",
+        "type": "features",
+        "eyebrow": "10 / Folklore Roster",
+        "title": "Threats Inside the Station & Garden",
+        "items": [
+          "**Cloth-draped mannequins** are past victims turned into statues by the Chudail; they move when you are not looking and freeze when you see them.",
+          "**Jinns** are invisible to the naked eye and show up only as lens distortion on your camera, noticing you if you watch them too long.",
+          "**The Chudail** lures you into a lit room, cuts the light, and hunts you with an extending arm through a looping hall.",
+          "**Planned garden threats** pull from four more tales: giant red-eyed shadows growing on mountaintops before jumping down, a **reverse-feet witch**, and a **goat** that grows larger as it walks behind you."
+        ]
+      },
+      {
+        "id": "pfh-prod",
+        "type": "prose",
+        "eyebrow": "11 / Pre-Production & Current State",
+        "title": "Figma Planning to UE5 Greybox",
+        "paragraphs": [
+          "Pre-production lives in a **Figma GDD** with the five pillars, surreal moodboards, room layouts, and connected zone maps. Visually, we aimed for dark rooms lit by lightning flashes, backed by environmental sound and jump scares.",
+          "In **Unreal Engine 5**, my programmer friend and I built an early prototype with movement, **greybox** layouts, and the hiding mechanic before pausing the project at the startup."
+        ]
+      },
+      {
+        "id": "pfh-vis-refs",
+        "type": "gallery",
+        "eyebrow": "References",
+        "title": "Visual & Atmosphere References",
+        "description": "Moodboard and lighting references for the dark, lightning-lit bus station and local South Asian rooms.",
+        "layout": "pair",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "",
+            "caption": "Station lighting & atmosphere reference"
+          },
+          {
+            "url": "",
+            "caption": "Local room & prop reference"
+          }
+        ]
+      },
+      {
+        "id": "pfh-mon-refs",
+        "type": "gallery",
+        "eyebrow": "References",
+        "title": "Mannequin & Creature References",
+        "description": "Visual references for the cloth-draped mannequins, Jinn lens distortion, and folklore silhouettes.",
+        "layout": "pair",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "",
+            "caption": "Cloth-draped mannequin reference"
+          },
+          {
+            "url": "",
+            "caption": "Folklore creature / silhouette reference"
+          }
+        ]
+      }
+    ],
+    "systemsBlocks": [],
     "devlogEntries": [
       {
         "id": "pfh-d1",
@@ -408,28 +747,28 @@
     "id": "a-rangers-journey",
     "slug": "a-rangers-journey",
     "title": "A Ranger’s Journey",
-    "tagline": "Educational wildlife conservation adventure teaching kids to protect forests and coexist with wildlife.",
+    "tagline": "A 3D first-person educational wildlife and forest conservation game in Unreal Engine 4, built for my university capstone and inspired by the 2022 Pakistan floods.",
     "category": "games",
     "year": "2024",
     "status": "Completed (FYP)",
-    "company": "UET Peshawar",
+    "company": "UET Peshawar (Capstone)",
     "featured": false,
     "published": true,
     "accentColor": "#015b07",
-    "coverMedia": "/img/projects/rangersjourney.gif",
+    "coverMedia": "/uploads/1798641173723-cover.webm",
     "mediaKind": "gif",
     "tags": [
       "Unreal Engine 4",
-      "Lead Designer",
-      "Project Manager",
-      "Educational"
+      "Design Lead",
+      "HCI & Accessibility",
+      "Cascadeur"
     ],
     "specs": {
-      "role": "Lead Designer & PM",
+      "role": "Design Lead, Environment & Animator",
       "engine": "Unreal Engine 4",
-      "teamSize": "3 People",
+      "teamSize": "3 People (FYP)",
       "timeline": "Final Year Project",
-      "platform": "PC"
+      "platform": "PC (itch.io)"
     },
     "links": [
       {
@@ -443,57 +782,392 @@
         "style": "secondary"
       }
     ],
-    "pageMode": "both",
+    "pageMode": "design",
     "devlogEnabled": false,
     "designBlocks": [
       {
-        "id": "rj-overview",
-        "type": "prose",
-        "eyebrow": "Overview",
-        "title": "Inspired by the 2022 Pakistan Floods",
-        "paragraphs": [
-          "A Ranger’s Journey is an educational adventure game created as my Final Year Project, aimed at teaching children about wildlife conservation through exploration and storytelling. Players take on the role of a forest ranger, guided by a senior ranger over radio communication, learning how to interact with wild animals and protect nature responsibly.",
-          "The idea was inspired by the 2022 floods in Pakistan, which devastated wildlife sanctuaries and forests, leading many locals to rely on firewood for survival — a short-term solution with long-term ecological costs.",
-          "I handled the complete visual and experiential design — Environment and Level Design, Scenario Planning, Storytelling Materials, Lighting, World Building, Sound Design, and Character Animations (using Cascadeur & Blender)."
+        "id": "rj-tldr",
+        "type": "slides",
+        "eyebrow": "TL;DR / Crux",
+        "title": "Quick Summary",
+        "showImages": false,
+        "fit": "contain",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "1. Why I Made It",
+            "text": "Watching **National Geographic** with my father built my love for wildlife. Seeing the **2022 Pakistan floods** displace animals, with locals misidentifying habitats and even throwing a land animal into water, pushed me to teach children habitat empathy."
+          },
+          {
+            "imageUrl": "",
+            "title": "2. Fieldwork & Core Loop",
+            "text": "Visited schools to ask teachers which science topics kids struggled with visually, researched **Oxford science books**, and built a calm **camera + logbook** observation loop guided by a Senior Ranger over radio."
+          },
+          {
+            "imageUrl": "",
+            "title": "3. Child-Safe & Accessible",
+            "text": "Cut open-world roaming for linear guided levels, removed already-built **first-aid**, tranquilizers, and jumping so kids would not imitate unsafe actions on pets, and added audio warnings before loud sounds."
+          },
+          {
+            "imageUrl": "",
+            "title": "4. Honest Team & Scope Lessons",
+            "text": "Choosing **Unreal Engine** bottlenecked coding onto one teammate and pushed me into design and **Cascadeur** animation. Skipping **Git LFS** and pull requests cost us 2 weeks, and missing 3D models forced static animal statues that hurt immersion."
+          }
         ]
       },
       {
-        "id": "rj-features",
+        "id": "rj-motivation",
+        "type": "prose",
+        "eyebrow": "01 / Motivation & Fieldwork",
+        "title": "The 2022 Floods and Classroom Research",
+        "paragraphs": [
+          "Growing up watching **National Geographic** and **Discovery** with my father built my love for wildlife. When the **2022 floods in Pakistan** destroyed sanctuaries and pushed communities to cut forest wood for survival, displaced wild animals wandered into towns. Locals did not know their habitats and even threw a land animal into water thinking it belonged there. That moment made me want to teach children real habitat empathy.",
+          "I started with fieldwork: visiting schools and asking teachers which science topics students struggled to grasp so the game could show them visually. To keep facts accurate for schools, I also grounded animal behavior and missions in **Oxford science books**."
+        ]
+      },
+      {
+        "id": "rj-flood-quote",
+        "type": "quote",
+        "text": "They will survive this winter by cutting these forests, but are they ready to survive the next floods that will come due to deforestation?",
+        "attribution": "Abdur Raheem Ziaratwal, former provincial minister in Balochistan (via The Third Pole / Dialogue Earth)"
+      },
+      {
+        "id": "rj-refs",
         "type": "features",
-        "eyebrow": "Core Features",
-        "title": "What Players Do",
+        "eyebrow": "Reference Research",
+        "title": "Games Studied Before Starting",
         "items": [
-          "Camera System — Capture photos and videos of animals to update an in-game logbook with educational facts.",
-          "Exploration & Learning — Observe animals in their natural habitats and discover how to care for the environment.",
-          "Kid-Friendly Design — Built to educate safely, avoiding actions children could imitate in real life (like giving medicine to animals)."
+          "**Planet Zoo** showed how educational wildlife presentation can feel rewarding. We took that educational respect for animals and shifted the player role from zoo manager to an active forest ranger.",
+          "**Alba: A Wildlife Adventure** showed that calm observation and appreciation of nature can carry a feel-good adventure without stress or combat."
+        ]
+      },
+      {
+        "id": "rj-loop",
+        "type": "coreLoop",
+        "eyebrow": "02 / Core Loop",
+        "title": "Observation Gameplay Loop",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Explore",
+            "detail": "Walk the guided forest trail while listening to the Senior Ranger."
+          },
+          {
+            "num": "02",
+            "title": "Observe",
+            "detail": "Spot animals, sounds, and environmental events in their habitat."
+          },
+          {
+            "num": "03",
+            "title": "Photograph",
+            "detail": "Frame and capture the subject with your camera."
+          },
+          {
+            "num": "04",
+            "title": "Log Discovery",
+            "detail": "Unlock new animal names and habitat facts in your journal."
+          }
+        ]
+      },
+      {
+        "id": "rj-d-role",
+        "type": "decision",
+        "eyebrow": "03 / Design Decision #1",
+        "title": "Why 1st-Person, a Forest Ranger, and a Radio Mentor",
+        "tag": "Role & Framing",
+        "problem": "A kids game needed an believable reason to observe habitats carefully without feeling like a dry textbook or throwing an AI companion in the way.",
+        "options": "Build a 3rd-person tourist with text pop-ups and an NPC buddy, or use 1st-person as a real ranger guided over radio.",
+        "decision": "We tested 3rd-person first, got stuck on how the player character should look, and switched to **1st-person** inside a forest (matching real habitat context and the flood/firewood crisis). Guiding the player as a junior **forest ranger** via a **Senior Ranger over radio** avoided NPC buddy pathfinding, felt authentic, kept **adult supervision** present, and let voice tone signal urgency or calm.",
+        "result": "Players felt it was their actual duty as a ranger to protect the forest rather than just wandering through as a stranger."
+      },
+      {
+        "id": "rj-d-camera",
+        "type": "decision",
+        "eyebrow": "04 / Design Decision #2",
+        "title": "Camera & Logbook Over Pressing E to Read Text",
+        "tag": "Core Mechanic",
+        "problem": "Walking up to an animal and pressing a button to open a wall of text feels passive and boring for kids.",
+        "options": "Proximity interact prompts vs. framing shots with a camera that fills a field journal.",
+        "decision": "Made the **camera and logbook** the core interaction. Animals move slowly with **audio cues** and simple walking paths so kids can spot them and frame a shot, which immediately logs the species name and habitat facts.",
+        "result": "Framing a photo made players actually look closely at animals and rewarded patience and curiosity instead of rushing."
+      },
+      {
+        "id": "b-1798636608965-syp1",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "",
+        "layout": "pair",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "/uploads/1798636650521-gallery.png",
+            "caption": "Gallery"
+          },
+          {
+            "url": "/uploads/1798636727320-journal.png",
+            "caption": "Journal"
+          },
+          {
+            "url": "/uploads/1798636751782-map.png",
+            "caption": "Map"
+          }
+        ]
+      },
+      {
+        "id": "rj-d-linear",
+        "type": "decision",
+        "eyebrow": "05 / Design Decision #3",
+        "title": "Open-World Roaming to Linear Guided Levels",
+        "tag": "Playtest Pivot",
+        "problem": "In early student playtests, children in an open-world layout got lost, forgot controls, and missed the learning value.",
+        "options": "Keep free open-world exploration with dynamic weather/seasons vs. guide players through linear levels.",
+        "decision": "We switched to **linear guided levels** with a **top compass** and on-screen task/key prompts when a mission is active, and dropped the dynamic weather/seasons idea.",
+        "result": "Lowered cognitive load so younger players stayed focused on each mission step instead of wandering aimlessly."
+      },
+      {
+        "id": "b-1798640766181-vj5i",
+        "type": "gallery",
+        "eyebrow": "Gallery",
+        "title": "4 seasons",
+        "description": "Converted dynamic climate into fixed 4 seasons that change on missions",
+        "layout": "pair",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "/uploads/1798640774158-autumn.png",
+            "caption": "autumn"
+          },
+          {
+            "url": "/uploads/1798640779475-summer.png",
+            "caption": "summer"
+          },
+          {
+            "url": "/uploads/1798640782591-winter.png",
+            "caption": "winter"
+          },
+          {
+            "url": "/uploads/1798640785759-spring.png",
+            "caption": "spring"
+          }
+        ]
+      },
+      {
+        "id": "rj-d-safety",
+        "type": "decision",
+        "eyebrow": "06 / Design Decision #4",
+        "title": "Cutting Built First-Aid, Jumping & Tranquilizers",
+        "tag": "Child-Safe Design",
+        "problem": "We had already built a **first-aid mechanic** for rescued wild animals before realizing children might imitate medical actions on pets at home.",
+        "options": "Keep completed first-aid and jumping mechanics for extra gameplay vs. cut anything risky for young players.",
+        "decision": "I removed the completed first-aid system alongside tranquilizer guns, combat, and jumping.",
+        "result": "Protected child safety and kept every interaction calm and non-violent, even at the cost of cutting finished work."
+      },
+      {
+        "id": "b-1798636828759-l489",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "Removed first aid from crane, the senior ranger comes and takes it from there.",
+        "layout": "pair",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "/uploads/1798636850016-jump-from-top-1.webm",
+            "caption": "Jump from top"
+          },
+          {
+            "url": "/uploads/1798636861650-walking-down-stairs.webm",
+            "caption": "Walking down"
+          },
+          {
+            "url": "/uploads/1798636880825-crane-mission.webm",
+            "caption": "Forest fire and injured Crane"
+          }
+        ]
+      },
+      {
+        "id": "rj-d-hci",
+        "type": "decision",
+        "eyebrow": "07 / Design Decision #5",
+        "title": "HCI UI Iteration & Sensory Accessibility",
+        "tag": "Accessibility",
+        "problem": "Our HCI professor pushed back on early UI mistakes, and loud sudden game audio or bright arcade colors can overwhelm younger or hearing-sensitive players.",
+        "options": "Keep standard high-contrast arcade UI vs. redesign around **HCI principles** and sensory comfort.",
+        "decision": "We iterated the UI with large readable elements and clear affordances, used a **muted color palette** to avoid overstimulation, and added **audio warnings before loud sounds**.",
+        "result": "The interface stayed calm, readable, and safe for hearing-sensitive children."
+      },
+      {
+        "id": "b-1798636933179-7deo",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "Initially we thought of making the map as a treasure map so it feel exciting to children, however it was rejected by our Supervisor. We later proposed an in-hand map and compass but it was rejected because it was not readable. ",
+        "layout": "pair",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "/uploads/1798636943296-main-menu.webm",
+            "caption": "Now"
+          },
+          {
+            "url": "/uploads/1798637059774-mockup-ui.webm",
+            "caption": "Initial Mockup"
+          },
+          {
+            "url": "/uploads/1798637217594-treasure-map.png",
+            "caption": "Concept Treasure Map "
+          },
+          {
+            "url": "/uploads/1798640978197-on-screen-keys.webm",
+            "caption": "On screen keys"
+          }
+        ]
+      },
+      {
+        "id": "b-1798640057490-1d9m",
+        "type": "gallery",
+        "eyebrow": "",
+        "title": "",
+        "description": "Taking picture of an animal, shows indicator of journal entry being unlocked.",
+        "layout": "wide",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "/uploads/1798640068213-birds.webm",
+            "caption": ""
+          }
+        ]
+      },
+      {
+        "id": "rj-missions",
+        "type": "features",
+        "eyebrow": "08 / Mission Variety",
+        "title": "Missions Built to Keep Kids Engaged",
+        "items": [
+          "Using an **insect pooter** mission adapted straight from the **Oxford science book**.",
+          "Exploring and identifying **animal sounds** across the forest.",
+          "Observing **animals hunting** in their natural habitat and seeing how **heavy rain** impacted the forest.",
+          "Active pacing missions so the game would not feel boring: **putting out a forest fire** and **chasing a bear away with a loud noise** instead of violence."
+        ]
+      },
+      {
+        "id": "rj-animals-gallery",
+        "type": "gallery",
+        "eyebrow": "Wildlife Behaviors",
+        "title": "Animal Hunting & Feeding Clips",
+        "description": "Clips of animals hunting fish, eating berries, and moving naturally in the forest.",
+        "layout": "pair",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1798640312618-fox-berry.webm",
+            "caption": "Fox eating berries"
+          },
+          {
+            "url": "/uploads/1798640316326-fox-fish.webm",
+            "caption": "Fox hunting fish"
+          },
+          {
+            "url": "/uploads/1798640359067-crow-fish.webm",
+            "caption": "Bird hunting fish"
+          },
+          {
+            "url": "/uploads/1798640372376-squirrel.webm",
+            "caption": "Squirrel climbing"
+          },
+          {
+            "url": "/uploads/1798640379324-bear-fish.webm",
+            "caption": "Bear hunting fish"
+          },
+          {
+            "url": "/uploads/1798640395516-deer.webm",
+            "caption": "Deers walking"
+          }
+        ]
+      },
+      {
+        "id": "rj-compromises",
+        "type": "features",
+        "eyebrow": "09 / Compromises & Moving Into Design",
+        "title": "Engine Bottleneck, Terrain & Missing Models",
+        "items": [
+          "Two of us knew Unity while only one teammate knew **Unreal Engine**, yet I agreed to Unreal. That bottlenecked programming onto him and pushed me out of code into **design, environment work, and animation**.",
+          "With zero animation experience, I learned **Cascadeur** from scratch and messaged an animator on LinkedIn who worked on **Red Dead Redemption** for help. Making those animations kept my morale up and pulled me toward game design.",
+          "I spent too much time chasing real **Canada forest heightmaps** before giving up and modifying assets on a hand-made map.",
+          "We shelved **VR** (no university gear), **badges**, and a **free-roam fly camera** due to time and technical limits.",
+          "We included endangered species like the **Canada Lynx** and **Whooping Crane**, but could not find an animated 3D model for the **Canada Lynx** (and lacked a 3D modeler), so we placed a static model of it as a hidden statue instead. That hurt immersion and forced us to cut missions."
+        ]
+      },
+      {
+        "id": "b-1798640442487-zl4w",
+        "type": "gallery",
+        "eyebrow": "Missing Models",
+        "title": "",
+        "description": "We converted crane and lynx into static models becuase we couldnt make their animations due to inexpereince. ",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1798640460771-lynx-statue.webm",
+            "caption": "Lynx statue (easter egg)"
+          },
+          {
+            "url": "/uploads/1798640567639-crane-mission.webm",
+            "caption": "Crane into a forest fire mission"
+          }
+        ]
+      },
+      {
+        "id": "rj-animation-gallery",
+        "type": "gallery",
+        "eyebrow": "Animation",
+        "title": "Cascadeur & Character Animations",
+        "description": "Animations I learned and built from scratch in Cascadeur with guidance from a vetern AAA animator.",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1798640632586-camera-animation.webm",
+            "caption": "Camera grab animation"
+          }
+        ]
+      },
+      {
+        "id": "rj-teamwork",
+        "type": "features",
+        "eyebrow": "10 / Team Coordination & Version Control",
+        "title": "Leading Quiet Teammates and Losing Two Weeks",
+        "items": [
+          "Both teammates were introverted (one with social anxiety), so standard group meetings failed when people hesitated to speak up.",
+          "I switched to **online chats**, asked **specific targeted questions** instead of open-ended ones, and used **Jira** for async tasks and comments alongside an **SRS** and **Gantt chart**.",
+          "I failed as lead to check my teammate’s version-control experience: skipping **Git LFS** and merging without pull requests corrupted the project and cost us **two weeks of lost work** before we set strict repo rules."
         ]
       },
       {
         "id": "rj-pm",
         "type": "postmortem",
-        "eyebrow": "Reflection",
-        "title": "Team & Production Notes",
+        "eyebrow": "11 / Reflections",
+        "title": "What I Learned & What I’d Do Differently",
         "wentWell": [
-          "Cohesive visual mood, storytelling, and educational safety framing.",
-          "Strong end-to-end ownership across level design, lighting, audio, and animation."
+          "**Games do not need to be flashy:** They just need to do the job they were made for. If a game is meant to educate and kids learn from it, that is a win.",
+          "**Playtesting with real kids changed how I design:** Things that feel obvious to a developer (like open-world roaming or small UI icons) can completely lose a child player.",
+          "**School fieldwork & research:** Visiting schools, talking to teachers, and grounding missions in **Oxford science books** shaped real pivots like linear guided levels and child-safe cuts.",
+          "**Adapting leadership to quiet teammates:** Replacing silent group meetings with **online chats**, specific targeted questions, **Jira**, and an **SRS** kept everyone aligned.",
+          "**Pivoting into design & animation:** Stepping out of Unreal coding to learn **Cascadeur** animation (with LinkedIn help from a **Red Dead Redemption** animator) showed me where my strengths actually fit."
         ],
         "doDifferently": [
-          "Communication with two quiet coders was the hardest part — structured design docs and visual references earlier would have helped a lot."
+          "**Build 1 tiny working mission first:** Make one small playable mission and test it with kids right away before building 6 missions.",
+          "**Pick Unity instead of Unreal:** Two of three teammates already knew Unity; agreeing to Unreal bottlenecked programming onto one person.",
+          "**Match the 3D roster to team capacity:** Only plan animals we can actually model and animate instead of falling back on static statues.",
+          "**Lock version control on day one:** Never assume teammates know **Git LFS** or pull requests; set repo rules early so we never lose two weeks of work again.",
+          "**Build a simple hand-made map early:** Stop chasing real-world **Canada forest heightmaps** for weeks when a hand-made layout works faster."
         ]
       }
     ],
-    "systemsBlocks": [
-      {
-        "id": "rj-sys-note",
-        "type": "prose",
-        "eyebrow": "Systems & Pipeline",
-        "title": "Animation, Level & Logbook Pipeline",
-        "paragraphs": [
-          "Placeholder ready for deeper technical breakdown: Cascadeur & Blender animation workflow, UE4 level streaming/lighting setup, and camera-to-logbook capture logic."
-        ]
-      }
-    ],
-    "devlogEntries": []
+    "systemsBlocks": [],
+    "devlogEntries": [],
+    "coverOrientation": "landscape"
   },
   {
     "id": "dna-racing",
@@ -889,12 +1563,12 @@
   {
     "id": "poha-elab",
     "slug": "poha-elab",
-    "title": "Poha eLab — Educational Simulation Initiative",
-    "tagline": "Trilingual (English, Urdu, Pashto) interactive physics, chemistry, and biology simulations for students in Pakistan.",
+    "title": "Poha eLab: Virtual Science Labs",
+    "tagline": "Grade 9 and 10 physics, chemistry, and biology simulations for underserved, orphaned, and refugee students across KPK in English, Urdu, and Pashto.",
     "category": "apps",
-    "year": "2023–2024",
-    "status": "Milestone / Unlaunched",
-    "company": "KPK Government / EncoderByte",
+    "year": "2022–2023",
+    "status": "Completed",
+    "company": "KPK Provincial Government - Elementary & Secondary Education Foundation (ESEF)",
     "featured": false,
     "published": true,
     "accentColor": "#1d2b8a",
@@ -904,52 +1578,198 @@
       "Unity",
       "WebGL",
       "Android",
-      "Team Lead"
+      "Fieldwork",
+      "Intern → Solo Dev"
     ],
     "specs": {
-      "role": "Intern → Team Lead",
+      "role": "Intern → Solo Developer",
       "engine": "Unity",
-      "teamSize": "Multi-discipline Team",
-      "timeline": "2023–2024",
+      "teamSize": "2 Interns + Sr. Dev → Solo",
+      "timeline": "2022–2023",
       "platform": "WebGL & Android"
     },
     "links": [
+      {
+        "label": "Opening Ceremony Video",
+        "url": "https://www.facebook.com/watch/?v=261953159846721",
+        "style": "accent"
+      },
+      {
+        "label": "Students Learning From Poha",
+        "url": "https://www.facebook.com/esefkpk/posts/today-the-officials-of-the-head-office-along-with-the-district-peshawar-team-led/782615220546926/",
+        "style": "secondary"
+      },
       {
         "label": "News Article",
         "url": "https://www.thenews.com.pk/print/1078214-virtual-science-laboratory-on-cards-to-empower-students",
         "style": "secondary"
       }
     ],
-    "pageMode": "design",
+    "pageMode": "both",
     "devlogEnabled": false,
     "designBlocks": [
       {
-        "id": "pe-overview",
-        "type": "prose",
-        "eyebrow": "Overview",
-        "title": "Accessible Science Learning Across Three Languages",
-        "paragraphs": [
-          "I contributed to Poha eLab, a provincial government initiative developing educational science simulations for underprivileged, orphaned, and refugee students across Pakistan in English, Urdu, and Pashto.",
-          "I started as an intern after presenting a prototype and advanced to Team Lead, coordinating between government officials, 3D modelers, and fellow developers."
+        "id": "pe-tldr",
+        "type": "slides",
+        "eyebrow": "TL;DR / Crux",
+        "title": "Poha eLab in 4 Slides",
+        "showImages": false,
+        "fit": "contain",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "1. How I Joined",
+            "text": "I learned **Unity** with a friend during my first university summer break, kept practicing for a year, found Poha eLab on a government site, and got hired as an **intern** after building a test simulation."
+          },
+          {
+            "imageUrl": "",
+            "title": "2. School Fieldwork",
+            "text": "We visited underdeveloped schools and sat with teachers and students. Classrooms of 40 to 50 kids were sharing scarce equipment, and many struggled with Urdu and English, so **Pashto** was badly needed."
+          },
+          {
+            "imageUrl": "",
+            "title": "3. Student-First Controls",
+            "text": "I pushed to remove full-experiment resets on mistakes (using a wrong-action sound instead), made **forgiving hitboxes** for the angled camera, and auto-returned items after each step."
+          },
+          {
+            "imageUrl": "",
+            "title": "4. Carrying It Solo",
+            "text": "When the senior dev and the other intern left, the company moved me up to **developer**. I ended up handling the coding and working directly with our **3D modeler**, PM, and UI designer to ship it."
+          }
         ]
       },
       {
-        "id": "pe-features",
+        "id": "pe-start",
+        "type": "prose",
+        "eyebrow": "01 / Background",
+        "title": "How I Got Into the Project",
+        "paragraphs": [
+          "This was my first real job. During my first summer break at university, a friend and I started learning **Unity** as a fun challenge, following tutorials whenever we had time. Once classes started again, I kept practicing on my own for about a year.",
+          "When I felt ready to look for actual work, I saw Poha eLab listed on a government website. I tracked down the team building it, applied, and passed the interview. They gave me a test task to build one small experiment simulation. I finished it and came on board as an **intern**."
+        ]
+      },
+      {
+        "id": "pe-fieldwork",
+        "type": "prose",
+        "eyebrow": "02 / Fieldwork & User Research",
+        "title": "Visiting Schools in Underdeveloped Regions",
+        "paragraphs": [
+          "Early on, I went out with a group of seniors to visit schools in underdeveloped areas. We asked teachers where science classes were breaking down, ran group and one-on-one sessions with students, and asked why existing videos on **Khan Academy** and **YouTube** were not enough."
+        ]
+      },
+      {
+        "id": "pe-fieldwork-findings",
         "type": "features",
-        "eyebrow": "Scope",
-        "title": "Main Features",
+        "eyebrow": "What We Found",
+        "title": "Classroom Challenges",
         "items": [
-          "Class 9–10 physics, chemistry, and biology experiments gamified",
-          "Trilingual support: English, Urdu, and Pashto",
-          "Deployed for both WebGL and Android"
+          "With limited gear and 40 to 50 students in a class, teachers usually did an experiment once, put the equipment back on the shelf, and never touched it again. Half the room could barely see it.",
+          "School guidelines pushed **English** or **Urdu**, so plenty of students could not follow the lesson well and needed **Pashto**.",
+          "Watching an experiment on YouTube did not stick when students never got to try the steps themselves."
+        ]
+      },
+      {
+        "id": "pe-loop",
+        "type": "coreLoop",
+        "eyebrow": "03 / Core Loop",
+        "title": "Guided Experiment Flow",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Read Instructions",
+            "detail": "Read the step instructions and follow them."
+          },
+          {
+            "num": "02",
+            "title": "Drag Apparatus",
+            "detail": "Drag the apparatus to its target area to perform the action."
+          },
+          {
+            "num": "03",
+            "title": "See Effect & Next Step",
+            "detail": "Watch the action effect play out and get the next instruction."
+          },
+          {
+            "num": "04",
+            "title": "Finish Experiment",
+            "detail": "View the ending screen with explanation notes."
+          }
+        ]
+      },
+      {
+        "id": "pe-d1",
+        "type": "decision",
+        "eyebrow": "04 / Design Decision #1",
+        "title": "Removing the Experiment Reset Punishment",
+        "tag": "Learning UX",
+        "problem": "Mixing the wrong chemicals or doing a step out of order originally reset the entire experiment back to zero, which frustrated students.",
+        "options": "Keep failure resets like an exam, or guide students linearly without wiping their progress.",
+        "decision": "I suggested dropping the reset penalty and playing a **wrong-action sound effect** instead so you immediately know you missed a step without starting over.",
+        "result": "The team agreed. Kids could focus on learning the **Peshawar educational board** steps instead of getting annoyed and quitting."
+      },
+      {
+        "id": "pe-d2",
+        "type": "decision",
+        "eyebrow": "05 / Design Decision #2",
+        "title": "Forgiving Hitboxes for the Angled Camera",
+        "tag": "Controls & Hitboxes",
+        "problem": "The game was 2D, but I tilted the camera slightly so the 3D lab items looked three-dimensional. Because of that angle, small invisible drop colliders were annoying to hit.",
+        "options": "Keep tight collider bounds around each object, or make the drop zones much larger.",
+        "decision": "I enlarged them into **forgiving hitboxes** and removed any drag lag so items moved with your finger or mouse right away.",
+        "result": "Players stopped hunting for tiny invisible boxes and stayed focused on the actual lab steps."
+      },
+      {
+        "id": "pe-d3",
+        "type": "decision",
+        "eyebrow": "06 / Design Decision #3",
+        "title": "Automatic Item Return After Each Step",
+        "tag": "Workspace Clarity",
+        "problem": "If items stayed wherever a student dropped them, the table got messy and tools blocked later steps.",
+        "options": "Let students drag items back themselves, or reset each item’s position automatically.",
+        "decision": "Right after a step animation finished, the apparatus returned to its starting spot on its own.",
+        "result": "The screen stayed tidy and students did not lose track of tools."
+      },
+      {
+        "id": "pe-d4",
+        "type": "decision",
+        "eyebrow": "07 / Design Decision #4",
+        "title": "Dynamic Wire Simulation to Line Renderer",
+        "tag": "Scope & Craft",
+        "problem": "I spent weeks trying to build a real physics wire simulation for circuit labs, and it was beyond what I could pull off cleanly at the time.",
+        "options": "Keep fighting unstable wire physics, or swap to something simpler.",
+        "decision": "I dropped the physics wires and used a lightweight **Line Renderer** instead.",
+        "result": "It took a fraction of the time and ran smoothly on cheap student phones."
+      },
+      {
+        "id": "pe-layout",
+        "type": "features",
+        "eyebrow": "08 / Simulation Layout & Visuals",
+        "title": "How I Designed Each Lab Screen",
+        "items": [
+          "I kept every piece of apparatus visible on a **single screen** so students never had to remember camera movement buttons or forget where they left something.",
+          "I placed beakers and tools to match the linked **YouTube reference video** 1-to-1, so switching between the video and the simulation never felt confusing.",
+          "For non-linear steps, I added **green visual highlights** showing what could be used next, alongside menu buttons to written steps, a completion sound, and a grey finish screen.",
+          "The PM, UI designer, and stakeholders picked the overall theme. I suggested **subject-specific color coding**, which was turned down due to time, and plain chemical colors stayed basic because I did not have the shader skills yet."
+        ]
+      },
+      {
+        "id": "pe-teamwork",
+        "type": "prose",
+        "eyebrow": "09 / Teamwork & Going Solo",
+        "title": "From Two Interns to Solo Developer",
+        "paragraphs": [
+          "I started with one other intern under a remote senior developer, a project manager, a UI/graphic designer, and a **3D modeler**. First, the two of us had to learn **GitHub** from scratch. We built separate simulations, then tried working on the same ones together. That went faster until our beginner **merge conflicts** got out of hand, so we split back onto separate labs.",
+          "Before the senior dev left, he hopped on a call and walked us through the architecture and how to set up new labs. Soon after, the other intern graduated and took another job. With no other coders left, they moved me from **intern to developer**. Even though everything still went through the PM, I was now the one taking the main technical calls and sending references directly to the **3D modeler** until we delivered the project."
         ]
       },
       {
         "id": "pe-gallery",
         "type": "gallery",
-        "eyebrow": "Screenshots",
+        "eyebrow": "10 / Screenshots",
         "title": "Simulation Views",
+        "description": "Click any screenshot to inspect it fullscreen.",
         "layout": "phones",
+        "fit": "cover",
         "items": [
           {
             "url": "https://i.ibb.co/ZzWNfyyZ/IMG-20251103-WA0021.jpg"
@@ -967,19 +1787,51 @@
             "url": "https://i.ibb.co/7dMsdsLn/IMG-20251103-WA0017.jpg"
           }
         ]
+      },
+      {
+        "id": "pe-pm",
+        "type": "postmortem",
+        "eyebrow": "11 / Reflections",
+        "title": "What I Learned & What I’d Do Differently",
+        "wentWell": [
+          "I learned how to run real school fieldwork and playtest features directly with teachers and students.",
+          "When everyone left, I learned to judge my own limits and scope while still routing project decisions through the PM.",
+          "The biggest lesson from both fieldwork and the team was communication: how to pitch suggestions clearly and ask for help when I am stuck."
+        ],
+        "doDifferently": [
+          "Share ideas earlier even if they feel dumb, and prototype them quickly to show rather than tell.",
+          "Set clear GitHub scene and prefab rules before two people touch the same simulation.",
+          "Get the core logic working first, then worry about visual extras like *liquid shaders* or physics wires."
+        ]
       }
     ],
-    "systemsBlocks": [],
+    "systemsBlocks": [
+      {
+        "id": "pe-sys-private",
+        "type": "gallery",
+        "eyebrow": "Systems & Code",
+        "title": "Codebase Notice",
+        "description": "Source code and internal architecture for Poha eLab remain private under organizational ownership.",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/PRIVATE.png",
+            "caption": "Private repository / client codebase"
+          }
+        ]
+      }
+    ],
     "devlogEntries": []
   },
   {
     "id": "flying-endless-runner",
     "slug": "flying-endless-runner",
-    "title": "Flying Endless Runner",
-    "tagline": "Mobile flying endless runner focused on responsive controls, difficulty curves, and research-backed pacing.",
+    "title": "Saga of Wings",
+    "tagline": "A mobile flying endless runner built solo at Aptech Media, replacing three-lane tracks with free-drag flight through a bounded canyon.",
     "category": "games",
     "year": "2025",
-    "status": "In Development",
+    "status": "Shipped",
     "company": "Aptech Media",
     "featured": false,
     "published": true,
@@ -991,50 +1843,164 @@
       "Unity",
       "Level Design",
       "Object Pooling",
-      "Mobile"
+      "Mobile",
+      "Optimization"
     ],
     "specs": {
-      "role": "Sole Game Designer & Dev",
+      "role": "Solo Developer & Game Designer",
       "engine": "Unity",
-      "teamSize": "Solo Dev + Artist/UI",
+      "teamSize": "Solo Dev + 3D Artist & UI Designer",
       "timeline": "2025",
-      "platform": "Mobile"
+      "platform": "Android (Mobile)"
     },
-    "links": [],
+    "links": [
+      {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.isopixelgames.sagaofwings&hl=en"
+      }
+    ],
     "pageMode": "both",
     "devlogEnabled": false,
     "designBlocks": [
       {
-        "id": "fer-overview",
-        "type": "prose",
-        "eyebrow": "Overview",
-        "title": "Designing Satisfying Flight & Pacing",
-        "paragraphs": [
-          "A mobile flying endless runner developed at Aptech Media focused on smooth, responsive flying controls and engaging obstacle-dodging flow.",
-          "I studied research papers and analyzed successful endless runners to refine difficulty scaling, rhythm, and obstacle patterns, while collaborating with a Figma UI designer and 3D artist."
+        "id": "sow-tldr",
+        "type": "tldr",
+        "eyebrow": "TL;DR",
+        "title": "Quick Summary",
+        "showImages": false,
+        "slides": [
+          {
+            "image": "",
+            "caption": "1. The Concept — Built solo at Aptech Media, Saga of Wings puts the player in control of a Pegasus flying freely across a 2D corridor instead of locking movement to three lanes."
+          },
+          {
+            "image": "",
+            "caption": "2. Controls & Flight Feel — Players drag anywhere on screen (including below the Pegasus so thumbs stay clear). Gravity makes diving faster than climbing, and boost rings layer in wind audio and screen-edge speed lines."
+          },
+          {
+            "image": "",
+            "caption": "3. Pacing & Risk-Reward — Obstacles are split into Easy, Medium, and Hard pools with recovery chunks early on. Ceiling coin lines and boost rings pull players into tight dodges."
+          },
+          {
+            "image": "",
+            "caption": "4. Mobile Optimization — Powered by object pooling, state-based chunk transitions (A → B/C), distance fog culling, GPU instancing, back-face stripped meshes, and zero real-time lights."
+          }
         ]
       },
       {
-        "id": "fer-features",
+        "id": "sow-research",
+        "type": "prose",
+        "eyebrow": "Research & Concept",
+        "title": "Breaking Out of Three Lanes",
+        "paragraphs": [
+          "Before writing code, I read design breakdowns and blogs on **Subway Surfers**, **Temple Run**, and **Sonic Dash**. Even when runners dress up the track with curves or loops, almost all of them keep movement locked to three lanes.",
+          "While looking for alternatives, I came across **Wind Rider** on Steam. Instead of switching lanes, players fly freely up, down, left, right, and diagonally inside a bounded space. That became the core direction for Saga of Wings, with the player steering a **Pegasus** through a canyon.",
+          "Aptech Media liked *Wind Rider*'s visual framing and wanted to mirror its environment cues: steep cliffs along the sides, wooden planks barring the roof, and a foggy forest floor below. I gathered reference screenshots from the game and passed clear prop and obstacle briefs to our 3D artist."
+        ]
+      },
+      {
+        "id": "sow-loop",
+        "type": "loop",
+        "eyebrow": "Core Gameplay",
+        "title": "Core Loop",
+        "steps": [
+          {
+            "title": "Drag to fly",
+            "description": "Move your finger anywhere on screen to steer the Pegasus across the corridor."
+          },
+          {
+            "title": "Read the space ahead",
+            "description": "Spot incoming cliffs, traps, lasers, coin lines, or speed rings."
+          },
+          {
+            "title": "Commit to a line",
+            "description": "Dodge hazards, dive for risky coins, or fly through boosts and power-ups."
+          },
+          {
+            "title": "Push the run farther",
+            "description": "Survive as chunks transition from Easy into Medium and Hard obstacle patterns."
+          }
+        ]
+      },
+      {
+        "id": "sow-dec-controls",
+        "type": "decision",
+        "eyebrow": "Design Decision 01",
+        "title": "Free-Drag Flight & Gravity-Weighted Diving",
+        "problem": "Swipe-to-lane controls didn't fit a flying Pegasus, and touching directly on the character in portrait mode hides upcoming obstacles under the player's thumb.",
+        "options": "Three-lane swipe controls, a fixed virtual joystick, or continuous free drag anywhere on screen.",
+        "decision": "I used **free-drag movement** anywhere on the screen (so players can steer from the bottom area with a clear view) and tuned downward movement to be faster than climbing up to mimic **gravity**.",
+        "result": "Diagonal weaving felt natural on touchscreens, and the faster dive let me place risky coin lines near the ceiling right before an obstacle so players could grab them and swoop down cleanly."
+      },
+      {
+        "id": "sow-dec-pacing",
+        "type": "decision",
+        "eyebrow": "Design Decision 02",
+        "title": "Three-Tier Difficulty & Breather Chunks",
+        "problem": "Dropping players straight into dense hazards causes frustrating early deaths, while pure random spawning creates uneven spikes.",
+        "options": "A single flat obstacle pool with speed scaling, or separated difficulty tiers with controlled pacing.",
+        "decision": "I opened every run with an easy stretch so players could get used to the drag controls, then split obstacles into **Easy**, **Medium**, and **Hard** pools. Early in a run, hard chunks are followed by a few easy breather chunks; in late-game Medium and Hard stretches, those breathers drop out.",
+        "result": "New players learn the flight boundaries without cheap hits, while longer runs settle into steady pressure."
+      },
+      {
+        "id": "sow-obstacles",
         "type": "features",
-        "eyebrow": "Responsibilities",
-        "title": "What I Owned",
+        "eyebrow": "Level Elements",
+        "title": "Obstacles, Boosts & Risk-Reward",
         "items": [
-          "Level Design & Game Flow — balancing speed, distance, and difficulty curves",
-          "Game Design Research — studying runner pacing and obstacle pattern papers",
-          "Object Pooling & Optimization — efficient mobile spawning systems",
-          "UI/UX Animation — implementing Figma interfaces inside Unity"
+          "Canyon hazards — cliffs and rocks blocking sightlines, traps that open and close, rotating lasers, and spinning circular wheels with wooden logs between them.",
+          "Tight coin lines — inspired by Subway Surfers hiding collectibles in risky spots, the last few coins along the ceiling sit right before an obstacle, forcing a fast dive.",
+          "Speed-boost rings — placed to help clear a hazard, push players into the next obstacle at higher speed, or chain back-to-back for momentum. Boosts trigger wind SFX and screen-edge speed lines, often leading into tight coin rings.",
+          "Shield and Magnet — Shield absorbs one obstacle hit, while Magnet pulls nearby coins in so players can stay focused on dodging."
+        ]
+      },
+      {
+        "id": "sow-postmortem",
+        "type": "postmortem",
+        "eyebrow": "Reflection",
+        "title": "What I Learned & What I'd Do Differently",
+        "wentWell": [
+          "Pre-production research saves time. Studying runner pacing and coin placement before opening Unity gave me concrete design targets instead of guessing.",
+          "Taking inspiration is useful, but the best work comes when you reshape references into your own ideas rather than mirroring them.",
+          "Working under strict mobile rendering caps taught me how much performance comes from combining code optimizations with disciplined 3D asset rules."
+        ],
+        "doDifferently": [
+          "Push earlier to give the canyon its own visual identity beyond Wind Rider's planked ceiling and foggy forest floor so the Pegasus theme stands out more.",
+          "Record short gameplay clips and UI captures during development so the portfolio has video proof of the flight feel, boosts, and menus."
         ]
       }
     ],
     "systemsBlocks": [
       {
-        "id": "fer-sys",
+        "id": "sow-spawner",
         "type": "prose",
-        "eyebrow": "Optimization",
-        "title": "Object Pooling & Dynamic Spawner",
+        "eyebrow": "Level Streaming",
+        "title": "Object Pooling & Chunk Transition Spawner",
         "paragraphs": [
-          "Placeholder ready for spawning curve math, pooling architecture, and frame-time notes."
+          "To avoid runtime instantiation spikes on mobile, I built an **object pooling** system that recycles long map chunks and their obstacle variations as the Pegasus passes them.",
+          "Rather than picking the next chunk completely at random, I wrote a **state-based transition map** (**A → B or C**, **B → X, Y, or Z**). After chunk A spawns, the spawner selects from its allowed follow-up chunks and picks one of that chunk's obstacle variations. This prevented obstacles from clipping into each other across seams and stopped the same pattern from repeating back-to-back.",
+          "Because players can see far down the corridor, I added **distance fog** ahead of the camera to cull distant geometry and hide new chunks spawning in."
+        ]
+      },
+      {
+        "id": "sow-opt",
+        "type": "features",
+        "eyebrow": "Mobile Performance",
+        "title": "Hitting Strict Batch & Vertex Budgets",
+        "items": [
+          "Project Manager thresholds — early Unity builds grew past the target budget (keeping draw-call batches under ~200 and capping scene vertices), so I optimized both rendering and meshes.",
+          "GPU Instancing — enabled instancing on repeated canyon and obstacle materials to cut draw-call batches back under the limit.",
+          "Back-face mesh stripping — worked with the 3D artist to remove back faces on obstacle models, keeping only the front, top, and bottom faces visible to the camera to slash polygon and vertex counts.",
+          "Zero real-time lights — removed all dynamic light sources from the scene and kept lighting minimal for smooth frame rates on low-end Android phones."
+        ]
+      },
+      {
+        "id": "sow-ui",
+        "type": "prose",
+        "eyebrow": "Integration",
+        "title": "UI & Art Pipeline",
+        "paragraphs": [
+          "As the solo developer on the project, I also wired up the main menu and in-game HUD from **Figma** designs and coordinated directly with the 3D artist to keep every new obstacle mesh within our polygon and lighting constraints."
         ]
       }
     ],

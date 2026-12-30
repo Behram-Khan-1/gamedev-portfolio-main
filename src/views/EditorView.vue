@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import {
   portfolioStore,
   saveTargetToRepo,
@@ -14,12 +14,56 @@ type MainTab = 'games' | 'journal' | 'site'
 type GameSubTab = 'meta' | 'design' | 'systems' | 'devlog'
 type SidebarMode = 'projects' | 'blocks'
 
-const activeTab = ref<MainTab>('games')
-const sidebarMode = ref<SidebarMode>('projects')
-const gameSubTab = ref<GameSubTab>('meta')
-const selectedGameId = ref<string>(portfolioStore.games[0]?.id || '')
-const selectedPostId = ref<string>(portfolioStore.journal[0]?.id || '')
+const UI_STATE_KEY = 'portfolio-editor-ui-state'
+function loadUiState(): Partial<{
+  activeTab: MainTab
+  sidebarMode: SidebarMode
+  gameSubTab: GameSubTab
+  selectedGameId: string
+  selectedPostId: string
+}> {
+  try {
+    return JSON.parse(sessionStorage.getItem(UI_STATE_KEY) || '{}')
+  } catch {
+    return {}
+  }
+}
+const savedUi = loadUiState()
+
+const activeTab = ref<MainTab>(savedUi.activeTab || 'games')
+const sidebarMode = ref<SidebarMode>(savedUi.sidebarMode || 'projects')
+const gameSubTab = ref<GameSubTab>(savedUi.gameSubTab || 'meta')
+const selectedGameId = ref<string>(
+  savedUi.selectedGameId && portfolioStore.games.some((g) => g.id === savedUi.selectedGameId)
+    ? savedUi.selectedGameId
+    : portfolioStore.games[0]?.id || ''
+)
+const selectedPostId = ref<string>(
+  savedUi.selectedPostId && portfolioStore.journal.some((p) => p.id === savedUi.selectedPostId)
+    ? savedUi.selectedPostId
+    : portfolioStore.journal[0]?.id || ''
+)
 const toast = ref('')
+
+watch(
+  [activeTab, sidebarMode, gameSubTab, selectedGameId, selectedPostId],
+  () => {
+    try {
+      sessionStorage.setItem(
+        UI_STATE_KEY,
+        JSON.stringify({
+          activeTab: activeTab.value,
+          sidebarMode: sidebarMode.value,
+          gameSubTab: gameSubTab.value,
+          selectedGameId: selectedGameId.value,
+          selectedPostId: selectedPostId.value
+        })
+      )
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+)
 
 const activeBlockContext = computed<'design' | 'systems' | 'journal'>(() => {
   if (activeTab.value === 'journal') return 'journal'
@@ -129,6 +173,7 @@ function moveGame(idx: number, dir: -1 | 1) {
 
 function deleteSelectedGame() {
   if (!selectedGame.value) return
+  if (!window.confirm(`Delete "${selectedGame.value.title}"? This removes it from the list (Save to persist).`)) return
   const idx = portfolioStore.games.findIndex((g) => g.id === selectedGame.value!.id)
   if (idx >= 0) portfolioStore.games.splice(idx, 1)
   selectedGameId.value = portfolioStore.games[0]?.id || ''
@@ -156,9 +201,11 @@ function addPost() {
 
 function deleteSelectedPost() {
   if (!selectedPost.value) return
+  if (!window.confirm(`Delete "${selectedPost.value.title}"? This removes it from the list (Save to persist).`)) return
   const idx = portfolioStore.journal.findIndex((p) => p.id === selectedPost.value!.id)
   if (idx >= 0) portfolioStore.journal.splice(idx, 1)
   selectedPostId.value = portfolioStore.journal[0]?.id || ''
+  notify('Removed post — Save to persist')
 }
 
 async function uploadTo(e: Event, assign: (url: string) => void) {
@@ -303,7 +350,6 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <router-link :to="`/games/${selectedGame.slug}`" class="btn btn-secondary btn-sm">Preview Page ↗</router-link>
             <button class="btn btn-primary btn-sm" type="button" @click="saveCurrent">Save Games</button>
-            <button class="mini-btn" type="button" @click="deleteSelectedGame">Delete</button>
           </div>
         </div>
 
@@ -462,6 +508,18 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
             + Add Devlog Entry
           </button>
         </div>
+
+        <!-- Bottom Danger Zone -->
+        <div style="margin-top:36px;padding-top:20px;border-top:1.5px dashed var(--line);display:flex;justify-content:flex-end;">
+          <button
+            type="button"
+            class="btn btn-sm"
+            style="background:#b91c1c;color:#ffffff;border-color:#7f1d1d;"
+            @click="deleteSelectedGame"
+          >
+            Delete Game
+          </button>
+        </div>
       </template>
 
       <!-- JOURNAL TAB -->
@@ -474,7 +532,6 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
           <div style="display:flex;gap:8px;">
             <router-link :to="`/journal/${selectedPost.slug}`" class="btn btn-secondary btn-sm">Preview Post ↗</router-link>
             <button class="btn btn-primary btn-sm" type="button" @click="saveCurrent">Save Journal</button>
-            <button class="mini-btn" type="button" @click="deleteSelectedPost">Delete</button>
           </div>
         </div>
 
@@ -516,6 +573,18 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
         </div>
 
         <BlockEditor :blocks="selectedPost.blocks" context="journal" @notify="notify" />
+
+        <!-- Bottom Danger Zone -->
+        <div style="margin-top:36px;padding-top:20px;border-top:1.5px dashed var(--line);display:flex;justify-content:flex-end;">
+          <button
+            type="button"
+            class="btn btn-sm"
+            style="background:#b91c1c;color:#ffffff;border-color:#7f1d1d;"
+            @click="deleteSelectedPost"
+          >
+            Delete Post
+          </button>
+        </div>
       </template>
 
       <!-- SITE / HERO / STARTUP TAB -->

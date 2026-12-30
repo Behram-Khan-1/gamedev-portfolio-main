@@ -44,6 +44,19 @@ function setSlide(blockId: string, idx: number) {
 function resolveEmbed(url: string): string {
   return toYouTubeEmbedUrl(url) || url
 }
+
+function formatBold(raw: string): string {
+  const escaped = raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+  return escaped
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\+\+([^+]+)\+\+/g, '<u>$1</u>')
+    .replace(/~~([^~]+)~~/g, '<s>$1</s>')
+}
 </script>
 
 <template>
@@ -58,7 +71,7 @@ function resolveEmbed(url: string): string {
       <template v-if="block.type === 'prose'">
         <div v-if="block.eyebrow" class="block-eyebrow">{{ block.eyebrow }}</div>
         <h2 v-if="block.title" class="block-title">{{ block.title }}</h2>
-        <p v-for="(p, idx) in block.paragraphs" :key="idx" class="block-prose">{{ p }}</p>
+        <p v-for="(p, idx) in block.paragraphs" :key="idx" class="block-prose" v-html="formatBold(p)" />
       </template>
 
       <!-- Core Loop -->
@@ -69,7 +82,7 @@ function resolveEmbed(url: string): string {
           <div v-for="(step, idx) in block.steps" :key="idx" class="loop-step">
             <div class="loop-num">{{ step.num }}</div>
             <h4>{{ step.title }}</h4>
-            <p>{{ step.detail }}</p>
+            <p v-html="formatBold(step.detail)" />
           </div>
         </div>
       </template>
@@ -81,7 +94,7 @@ function resolveEmbed(url: string): string {
         <div class="pillars-grid">
           <div v-for="(item, idx) in block.items" :key="idx" class="pillar-card">
             <h4>{{ item.title }}</h4>
-            <p>{{ item.detail }}</p>
+            <p v-html="formatBold(item.detail)" />
           </div>
         </div>
       </template>
@@ -97,19 +110,19 @@ function resolveEmbed(url: string): string {
           <div class="decision-grid">
             <div class="decision-cell">
               <div class="decision-cell-label">Problem / Constraint</div>
-              <p>{{ block.problem }}</p>
+              <p v-html="formatBold(block.problem)" />
             </div>
             <div class="decision-cell">
               <div class="decision-cell-label">Options Considered</div>
-              <p>{{ block.options }}</p>
+              <p v-html="formatBold(block.options)" />
             </div>
             <div class="decision-cell">
               <div class="decision-cell-label">Final Decision</div>
-              <p>{{ block.decision }}</p>
+              <p v-html="formatBold(block.decision)" />
             </div>
             <div class="decision-cell">
               <div class="decision-cell-label">Result / Impact</div>
-              <p>{{ block.result }}</p>
+              <p v-html="formatBold(block.result)" />
             </div>
           </div>
           <div v-if="block.beforeMedia || block.afterMedia" class="decision-compare">
@@ -143,7 +156,7 @@ function resolveEmbed(url: string): string {
         <h2 v-if="block.title" class="block-title">{{ block.title }}</h2>
         <div class="pm-card">
           <ul>
-            <li v-for="(item, idx) in block.items" :key="idx">{{ item }}</li>
+            <li v-for="(item, idx) in block.items" :key="idx" v-html="formatBold(item)" />
           </ul>
         </div>
       </template>
@@ -152,7 +165,7 @@ function resolveEmbed(url: string): string {
       <template v-else-if="block.type === 'metrics'">
         <div v-if="block.eyebrow" class="block-eyebrow">{{ block.eyebrow }}</div>
         <h2 v-if="block.title" class="block-title">{{ block.title }}</h2>
-        <p v-if="block.description" class="block-prose">{{ block.description }}</p>
+        <p v-if="block.description" class="block-prose" v-html="formatBold(block.description)" />
         <div class="metrics-strip">
           <div v-for="(item, idx) in block.items" :key="idx" class="metric-card">
             <div class="metric-val">{{ item.value }}</div>
@@ -175,7 +188,7 @@ function resolveEmbed(url: string): string {
           <div class="system-card-body">
             <span v-if="block.badge" class="tag is-accent" style="align-self:flex-start;">{{ block.badge }}</span>
             <h4>{{ block.title }}</h4>
-            <p>{{ block.description }}</p>
+            <p v-html="formatBold(block.description)" />
             <div v-if="block.tags.length" class="card-tags">
               <span v-for="(tag, idx) in block.tags" :key="idx" class="tag">{{ tag }}</span>
             </div>
@@ -187,7 +200,7 @@ function resolveEmbed(url: string): string {
       <template v-else-if="block.type === 'flow'">
         <div v-if="block.eyebrow" class="block-eyebrow">{{ block.eyebrow }}</div>
         <h2 v-if="block.title" class="block-title">{{ block.title }}</h2>
-        <p v-if="block.description" class="block-prose">{{ block.description }}</p>
+        <p v-if="block.description" class="block-prose" v-html="formatBold(block.description)" />
         <div class="flow-chain">
           <template v-for="(node, idx) in block.nodes" :key="idx">
             <div class="flow-node" :class="{ 'is-highlight': node.highlight }">{{ node.label }}</div>
@@ -231,8 +244,8 @@ function resolveEmbed(url: string): string {
         <div v-if="block.eyebrow" class="block-eyebrow">{{ block.eyebrow }}</div>
         <h2 v-if="block.title" class="block-title">{{ block.title }}</h2>
 
-        <div class="slides-card" :class="{ 'is-fullscreen': fullscreenBlockId === block.id }">
-          <div class="slides-stage">
+        <div class="slides-card" :class="{ 'is-fullscreen': fullscreenBlockId === block.id, 'is-text-only': block.showImages === false }">
+          <div v-if="block.showImages !== false" class="slides-stage">
             <div
               class="slides-media"
               :class="{ 'zoomable-img': fullscreenBlockId !== block.id && !!block.slides[getSlideIndex(block.id, block.slides.length)].imageUrl }"
@@ -307,12 +320,34 @@ function resolveEmbed(url: string): string {
             />
           </div>
 
-          <!-- Changing text area per slide -->
-          <div class="slides-text-area">
-            <h3 v-if="block.slides[getSlideIndex(block.id, block.slides.length)].title">
-              {{ block.slides[getSlideIndex(block.id, block.slides.length)].title }}
-            </h3>
-            <p>{{ block.slides[getSlideIndex(block.id, block.slides.length)].text }}</p>
+          <!-- Text-only arrows + changing text area -->
+          <div class="slides-text-wrap">
+            <button
+              v-if="block.showImages === false && block.slides.length > 1"
+              type="button"
+              class="slide-arrow-inline is-left"
+              aria-label="Previous slide"
+              @click="stepSlide(block.id, block.slides.length, -1)"
+            >
+              ‹
+            </button>
+
+            <div class="slides-text-area">
+              <h3 v-if="block.slides[getSlideIndex(block.id, block.slides.length)].title">
+                {{ block.slides[getSlideIndex(block.id, block.slides.length)].title }}
+              </h3>
+              <p v-html="formatBold(block.slides[getSlideIndex(block.id, block.slides.length)].text)" />
+            </div>
+
+            <button
+              v-if="block.showImages === false && block.slides.length > 1"
+              type="button"
+              class="slide-arrow-inline is-right"
+              aria-label="Next slide"
+              @click="stepSlide(block.id, block.slides.length, 1)"
+            >
+              ›
+            </button>
           </div>
         </div>
       </template>
@@ -386,13 +421,13 @@ function resolveEmbed(url: string): string {
           <div class="pm-card">
             <h4>What Went Well</h4>
             <ul>
-              <li v-for="(item, idx) in block.wentWell" :key="idx">{{ item }}</li>
+              <li v-for="(item, idx) in block.wentWell" :key="idx" v-html="formatBold(item)" />
             </ul>
           </div>
           <div class="pm-card">
             <h4>What I’d Do Differently</h4>
             <ul>
-              <li v-for="(item, idx) in block.doDifferently" :key="idx">{{ item }}</li>
+              <li v-for="(item, idx) in block.doDifferently" :key="idx" v-html="formatBold(item)" />
             </ul>
           </div>
         </div>
@@ -563,9 +598,35 @@ function resolveEmbed(url: string): string {
   border-color: var(--game-accent, var(--ink));
   transform: scale(1.18);
 }
+.slides-text-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
 .slides-text-area {
+  flex: 1;
   padding: 12px 24px 22px;
   text-align: left;
+}
+.slides-card.is-text-only .slides-text-area {
+  padding: 16px 12px 24px;
+}
+.slide-arrow-inline {
+  flex-shrink: 0;
+  width: 46px;
+  align-self: stretch;
+  border: 0;
+  background: rgba(23, 22, 20, 0.04);
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease;
+}
+.slide-arrow-inline:hover {
+  background: rgba(23, 22, 20, 0.1);
 }
 .slides-text-area h3 {
   font-size: 19px;

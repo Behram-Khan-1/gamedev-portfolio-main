@@ -55,6 +55,7 @@ export function createBlock(key: BlockKindKey, context: 'design' | 'systems' | '
         type: 'slides',
         eyebrow: 'TL;DR / Crux',
         title: 'Quick Summary',
+        showImages: true,
         fit: 'contain',
         slides: [
           { imageUrl: '', title: 'Slide 1 — The Concept', text: 'One-sentence summary of the game and core mechanic.' },

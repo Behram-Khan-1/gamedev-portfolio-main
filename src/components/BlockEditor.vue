@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 import type { ContentBlock } from '@/data/types'
 import { createBlock, type BlockKindKey } from '@/data/blockFactory'
 import { uploadAssetToRepo } from '@/data/store'
@@ -13,8 +13,68 @@ const emit = defineEmits<{
   (e: 'notify', msg: string): void
 }>()
 
+const COLLAPSE_KEY = 'portfolio-editor-collapsed-blocks'
+function loadCollapsed(): Record<string, boolean> {
+  try {
+    return JSON.parse(sessionStorage.getItem(COLLAPSE_KEY) || '{}')
+  } catch {
+    return {}
+  }
+}
+function saveCollapsed(map: Record<string, boolean>) {
+  try {
+    sessionStorage.setItem(COLLAPSE_KEY, JSON.stringify(map))
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
 const draggingIdx = ref<number | null>(null)
 const dropSlotIdx = ref<number | null>(null)
+const collapsedMap = reactive<Record<string, boolean>>(loadCollapsed())
+
+function isCollapsed(id: string): boolean {
+  return !!collapsedMap[id]
+}
+
+function toggleCollapse(id: string) {
+  collapsedMap[id] = !collapsedMap[id]
+  saveCollapsed(collapsedMap)
+}
+
+function expandAll() {
+  props.blocks.forEach((b) => {
+    collapsedMap[b.id] = false
+  })
+  saveCollapsed(collapsedMap)
+}
+
+function collapseAll() {
+  props.blocks.forEach((b) => {
+    collapsedMap[b.id] = true
+  })
+  saveCollapsed(collapsedMap)
+}
+
+function applyFormat(wrapper: '**' | '*' | '++' | '~~') {
+  const el = document.activeElement
+  if (!(el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement)) {
+    emit('notify', 'Highlight text inside a field first')
+    return
+  }
+  const start = el.selectionStart ?? 0
+  const end = el.selectionEnd ?? 0
+  if (start === end) {
+    emit('notify', 'Select some text first')
+    return
+  }
+  const val = el.value
+  const selected = val.slice(start, end)
+  const next = val.slice(0, start) + wrapper + selected + wrapper + val.slice(end)
+  el.value = next
+  el.setSelectionRange(start + wrapper.length, end + wrapper.length)
+  el.dispatchEvent(new Event('input', { bubbles: true }))
+}
 
 function onDragStartExisting(e: DragEvent, idx: number) {
   draggingIdx.value = idx
@@ -111,6 +171,20 @@ async function handleFileUpload(e: Event, assign: (url: string) => void) {
 
 <template>
   <div class="block-drop-list" @dragleave.self="dropSlotIdx = null">
+    <div v-if="blocks.length > 0" class="sticky-format-bar">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="mono" style="font-size:11px;color:var(--ink-muted);margin-right:4px;">Format:</span>
+        <button class="mini-btn fmt-btn" type="button" title="Bold (**text**)" @mousedown.prevent="applyFormat('**')"><strong>B</strong></button>
+        <button class="mini-btn fmt-btn" type="button" title="Italic (*text*)" @mousedown.prevent="applyFormat('*')"><em>I</em></button>
+        <button class="mini-btn fmt-btn" type="button" title="Underline (++text++)" @mousedown.prevent="applyFormat('++')"><u>U</u></button>
+        <button class="mini-btn fmt-btn" type="button" title="Strikethrough (~~text~~)" @mousedown.prevent="applyFormat('~~')"><s>S</s></button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="mini-btn" type="button" @click="expandAll">Expand All</button>
+        <button class="mini-btn" type="button" @click="collapseAll">Collapse All</button>
+      </div>
+    </div>
+
     <!-- Top drop slot (empty or insert at start) -->
     <div
       class="drop-slot"
@@ -132,21 +206,33 @@ async function handleFileUpload(e: Event, assign: (url: string) => void) {
         @dragstart="(e) => onDragStartExisting(e, idx)"
         @dragend="onDragEnd"
       >
-        <div class="editor-card-head">
+        <div class="editor-card-head" :style="{ marginBottom: isCollapsed(block.id) ? '0' : '12px' }">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;">
             <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
             <span class="block-kind">{{ block.type }}</span>
-            <strong style="font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            <strong
+              style="font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;"
+              @click="toggleCollapse(block.id)"
+            >
               {{ ('title' in block && block.title) || ('fileLabel' in block && block.fileLabel) || block.type }}
             </strong>
           </div>
           <div class="block-actions">
+            <button
+              class="mini-btn"
+              type="button"
+              :title="isCollapsed(block.id) ? 'Expand block' : 'Collapse block'"
+              @click="toggleCollapse(block.id)"
+            >
+              {{ isCollapsed(block.id) ? '▸' : '▾' }}
+            </button>
             <button class="mini-btn" type="button" title="Move up" @click="move(idx, -1)">↑</button>
             <button class="mini-btn" type="button" title="Move down" @click="move(idx, 1)">↓</button>
-            <button class="mini-btn" type="button" title="Remove" @click="remove(idx)">×</button>
+            <button class="mini-btn is-danger" type="button" title="Remove" @click="remove(idx)">×</button>
           </div>
         </div>
 
+        <div v-show="!isCollapsed(block.id)">
         <!-- Common Eyebrow / Title -->
         <div v-if="'title' in block" class="field-grid">
           <div class="field">
@@ -257,19 +343,29 @@ async function handleFileUpload(e: Event, assign: (url: string) => void) {
 
         <!-- TL;DR Slides Carousel -->
       <template v-else-if="block.type === 'slides'">
-        <div class="field">
-          <label>Image Fit</label>
-          <select v-model="block.fit">
-            <option value="contain">Full Uncropped (Diagrams / Screenshots)</option>
-            <option value="cover">Fill Frame (Photos / Art)</option>
-          </select>
+        <div class="field-grid" style="align-items:center;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input
+              type="checkbox"
+              :checked="block.showImages !== false"
+              @change="(e) => (block.showImages = (e.target as HTMLInputElement).checked)"
+            />
+            Show Slide Images (uncheck for text-only slides)
+          </label>
+          <div v-if="block.showImages !== false" class="field">
+            <label>Image Fit</label>
+            <select v-model="block.fit">
+              <option value="contain">Full Uncropped (Diagrams / Screenshots)</option>
+              <option value="cover">Fill Frame (Photos / Art)</option>
+            </select>
+          </div>
         </div>
         <div v-for="(s, si) in block.slides" :key="si" style="padding:12px;border:1px dashed var(--line-strong);border-radius:8px;margin-bottom:10px;background:var(--paper-base);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <strong class="mono" style="font-size:11.5px;">Slide {{ si + 1 }}</strong>
             <button class="mini-btn" type="button" @click="block.slides.splice(si, 1)">Remove ×</button>
           </div>
-          <div class="field">
+          <div v-if="block.showImages !== false" class="field">
             <label>Slide Image URL or Upload</label>
             <input v-model="s.imageUrl" type="text" placeholder="/uploads/..." />
             <input type="file" @change="(e) => handleFileUpload(e, (u) => (s.imageUrl = u))" />
@@ -374,6 +470,7 @@ async function handleFileUpload(e: Event, assign: (url: string) => void) {
           </div>
           <button class="mini-btn" type="button" @click="block.items.push({ title: 'Pillar', detail: '' })">+ Add Pillar</button>
         </template>
+        </div>
       </div>
 
       <!-- Drop slot after each block -->
@@ -393,6 +490,37 @@ async function handleFileUpload(e: Event, assign: (url: string) => void) {
 .block-drop-list {
   display: flex;
   flex-direction: column;
+}
+.sticky-format-bar {
+  position: sticky;
+  top: 72px;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  background: var(--paper-surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+.fmt-btn {
+  min-width: 28px;
+  text-align: center;
+  font-size: 12.5px;
+}
+.mini-btn.is-danger {
+  margin-left: 10px;
+  background: #b91c1c;
+  border-color: #7f1d1d;
+  color: #ffffff;
+}
+.mini-btn.is-danger:hover {
+  background: #991b1b;
+  color: #ffffff;
 }
 .block-draggable-card {
   transition: opacity 0.15s ease, box-shadow 0.15s ease;

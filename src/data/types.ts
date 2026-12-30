@@ -130,6 +130,7 @@ export type ContentBlock =
       type: 'slides'
       eyebrow?: string
       title?: string
+      showImages?: boolean
       fit?: 'contain' | 'cover'
       slides: { imageUrl?: string; title?: string; text: string }[]
     }

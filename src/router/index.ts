@@ -33,7 +33,11 @@ routes.push({ path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundVi
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior(to) {
+  scrollBehavior(to, from) {
+    // Keep scroll position when only switching query params (e.g. ?tab=systems)
+    if (to.path === from.path && to.hash === from.hash) {
+      return false
+    }
     if (to.hash) {
       return { el: to.hash, behavior: 'smooth' }
     }

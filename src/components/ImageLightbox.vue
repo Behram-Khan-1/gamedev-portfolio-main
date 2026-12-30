@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import { lightboxState, closeLightbox } from '@/data/lightbox'
+
+const isVideo = computed(() => /\.(mp4|webm|ogg)(\?.*)?$/i.test(lightboxState.src || ''))
 
 function onKeyDown(e: KeyboardEvent) {
   if (e.key === 'Escape' && lightboxState.open) {
@@ -32,7 +34,16 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
       </button>
 
       <div class="lightbox-inner" @click.self="closeLightbox">
-        <img :src="lightboxState.src" :alt="lightboxState.caption" class="lightbox-img" />
+        <video
+          v-if="isVideo"
+          :src="lightboxState.src"
+          autoplay
+          loop
+          controls
+          playsinline
+          class="lightbox-img"
+        />
+        <img v-else :src="lightboxState.src" :alt="lightboxState.caption" class="lightbox-img" />
         <p v-if="lightboxState.caption" class="lightbox-caption">{{ lightboxState.caption }}</p>
       </div>
     </div>
