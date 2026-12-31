@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Behram Khan — Erasmus Scholarship CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #1a3a8f;
+      --text: #1a1a1a;
+      --muted: #4b5563;
+      --rule: #cbd5e1;
+      --bg: #eef2f6;
+      --paper: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Floating toolbar (hidden on print) */
+    .toolbar {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(26, 58, 143, 0.25);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .toolbar button:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* A4 Sheet */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      padding: 12mm 14mm;
+      background: var(--paper);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 10pt;
+      padding-bottom: 7pt;
+      border-bottom: 1.5px solid var(--accent);
+    }
+
+    header h1 {
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 2pt;
+    }
+
+    .subtitle {
+      font-size: 9.2pt;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 4pt;
+    }
+
+    .contact-line {
+      font-size: 8.5pt;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .contact-line a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .contact-line a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .sep {
+      margin: 0 5px;
+      color: #94a3b8;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 8.5pt;
+    }
+
+    h2 {
+      font-size: 9.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2pt;
+      margin-bottom: 5pt;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 5.5pt;
+      break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .entry-org {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .entry-date {
+      font-size: 8.4pt;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sub-project {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2.5pt;
+      margin-bottom: 1pt;
+    }
+
+    ul {
+      margin-left: 14px;
+      margin-top: 1.5pt;
+    }
+
+    li {
+      margin-bottom: 1.6pt;
+      font-size: 8.7pt;
+      line-height: 1.36;
+    }
+
+    li strong {
+      font-weight: 600;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      row-gap: 2.5pt;
+      column-gap: 8px;
+      font-size: 8.7pt;
+      line-height: 1.35;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Compact two-column lists */
+    .awards-list {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .awards-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2pt;
+    }
+
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 8.8pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* Print Rules */
+    @page {
+      size: A4;
+      margin: 11mm 13mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      a {
+        color: var(--text) !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <!-- HEADER -->
+    <header>
+      <h1>BEHRAM KHAN</h1>
+      <div class="subtitle">Game Designer, Developer &amp; Computer Science Lecturer</div>
+      <div class="contact-line">
+        Peshawar, Pakistan (Pakistani)
+        <span class="sep">•</span>
+        +92 300 5141619
+        <span class="sep">•</span>
+        <a href="mailto:khanbehram66@gmail.com">khanbehram66@gmail.com</a>
+      </div>
+      <div class="contact-line">
+        <a href="https://behramkhan.vercel.app/" target="_blank">behramkhan.vercel.app</a>
+        <span class="sep">•</span>
+        <a href="https://github.com/Behram-Khan-1" target="_blank">github.com/Behram-Khan-1</a>
+        <span class="sep">•</span>
+        <a href="https://www.linkedin.com/in/behramkhan66/" target="_blank">linkedin.com/in/behramkhan66</a>
+      </div>
+    </header>
+
+    <!-- EDUCATION (Placed at top for Erasmus scholarship reviewers) -->
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            BSc in Computer Science
+            <span class="entry-org">— University of Engineering and Technology (UET), Peshawar</span>
+          </div>
+          <div class="entry-date">2020 – 2024</div>
+        </div>
+        <ul>
+          <li><strong>CGPA: 3.74 / 4.00</strong></li>
+          <li><strong>Final Year Project:</strong> <em>A Ranger’s Journey</em> — wildlife conservation game inspired by the 2022 Pakistan floods.</li>
+          <li><strong>Relevant Coursework:</strong> Machine Learning, Data Science, Game Development, Theory of Automata, Blockchain.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AWARDS & HONORS -->
+    <section>
+      <h2>Awards &amp; Honors</h2>
+      <ul class="awards-list">
+        <li>
+          <span><strong>2nd Position Holder, BSc Computer Science</strong> — Ranked 2nd in graduating cohort for academic performance.</span>
+          <span class="entry-date">2024</span>
+        </li>
+        <li>
+          <span><strong>Merit-Based Scholarship (4 Consecutive Years)</strong> — Awarded annually throughout BSc for top academic standing.</span>
+          <span class="entry-date">2020 – 2024</span>
+        </li>
+        <li>
+          <span><strong>ETEA Topper (Non-Engineering)</strong> — Highest score in provincial public university entrance examination.</span>
+          <span class="entry-date">2020</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-label">Engines &amp; Tools</div>
+        <div>Unity, Unreal Engine 5, Blender, Figma, Cascadeur, Git / GitHub, Postman, Hangfire</div>
+        <div class="skill-label">Languages &amp; Tech</div>
+        <div>C#, Java, C++, .NET, MySQL, WebGL, Android / iOS, REST APIs, ElevenLabs &amp; uLipSync</div>
+        <div class="skill-label">Core Concepts</div>
+        <div>Game Design &amp; Core Loops, Level Design, Deterministic Systems, AI State Machines, Object Pooling &amp; Mobile Optimisation, UI/UX &amp; HCI Principles</div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section>
+      <h2>Work Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Founder &amp; Creative Director
+            <span class="entry-org">— Qilaforge Studio (NIC Peshawar)</span>
+          </div>
+          <div class="entry-date">Ongoing</div>
+        </div>
+        <ul>
+          <li>Incubated studio building original games, representing Pakistan globally, and teaching AAA animation (<em>Achilles Animation Academy</em>).</li>
+          <li>Lead creative direction, game design, and prototyping.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Game Developer
+            <span class="entry-org">— Youtopia Sports</span>
+          </div>
+          <div class="entry-date">Current</div>
+        </div>
+        <ul>
+          <li>Build mobile arcade sports prototypes for iOS and Android in Unity under NDA.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Visiting Lecturer
+            <span class="entry-org">— CSIT Department, UET Peshawar</span>
+          </div>
+          <div class="entry-date">Jan 2025 – Jul 2026</div>
+        </div>
+        <ul>
+          <li>Taught Programming Fundamentals, OOP, and Game Dev (C++, Java, Unity) to <strong>200+ students</strong> using game-based projects.</li>
+          <li>Ran a semester-long <em>“Beat the Instructor”</em> challenge with weekly milestones and structured AI prompting workflows.</li>
+          <li>Launched a certificate initiative recognising outstanding student projects.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Game Developer
+            <span class="entry-org">— Aptech Media</span>
+          </div>
+          <div class="entry-date">Jan 2025 – Dec 2025</div>
+        </div>
+        <div class="sub-project">DNA Racing (Crimson Racer) — Deterministic Racing Simulation</div>
+        <ul>
+          <li>Built a deterministic Unity Splines racing system ensuring identical replay outcomes; reused for a horse-racing title.</li>
+        </ul>
+        <div class="sub-project">Joygram — AI Character Animation App (iOS)</div>
+        <ul>
+          <li>Built an AI pipeline (ChatGPT, ElevenLabs, uLipSync) turning prompts into voiced, lip-synced animations; aligned deliverables with U.S. clients.</li>
+        </ul>
+        <div class="sub-project">Saga of Wings — Endless Runner (Mobile)</div>
+        <ul>
+          <li>Solo-designed and optimised obstacle pacing, gameplay feel, and mobile performance.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Backend Developer (Remote)
+            <span class="entry-org">— MkProHub, Congo</span>
+          </div>
+          <div class="entry-date">Sep 2024 – Dec 2024</div>
+        </div>
+        <ul>
+          <li>Built .NET and MySQL backend services with Hangfire jobs for a home-visit healthcare platform.</li>
+          <li>Integrated PawaPay API for mobile money transfers in underbanked African regions.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Lead Game Developer
+            <span class="entry-org">— EncoderByte (Poha eLab Project)</span>
+          </div>
+          <div class="entry-date">2022 – 2023</div>
+        </div>
+        <ul>
+          <li>Led WebGL/Android science simulation development (physics, chemistry, biology) for the KPK Government / ESEF.</li>
+          <li>Conducted fieldwork with teachers and students to identify gaps in current classroom systems and built reusable UI/UX solutions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS -->
+    <section>
+      <h2>Selected Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Pathfall <span class="entry-org">— Qilaforge Studio (Startup Game)</span></div>
+          <div class="entry-date">Ongoing</div>
+        </div>
+        <ul>
+          <li>Original indie title under Qilaforge Studio; leading creative direction, core gameplay design, and prototyping.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">BE CUTE – GN! Game Jam #17 (Aalto University)</div>
+          <div class="entry-date">2025</div>
+        </div>
+        <ul>
+          <li>Solo-developed a complete cute-theme game prototype in a 5-day international jam sprint.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">A Ranger’s Journey <span class="entry-org">— Final Year Project</span></div>
+          <div class="entry-date">2024</div>
+        </div>
+        <ul>
+          <li>Educational wildlife conservation game inspired by the 2022 Pakistan floods; included school fieldwork interviewing teachers and students on gaps in existing learning mediums.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Qat / Manzarey (Nine Men’s Morris) <span class="entry-org">— Enlight Labs (NGO)</span></div>
+          <div class="entry-date">Ongoing</div>
+        </div>
+        <ul>
+          <li>Digitalising an ancient 2nd–3rd century CE stone-carved board game from Amluk-Dara; conducted fieldwork at Swat Museum and local interviews, with visuals submitted for review.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VOLUNTEERING & LEADERSHIP -->
+    <section>
+      <h2>Volunteering &amp; Leadership</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Game Development Workshop Instructor</div>
+          <div class="entry-date">2025</div>
+        </div>
+        <ul>
+          <li>Delivered 8-hour weekend Unity sessions for <strong>28 students</strong> over one month, live-coding 5 complete playable projects.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">HR Lead, Computer Cell Society <span class="entry-org">— UET Peshawar</span></div>
+          <div class="entry-date">2022 – 2024</div>
+        </div>
+        <ul>
+          <li>Mediated student concerns, supervised member recruitment, and organised departmental tech events, seminars, and orientation/farewell functions.</li>
+          <li>Led community charity, iftar, and blood donation drives (2022 – Present).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Futsal Coach &amp; Team Captain <span class="entry-org">— UET Peshawar</span></div>
+          <div class="entry-date">2022 – 2024</div>
+        </div>
+        <ul>
+          <li>Coached and captained the departmental squad, winning the 2024 Interdepartmental Futsal Championship.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section>
+      <h2>Languages</h2>
+      <div class="lang-row">
+        <div><strong>English:</strong> C1 — Proficient (IELTS 7.0)</div>
+        <div><strong>Urdu:</strong> Native</div>
+        <div><strong>Pashto:</strong> Native</div>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

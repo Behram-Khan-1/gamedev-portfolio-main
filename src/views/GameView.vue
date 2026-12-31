@@ -5,6 +5,7 @@ import { portfolioStore } from '@/data/store'
 import { openLightbox } from '@/data/lightbox'
 import MediaSmart from '@/components/MediaSmart.vue'
 import BlockRenderer from '@/components/BlockRenderer.vue'
+import MarkerSlipView from '@/views/MarkerSlipView.vue'
 
 type TabId = 'design' | 'systems' | 'devlog'
 
@@ -150,7 +151,12 @@ const tocItems = computed(() =>
             </div>
           </div>
 
+          <div v-if="game.slug === 'marker-slip'" class="case-embed-game">
+            <MarkerSlipView embedded />
+          </div>
+
           <div
+            v-else
             class="case-cover"
             :class="{ 'is-zoomable': !!game.coverMedia }"
             :role="game.coverMedia ? 'button' : undefined"
@@ -213,9 +219,6 @@ const tocItems = computed(() =>
           >
             {{ tab.label }}
           </button>
-        </div>
-        <div class="case-mode-hint">
-          <span>Shareable view: <code>?tab={{ activeTab }}</code></span>
         </div>
       </div>
     </div>

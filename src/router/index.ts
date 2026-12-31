@@ -7,6 +7,8 @@ const routes: RouteRecordRaw[] = [
   { path: '/journal', name: 'journal', component: () => import('@/views/JournalView.vue') },
   { path: '/journal/:slug', name: 'journal-post', component: () => import('@/views/JournalPostView.vue') },
   { path: '/resume', name: 'resume', component: () => import('@/views/ResumeView.vue') },
+  { path: '/bluff-price', name: 'bluff-price', component: () => import('@/views/BluffPriceView.vue') },
+  { path: '/marker-slip', name: 'marker-slip', component: () => import('@/views/MarkerSlipView.vue') },
   // Redirect old template paths cleanly
   { path: '/game-projects', redirect: '/#games' },
   { path: '/about', redirect: '/#about' },

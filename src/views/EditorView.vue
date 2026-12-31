@@ -171,6 +171,38 @@ function moveGame(idx: number, dir: -1 | 1) {
   portfolioStore.games.splice(t, 0, g)
 }
 
+const draggingGameIdx = ref<number | null>(null)
+const dragOverGameIdx = ref<number | null>(null)
+
+function onGameDragStart(idx: number, e: DragEvent) {
+  draggingGameIdx.value = idx
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = 'move'
+    e.dataTransfer.setData('text/plain', String(idx))
+  }
+}
+
+function onGameDragOver(idx: number, e: DragEvent) {
+  if (draggingGameIdx.value === null) return
+  e.preventDefault()
+  dragOverGameIdx.value = idx
+}
+
+function onGameDrop(targetIdx: number, e: DragEvent) {
+  e.preventDefault()
+  const fromIdx = draggingGameIdx.value
+  draggingGameIdx.value = null
+  dragOverGameIdx.value = null
+  if (fromIdx === null || fromIdx === targetIdx) return
+  const [moved] = portfolioStore.games.splice(fromIdx, 1)
+  portfolioStore.games.splice(targetIdx, 0, moved)
+}
+
+function onGameDragEnd() {
+  draggingGameIdx.value = null
+  dragOverGameIdx.value = null
+}
+
 function deleteSelectedGame() {
   if (!selectedGame.value) return
   if (!window.confirm(`Delete "${selectedGame.value.title}"? This removes it from the list (Save to persist).`)) return
@@ -264,19 +296,32 @@ async function uploadTo(e: Event, assign: (url: string) => void) {
           <span>Projects</span>
           <button class="mini-btn" type="button" @click="addGame">+ New</button>
         </div>
+        <div style="font-size:11.5px;color:var(--ink-muted);margin:0 0 8px;">
+          Drag to reorder — home grid reads left → right, row by row.
+        </div>
         <div style="max-height:46vh;overflow-y:auto;">
           <div
             v-for="(g, idx) in portfolioStore.games"
             :key="g.id"
             class="editor-game-row"
             :class="{ 'is-selected': g.id === selectedGameId }"
+            :style="dragOverGameIdx === idx ? { outline: '2px dashed var(--accent)', outlineOffset: '-2px' } : undefined"
+            draggable="true"
+            @dragstart="onGameDragStart(idx, $event)"
+            @dragover="onGameDragOver(idx, $event)"
+            @drop="onGameDrop(idx, $event)"
+            @dragend="onGameDragEnd"
             @click="selectedGameId = g.id"
           >
-            <span style="display:flex;align-items:center;gap:7px;min-width:0;">
+            <span style="display:flex;align-items:center;gap:6px;min-width:0;">
+              <span style="opacity:0.45;cursor:grab;font-size:12px;">⋮⋮</span>
+              <span class="mono" style="font-size:10.5px;opacity:0.65;min-width:18px;">#{{ idx + 1 }}</span>
               <span class="editor-dot" :style="{ background: g.accentColor }"></span>
               <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ g.title }}</span>
             </span>
-            <span style="display:flex;gap:2px;" @click.stop>
+            <span style="display:flex;align-items:center;gap:2px;" @click.stop>
+              <span v-if="g.featured" class="mono" title="Featured (full width)" style="font-size:10px;padding:0 4px;border:1px solid var(--line-strong);border-radius:4px;">F</span>
+              <span v-else-if="g.coverOrientation === 'portrait'" class="mono" title="Portrait card" style="font-size:10px;padding:0 4px;border:1px solid var(--line);border-radius:4px;opacity:0.7;">P</span>
               <button class="mini-btn" style="padding:1px 4px;" type="button" @click="moveGame(idx, -1)">↑</button>
               <button class="mini-btn" style="padding:1px 4px;" type="button" @click="moveGame(idx, 1)">↓</button>
             </span>

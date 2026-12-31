@@ -11,7 +11,7 @@
     "featured": true,
     "published": true,
     "accentColor": "#2b6b59",
-    "coverMedia": "/uploads/1798647886228-pathfall.webm",
+    "coverMedia": "/uploads/1798725595662-1798647886228-pathfall.webm",
     "mediaKind": "video",
     "coverOrientation": "portrait",
     "tags": [
@@ -1238,6 +1238,429 @@
     "coverOrientation": "landscape"
   },
   {
+    "id": "swat-museum-game",
+    "slug": "swat-museum-game",
+    "title": "Swat Museum Game Digitalization",
+    "tagline": "A Unity prototype digitally recreating the ancient Amluk-Dara Nine Men’s Morris stone board game (Qat / Manzrey) for The Enlight Lab (NGO).",
+    "category": "games",
+    "year": "2026",
+    "status": "Prototype · Awaiting Review",
+    "company": "The Enlight Lab (NGO)",
+    "featured": false,
+    "published": true,
+    "accentColor": "#7a5c3a",
+    "coverMedia": "/uploads/1798725612051-1798725510730-590104b474b3d.jpg",
+    "mediaKind": "image",
+    "tags": [
+      "Unity",
+      "Cultural Heritage",
+      "Board Game",
+      "Prototype"
+    ],
+    "specs": {
+      "role": "Solo Developer & Designer",
+      "engine": "Unity",
+      "teamSize": "Solo (with The Enlight Lab)",
+      "timeline": "2026",
+      "platform": "Mobile / Desktop (Prototype)"
+    },
+    "links": [
+      {
+        "label": "Dawn News Article",
+        "url": "https://www.dawn.com/news/1329509"
+      }
+    ],
+    "pageMode": "design",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "sm-tldr",
+        "type": "slides",
+        "eyebrow": "TL;DR",
+        "title": "Swat Museum Game Digitalization in 4 Slides",
+        "fit": "contain",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "1. The Brief",
+            "text": "**The Enlight Lab (NGO)** asked me to build a digital version of an ancient stone board game from Swat, known as **Qat** or **Manzrey**."
+          },
+          {
+            "imageUrl": "",
+            "title": "2. Historical Basis",
+            "text": "Based on 2nd–3rd century CE phylladic stone slabs excavated at **Amluk-Dara** by the Italian Archaeological Mission and documented by Ulrich Schädler (Swiss Museum of Games)."
+          },
+          {
+            "imageUrl": "",
+            "title": "3. Current Prototype",
+            "text": "I built a simple Unity prototype to test the **Nine Men’s Morris** rules first and sent it to The Enlight Lab for review."
+          },
+          {
+            "imageUrl": "",
+            "title": "4. Planned Visual Direction",
+            "text": "Once approved, the art pass will draw from **Gandhara** art and KPK cultural motifs, inspired by the carved stone board and black stone / red potsherd counters."
+          }
+        ],
+        "showImages": false
+      },
+      {
+        "id": "sm-overview",
+        "type": "prose",
+        "eyebrow": "01 / Overview & Historical Context",
+        "title": "Bringing an Ancient Swat Board Game to Unity",
+        "paragraphs": [
+          "**The Enlight Lab (NGO)** asked me to recreate a traditional board game connected to **Swat Museum** and still known in Swat as **Qat** or **Manzrey**.",
+          "Excavations by the **Italian Archaeological Mission in Pakistan** recovered large phylladic stone slabs from the 2nd–3rd century CE stupa floor at **Amluk-Dara**, carved with concentric squares and paired with black stone and red potsherd counters. **Ulrich Schädler** (Swiss Museum of Games) identified it as an early form of **Nine Men’s Morris** (merels), covered by [Dawn News](https://www.dawn.com/news/1329509)."
+        ]
+      },
+      {
+        "id": "sm-loop",
+        "type": "coreLoop",
+        "eyebrow": "03 / Core Gameplay",
+        "title": "Core Loop (Nine Men’s Morris)",
+        "steps": [
+          {
+            "num": "01 / PLACE",
+            "title": "Place Counters",
+            "detail": "Players take turns placing pieces on intersections across the three concentric squares."
+          },
+          {
+            "num": "02 / FORM",
+            "title": "Make a Line of Three",
+            "detail": "Align three of your own pieces along a row or column to form a mill."
+          },
+          {
+            "num": "03 / CAPTURE",
+            "title": "Remove an Opponent’s Piece",
+            "detail": "Each completed line lets you remove one opposing piece from the board."
+          },
+          {
+            "num": "04 / SLIDE",
+            "title": "Slide & Win",
+            "detail": "Move pieces along connected lines until your opponent has only two pieces left or no legal moves."
+          }
+        ]
+      },
+      {
+        "id": "sm-dec-proto",
+        "type": "decision",
+        "eyebrow": "04 / Design Decision 01",
+        "title": "Functional Prototype Before Cultural Art Pass",
+        "tag": "Scope Discipline",
+        "problem": "Investing early in custom Gandhara 3D art, shaders, and traditional UI before NGO review risks wasted work if the rules or scope change.",
+        "options": "Build full cultural visuals up front, or deliver a clean casual prototype focused strictly on gameplay rules first.",
+        "decision": "I kept the first Unity build plain and casual so **The Enlight Lab** can test the rules and flow right away.",
+        "result": "Submitted the playable prototype for review and kept the art phase flexible until approval."
+      },
+      {
+        "id": "sm-art-direction",
+        "type": "features",
+        "eyebrow": "05 / Planned Phase 2",
+        "title": "Cultural Art Direction (Pending Approval)",
+        "items": [
+          "Gandhara art style: replacing the casual prototype look with carved stone textures, muted schist tones, and reliefs rooted in Swat and KPK heritage.",
+          "Authentic counters: modeling pieces after the documented black stone and red potsherd counters from Amluk-Dara.",
+          "Traditional loading screens & framing: pairing the board with cultural patterns and brief historical notes about Qat / Manzrey."
+        ]
+      },
+      {
+        "id": "sm-postmortem",
+        "type": "postmortem",
+        "eyebrow": "07 / Status & Reflection",
+        "title": "Current State & Next Steps",
+        "wentWell": [
+          "Grounded the board and counters in documented archaeology (Italian Archaeological Mission and Ulrich Schädler) instead of making up generic visuals.",
+          "Kept the first build small and playable so review did not wait on heavy art production."
+        ],
+        "doDifferently": [
+          "Follow up with The Enlight Lab on review timelines and visit Swat Museum to study the tablet directly before starting the Gandhara art pass."
+        ]
+      }
+    ],
+    "systemsBlocks": [],
+    "devlogEntries": []
+  },
+  {
+    "id": "poha-elab",
+    "slug": "poha-elab",
+    "title": "Poha eLab: Virtual Science Labs",
+    "tagline": "Grade 9 and 10 physics, chemistry, and biology simulations for underserved, orphaned, and refugee students across KPK in English, Urdu, and Pashto.",
+    "category": "apps",
+    "year": "2022–2023",
+    "status": "Completed",
+    "company": "KPK Provincial Government - Elementary & Secondary Education Foundation (ESEF)",
+    "featured": false,
+    "published": true,
+    "accentColor": "#1d2b8a",
+    "coverMedia": "/uploads/1798647899170-poha-e.webm",
+    "mediaKind": "image",
+    "tags": [
+      "Unity",
+      "WebGL",
+      "Android",
+      "Fieldwork",
+      "Intern → Solo Dev"
+    ],
+    "specs": {
+      "role": "Intern → Solo Developer",
+      "engine": "Unity",
+      "teamSize": "2 Interns + Sr. Dev → Solo",
+      "timeline": "2022–2023",
+      "platform": "WebGL & Android"
+    },
+    "links": [
+      {
+        "label": "Opening Ceremony Video",
+        "url": "https://www.facebook.com/watch/?v=261953159846721",
+        "style": "accent"
+      },
+      {
+        "label": "Students Learning From Poha",
+        "url": "https://www.facebook.com/esefkpk/posts/today-the-officials-of-the-head-office-along-with-the-district-peshawar-team-led/782615220546926/",
+        "style": "secondary"
+      },
+      {
+        "label": "News Article",
+        "url": "https://www.thenews.com.pk/print/1078214-virtual-science-laboratory-on-cards-to-empower-students",
+        "style": "secondary"
+      }
+    ],
+    "pageMode": "both",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "pe-tldr",
+        "type": "slides",
+        "eyebrow": "TL;DR / Crux",
+        "title": "Poha eLab in 4 Slides",
+        "showImages": false,
+        "fit": "contain",
+        "slides": [
+          {
+            "imageUrl": "",
+            "title": "1. How I Joined",
+            "text": "I learned **Unity** with a friend during my first university summer break, kept practicing for a year, found Poha eLab on a government site, and got hired as an **intern** after building a test simulation."
+          },
+          {
+            "imageUrl": "",
+            "title": "2. School Fieldwork",
+            "text": "We visited underdeveloped schools and sat with teachers and students. Classrooms of 40 to 50 kids were sharing scarce equipment, and many struggled with Urdu and English, so **Pashto** was badly needed."
+          },
+          {
+            "imageUrl": "",
+            "title": "3. Student-First Controls",
+            "text": "I pushed to remove full-experiment resets on mistakes (using a wrong-action sound instead), made **forgiving hitboxes** for the angled camera, and auto-returned items after each step."
+          },
+          {
+            "imageUrl": "",
+            "title": "4. Carrying It Solo",
+            "text": "When the senior dev and the other intern left, the company moved me up to **developer**. I ended up handling the coding and working directly with our **3D modeler**, PM, and UI designer to ship it."
+          }
+        ]
+      },
+      {
+        "id": "pe-start",
+        "type": "prose",
+        "eyebrow": "01 / Background",
+        "title": "How I Got Into the Project",
+        "paragraphs": [
+          "This was my first real job. During my first summer break at university, a friend and I started learning **Unity** as a fun challenge, following tutorials whenever we had time. Once classes started again, I kept practicing on my own for about a year.",
+          "When I felt ready to look for actual work, I saw Poha eLab listed on a government website. I tracked down the team building it, applied, and passed the interview. They gave me a test task to build one small experiment simulation. I finished it and came on board as an **intern**."
+        ]
+      },
+      {
+        "id": "pe-fieldwork",
+        "type": "prose",
+        "eyebrow": "02 / Fieldwork & User Research",
+        "title": "Visiting Schools in Underdeveloped Regions",
+        "paragraphs": [
+          "Early on, I went out with a group of seniors to visit schools in underdeveloped areas. We asked teachers where science classes were breaking down, ran group and one-on-one sessions with students, and asked why existing videos on **Khan Academy** and **YouTube** were not enough."
+        ]
+      },
+      {
+        "id": "pe-fieldwork-findings",
+        "type": "features",
+        "eyebrow": "What We Found",
+        "title": "Classroom Challenges",
+        "items": [
+          "With limited gear and 40 to 50 students in a class, teachers usually did an experiment once, put the equipment back on the shelf, and never touched it again. Half the room could barely see it.",
+          "School guidelines pushed **English** or **Urdu**, so plenty of students could not follow the lesson well and needed **Pashto**.",
+          "Watching an experiment on YouTube did not stick when students never got to try the steps themselves."
+        ]
+      },
+      {
+        "id": "pe-loop",
+        "type": "coreLoop",
+        "eyebrow": "03 / Core Loop",
+        "title": "Guided Experiment Flow",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Read Instructions",
+            "detail": "Read the step instructions and follow them."
+          },
+          {
+            "num": "02",
+            "title": "Drag Apparatus",
+            "detail": "Drag the apparatus to its target area to perform the action."
+          },
+          {
+            "num": "03",
+            "title": "See Effect & Next Step",
+            "detail": "Watch the action effect play out and get the next instruction."
+          },
+          {
+            "num": "04",
+            "title": "Finish Experiment",
+            "detail": "View the ending screen with explanation notes."
+          }
+        ]
+      },
+      {
+        "id": "pe-d1",
+        "type": "decision",
+        "eyebrow": "04 / Design Decision #1",
+        "title": "Removing the Experiment Reset Punishment",
+        "tag": "Learning UX",
+        "problem": "Mixing the wrong chemicals or doing a step out of order originally reset the entire experiment back to zero, which frustrated students.",
+        "options": "Keep failure resets like an exam, or guide students linearly without wiping their progress.",
+        "decision": "I suggested dropping the reset penalty and playing a **wrong-action sound effect** instead so you immediately know you missed a step without starting over.",
+        "result": "The team agreed. Kids could focus on learning the **Peshawar educational board** steps instead of getting annoyed and quitting."
+      },
+      {
+        "id": "pe-d2",
+        "type": "decision",
+        "eyebrow": "05 / Design Decision #2",
+        "title": "Forgiving Hitboxes for the Angled Camera",
+        "tag": "Controls & Hitboxes",
+        "problem": "The game was 2D, but I tilted the camera slightly so the 3D lab items looked three-dimensional. Because of that angle, small invisible drop colliders were annoying to hit.",
+        "options": "Keep tight collider bounds around each object, or make the drop zones much larger.",
+        "decision": "I enlarged them into **forgiving hitboxes** and removed any drag lag so items moved with your finger or mouse right away.",
+        "result": "Players stopped hunting for tiny invisible boxes and stayed focused on the actual lab steps."
+      },
+      {
+        "id": "pe-d3",
+        "type": "decision",
+        "eyebrow": "06 / Design Decision #3",
+        "title": "Automatic Item Return After Each Step",
+        "tag": "Workspace Clarity",
+        "problem": "If items stayed wherever a student dropped them, the table got messy and tools blocked later steps.",
+        "options": "Let students drag items back themselves, or reset each item’s position automatically.",
+        "decision": "Right after a step animation finished, the apparatus returned to its starting spot on its own.",
+        "result": "The screen stayed tidy and students did not lose track of tools."
+      },
+      {
+        "id": "pe-d4",
+        "type": "decision",
+        "eyebrow": "07 / Design Decision #4",
+        "title": "Dynamic Wire Simulation to Line Renderer",
+        "tag": "Scope & Craft",
+        "problem": "I spent weeks trying to build a real physics wire simulation for circuit labs, and it was beyond what I could pull off cleanly at the time.",
+        "options": "Keep fighting unstable wire physics, or swap to something simpler.",
+        "decision": "I dropped the physics wires and used a lightweight **Line Renderer** instead.",
+        "result": "It took a fraction of the time and ran smoothly on cheap student phones."
+      },
+      {
+        "id": "pe-layout",
+        "type": "features",
+        "eyebrow": "08 / Simulation Layout & Visuals",
+        "title": "How I Designed Each Lab Screen",
+        "items": [
+          "I kept every piece of apparatus visible on a **single screen** so students never had to remember camera movement buttons or forget where they left something.",
+          "I placed beakers and tools to match the linked **YouTube reference video** 1-to-1, so switching between the video and the simulation never felt confusing.",
+          "For non-linear steps, I added **green visual highlights** showing what could be used next, alongside menu buttons to written steps, a completion sound, and a grey finish screen.",
+          "The PM, UI designer, and stakeholders picked the overall theme. I suggested **subject-specific color coding**, which was turned down due to time, and plain chemical colors stayed basic because I did not have the shader skills yet."
+        ]
+      },
+      {
+        "id": "pe-teamwork",
+        "type": "prose",
+        "eyebrow": "09 / Teamwork & Going Solo",
+        "title": "From Two Interns to Solo Developer",
+        "paragraphs": [
+          "I started with one other intern under a remote senior developer, a project manager, a UI/graphic designer, and a **3D modeler**. First, the two of us had to learn **GitHub** from scratch. We built separate simulations, then tried working on the same ones together. That went faster until our beginner **merge conflicts** got out of hand, so we split back onto separate labs.",
+          "Before the senior dev left, he hopped on a call and walked us through the architecture and how to set up new labs. Soon after, the other intern graduated and took another job. With no other coders left, they moved me from **intern to developer**. Even though everything still went through the PM, I was now the one taking the main technical calls and sending references directly to the **3D modeler** until we delivered the project."
+        ]
+      },
+      {
+        "id": "pe-gallery",
+        "type": "gallery",
+        "eyebrow": "10 / Screenshots",
+        "title": "Simulation Views",
+        "description": "Click any screenshot to inspect it fullscreen.",
+        "layout": "phones",
+        "fit": "cover",
+        "items": [
+          {
+            "url": "https://i.ibb.co/ZzWNfyyZ/IMG-20251103-WA0021.jpg"
+          },
+          {
+            "url": "https://i.ibb.co/fYFqH2kX/IMG-20251103-WA0020.jpg"
+          },
+          {
+            "url": "https://i.ibb.co/XrZNjdys/IMG-20251103-WA0019.jpg"
+          },
+          {
+            "url": "https://i.ibb.co/1fPRk8Xn/IMG-20251103-WA0018.jpg"
+          },
+          {
+            "url": "https://i.ibb.co/7dMsdsLn/IMG-20251103-WA0017.jpg"
+          }
+        ]
+      },
+      {
+        "id": "poha-2026-revisit",
+        "type": "gallery",
+        "eyebrow": "Early 2026 / Just For Fun",
+        "title": "Revisiting Poha eLab in 2026",
+        "description": "At the start of 2026, I tried building a Poha-style science simulation again just for fun to see how much my approach had changed since 2022–2023. This time I used **ScriptableObjects** instead of switch statements and structured the code with **design patterns** I had learned since then.",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/1798648005688-poha-2.webm",
+            "caption": "2026 Poha simulation video"
+          }
+        ]
+      },
+      {
+        "id": "pe-pm",
+        "type": "postmortem",
+        "eyebrow": "11 / Reflections",
+        "title": "What I Learned & What I’d Do Differently",
+        "wentWell": [
+          "I learned how to run real school fieldwork and playtest features directly with teachers and students.",
+          "When everyone left, I learned to judge my own limits and scope while still routing project decisions through the PM.",
+          "The biggest lesson from both fieldwork and the team was communication: how to pitch suggestions clearly and ask for help when I am stuck."
+        ],
+        "doDifferently": [
+          "Share ideas earlier even if they feel dumb, and prototype them quickly to show rather than tell.",
+          "Set clear GitHub scene and prefab rules before two people touch the same simulation.",
+          "Get the core logic working first, then worry about visual extras like *liquid shaders* or physics wires."
+        ]
+      }
+    ],
+    "systemsBlocks": [
+      {
+        "id": "pe-sys-private",
+        "type": "gallery",
+        "eyebrow": "Systems & Code",
+        "title": "Codebase Notice",
+        "description": "Source code and internal architecture for Poha eLab remain private under organizational ownership.",
+        "layout": "wide",
+        "fit": "contain",
+        "items": [
+          {
+            "url": "/uploads/PRIVATE.png",
+            "caption": "Private repository / client codebase"
+          }
+        ]
+      }
+    ],
+    "devlogEntries": [],
+    "coverOrientation": "landscape"
+  },
+  {
     "id": "dna-racing",
     "slug": "dna-racing",
     "title": "DNA Racing — Deterministic Racing Simulation",
@@ -1701,66 +2124,6 @@
     "devlogEntries": []
   },
   {
-    "id": "youtopia-sports",
-    "slug": "youtopia-sports",
-    "title": "Youtopia Sports — Studio Work (NDA)",
-    "tagline": "Ongoing mobile sports games built under NDA at Youtopia Sports, including the original 1v1 portrait game Dashball.",
-    "category": "games",
-    "year": "2026",
-    "status": "Ongoing · NDA Signed",
-    "company": "Youtopia Sports",
-    "featured": false,
-    "published": true,
-    "accentColor": "#c84b31",
-    "coverMedia": "/uploads/1798655094954-unnamed.png",
-    "mediaKind": "image",
-    "tags": [
-      "Unity",
-      "Mobile",
-      "NDA",
-      "Arcade Sports"
-    ],
-    "specs": {
-      "role": "Game Developer",
-      "engine": "Unity",
-      "teamSize": "Studio Team",
-      "timeline": "Ongoing (2026)",
-      "platform": "iOS / Android"
-    },
-    "links": [],
-    "pageMode": "both",
-    "devlogEnabled": false,
-    "designBlocks": [
-      {
-        "id": "ys-intro",
-        "type": "prose",
-        "eyebrow": "01 / NDA & Studio Context",
-        "title": "Ongoing Mobile Work Under NDA",
-        "paragraphs": [
-          "I am currently working at **Youtopia Sports** on mobile arcade sports titles. Because these are active studio projects covered by an **NDA**, internal code, unreleased assets, and detailed production pipelines are kept private."
-        ]
-      }
-    ],
-    "systemsBlocks": [
-      {
-        "id": "ys-sys-private",
-        "type": "gallery",
-        "eyebrow": "Private Repository",
-        "title": "Systems & Code — Under NDA",
-        "description": "Source code and technical architecture for Youtopia Sports titles are private under an active studio NDA.",
-        "layout": "wide",
-        "fit": "contain",
-        "items": [
-          {
-            "url": "/uploads/PRIVATE.png",
-            "caption": "Private under NDA — code cannot be shared publicly."
-          }
-        ]
-      }
-    ],
-    "devlogEntries": []
-  },
-  {
     "id": "roguelike-shooter",
     "slug": "roguelike-shooter",
     "title": "Roguelike Shooter (Pure Java)",
@@ -1880,284 +2243,64 @@
     "devlogEntries": []
   },
   {
-    "id": "poha-elab",
-    "slug": "poha-elab",
-    "title": "Poha eLab: Virtual Science Labs",
-    "tagline": "Grade 9 and 10 physics, chemistry, and biology simulations for underserved, orphaned, and refugee students across KPK in English, Urdu, and Pashto.",
-    "category": "apps",
-    "year": "2022–2023",
-    "status": "Completed",
-    "company": "KPK Provincial Government - Elementary & Secondary Education Foundation (ESEF)",
+    "id": "youtopia-sports",
+    "slug": "youtopia-sports",
+    "title": "Youtopia Sports — Studio Work (NDA)",
+    "tagline": "Ongoing mobile sports games built under NDA at Youtopia Sports, including the original 1v1 portrait game Dashball.",
+    "category": "games",
+    "year": "2026",
+    "status": "Ongoing · NDA Signed",
+    "company": "Youtopia Sports",
     "featured": false,
     "published": true,
-    "accentColor": "#1d2b8a",
-    "coverMedia": "/uploads/1798647899170-poha-e.webm",
+    "accentColor": "#c84b31",
+    "coverMedia": "/uploads/1798655094954-unnamed.png",
     "mediaKind": "image",
     "tags": [
       "Unity",
-      "WebGL",
-      "Android",
-      "Fieldwork",
-      "Intern → Solo Dev"
+      "Mobile",
+      "NDA",
+      "Arcade Sports"
     ],
     "specs": {
-      "role": "Intern → Solo Developer",
+      "role": "Game Developer",
       "engine": "Unity",
-      "teamSize": "2 Interns + Sr. Dev → Solo",
-      "timeline": "2022–2023",
-      "platform": "WebGL & Android"
+      "teamSize": "Studio Team",
+      "timeline": "Ongoing (2026)",
+      "platform": "iOS / Android"
     },
-    "links": [
-      {
-        "label": "Opening Ceremony Video",
-        "url": "https://www.facebook.com/watch/?v=261953159846721",
-        "style": "accent"
-      },
-      {
-        "label": "Students Learning From Poha",
-        "url": "https://www.facebook.com/esefkpk/posts/today-the-officials-of-the-head-office-along-with-the-district-peshawar-team-led/782615220546926/",
-        "style": "secondary"
-      },
-      {
-        "label": "News Article",
-        "url": "https://www.thenews.com.pk/print/1078214-virtual-science-laboratory-on-cards-to-empower-students",
-        "style": "secondary"
-      }
-    ],
+    "links": [],
     "pageMode": "both",
     "devlogEnabled": false,
     "designBlocks": [
       {
-        "id": "pe-tldr",
-        "type": "slides",
-        "eyebrow": "TL;DR / Crux",
-        "title": "Poha eLab in 4 Slides",
-        "showImages": false,
-        "fit": "contain",
-        "slides": [
-          {
-            "imageUrl": "",
-            "title": "1. How I Joined",
-            "text": "I learned **Unity** with a friend during my first university summer break, kept practicing for a year, found Poha eLab on a government site, and got hired as an **intern** after building a test simulation."
-          },
-          {
-            "imageUrl": "",
-            "title": "2. School Fieldwork",
-            "text": "We visited underdeveloped schools and sat with teachers and students. Classrooms of 40 to 50 kids were sharing scarce equipment, and many struggled with Urdu and English, so **Pashto** was badly needed."
-          },
-          {
-            "imageUrl": "",
-            "title": "3. Student-First Controls",
-            "text": "I pushed to remove full-experiment resets on mistakes (using a wrong-action sound instead), made **forgiving hitboxes** for the angled camera, and auto-returned items after each step."
-          },
-          {
-            "imageUrl": "",
-            "title": "4. Carrying It Solo",
-            "text": "When the senior dev and the other intern left, the company moved me up to **developer**. I ended up handling the coding and working directly with our **3D modeler**, PM, and UI designer to ship it."
-          }
-        ]
-      },
-      {
-        "id": "pe-start",
+        "id": "ys-intro",
         "type": "prose",
-        "eyebrow": "01 / Background",
-        "title": "How I Got Into the Project",
+        "eyebrow": "01 / NDA & Studio Context",
+        "title": "Ongoing Mobile Work Under NDA",
         "paragraphs": [
-          "This was my first real job. During my first summer break at university, a friend and I started learning **Unity** as a fun challenge, following tutorials whenever we had time. Once classes started again, I kept practicing on my own for about a year.",
-          "When I felt ready to look for actual work, I saw Poha eLab listed on a government website. I tracked down the team building it, applied, and passed the interview. They gave me a test task to build one small experiment simulation. I finished it and came on board as an **intern**."
-        ]
-      },
-      {
-        "id": "pe-fieldwork",
-        "type": "prose",
-        "eyebrow": "02 / Fieldwork & User Research",
-        "title": "Visiting Schools in Underdeveloped Regions",
-        "paragraphs": [
-          "Early on, I went out with a group of seniors to visit schools in underdeveloped areas. We asked teachers where science classes were breaking down, ran group and one-on-one sessions with students, and asked why existing videos on **Khan Academy** and **YouTube** were not enough."
-        ]
-      },
-      {
-        "id": "pe-fieldwork-findings",
-        "type": "features",
-        "eyebrow": "What We Found",
-        "title": "Classroom Challenges",
-        "items": [
-          "With limited gear and 40 to 50 students in a class, teachers usually did an experiment once, put the equipment back on the shelf, and never touched it again. Half the room could barely see it.",
-          "School guidelines pushed **English** or **Urdu**, so plenty of students could not follow the lesson well and needed **Pashto**.",
-          "Watching an experiment on YouTube did not stick when students never got to try the steps themselves."
-        ]
-      },
-      {
-        "id": "pe-loop",
-        "type": "coreLoop",
-        "eyebrow": "03 / Core Loop",
-        "title": "Guided Experiment Flow",
-        "steps": [
-          {
-            "num": "01",
-            "title": "Read Instructions",
-            "detail": "Read the step instructions and follow them."
-          },
-          {
-            "num": "02",
-            "title": "Drag Apparatus",
-            "detail": "Drag the apparatus to its target area to perform the action."
-          },
-          {
-            "num": "03",
-            "title": "See Effect & Next Step",
-            "detail": "Watch the action effect play out and get the next instruction."
-          },
-          {
-            "num": "04",
-            "title": "Finish Experiment",
-            "detail": "View the ending screen with explanation notes."
-          }
-        ]
-      },
-      {
-        "id": "pe-d1",
-        "type": "decision",
-        "eyebrow": "04 / Design Decision #1",
-        "title": "Removing the Experiment Reset Punishment",
-        "tag": "Learning UX",
-        "problem": "Mixing the wrong chemicals or doing a step out of order originally reset the entire experiment back to zero, which frustrated students.",
-        "options": "Keep failure resets like an exam, or guide students linearly without wiping their progress.",
-        "decision": "I suggested dropping the reset penalty and playing a **wrong-action sound effect** instead so you immediately know you missed a step without starting over.",
-        "result": "The team agreed. Kids could focus on learning the **Peshawar educational board** steps instead of getting annoyed and quitting."
-      },
-      {
-        "id": "pe-d2",
-        "type": "decision",
-        "eyebrow": "05 / Design Decision #2",
-        "title": "Forgiving Hitboxes for the Angled Camera",
-        "tag": "Controls & Hitboxes",
-        "problem": "The game was 2D, but I tilted the camera slightly so the 3D lab items looked three-dimensional. Because of that angle, small invisible drop colliders were annoying to hit.",
-        "options": "Keep tight collider bounds around each object, or make the drop zones much larger.",
-        "decision": "I enlarged them into **forgiving hitboxes** and removed any drag lag so items moved with your finger or mouse right away.",
-        "result": "Players stopped hunting for tiny invisible boxes and stayed focused on the actual lab steps."
-      },
-      {
-        "id": "pe-d3",
-        "type": "decision",
-        "eyebrow": "06 / Design Decision #3",
-        "title": "Automatic Item Return After Each Step",
-        "tag": "Workspace Clarity",
-        "problem": "If items stayed wherever a student dropped them, the table got messy and tools blocked later steps.",
-        "options": "Let students drag items back themselves, or reset each item’s position automatically.",
-        "decision": "Right after a step animation finished, the apparatus returned to its starting spot on its own.",
-        "result": "The screen stayed tidy and students did not lose track of tools."
-      },
-      {
-        "id": "pe-d4",
-        "type": "decision",
-        "eyebrow": "07 / Design Decision #4",
-        "title": "Dynamic Wire Simulation to Line Renderer",
-        "tag": "Scope & Craft",
-        "problem": "I spent weeks trying to build a real physics wire simulation for circuit labs, and it was beyond what I could pull off cleanly at the time.",
-        "options": "Keep fighting unstable wire physics, or swap to something simpler.",
-        "decision": "I dropped the physics wires and used a lightweight **Line Renderer** instead.",
-        "result": "It took a fraction of the time and ran smoothly on cheap student phones."
-      },
-      {
-        "id": "pe-layout",
-        "type": "features",
-        "eyebrow": "08 / Simulation Layout & Visuals",
-        "title": "How I Designed Each Lab Screen",
-        "items": [
-          "I kept every piece of apparatus visible on a **single screen** so students never had to remember camera movement buttons or forget where they left something.",
-          "I placed beakers and tools to match the linked **YouTube reference video** 1-to-1, so switching between the video and the simulation never felt confusing.",
-          "For non-linear steps, I added **green visual highlights** showing what could be used next, alongside menu buttons to written steps, a completion sound, and a grey finish screen.",
-          "The PM, UI designer, and stakeholders picked the overall theme. I suggested **subject-specific color coding**, which was turned down due to time, and plain chemical colors stayed basic because I did not have the shader skills yet."
-        ]
-      },
-      {
-        "id": "pe-teamwork",
-        "type": "prose",
-        "eyebrow": "09 / Teamwork & Going Solo",
-        "title": "From Two Interns to Solo Developer",
-        "paragraphs": [
-          "I started with one other intern under a remote senior developer, a project manager, a UI/graphic designer, and a **3D modeler**. First, the two of us had to learn **GitHub** from scratch. We built separate simulations, then tried working on the same ones together. That went faster until our beginner **merge conflicts** got out of hand, so we split back onto separate labs.",
-          "Before the senior dev left, he hopped on a call and walked us through the architecture and how to set up new labs. Soon after, the other intern graduated and took another job. With no other coders left, they moved me from **intern to developer**. Even though everything still went through the PM, I was now the one taking the main technical calls and sending references directly to the **3D modeler** until we delivered the project."
-        ]
-      },
-      {
-        "id": "pe-gallery",
-        "type": "gallery",
-        "eyebrow": "10 / Screenshots",
-        "title": "Simulation Views",
-        "description": "Click any screenshot to inspect it fullscreen.",
-        "layout": "phones",
-        "fit": "cover",
-        "items": [
-          {
-            "url": "https://i.ibb.co/ZzWNfyyZ/IMG-20251103-WA0021.jpg"
-          },
-          {
-            "url": "https://i.ibb.co/fYFqH2kX/IMG-20251103-WA0020.jpg"
-          },
-          {
-            "url": "https://i.ibb.co/XrZNjdys/IMG-20251103-WA0019.jpg"
-          },
-          {
-            "url": "https://i.ibb.co/1fPRk8Xn/IMG-20251103-WA0018.jpg"
-          },
-          {
-            "url": "https://i.ibb.co/7dMsdsLn/IMG-20251103-WA0017.jpg"
-          }
-        ]
-      },
-      {
-        "id": "poha-2026-revisit",
-        "type": "gallery",
-        "eyebrow": "Early 2026 / Just For Fun",
-        "title": "Revisiting Poha eLab in 2026",
-        "description": "At the start of 2026, I tried building a Poha-style science simulation again just for fun to see how much my approach had changed since 2022–2023. This time I used **ScriptableObjects** instead of switch statements and structured the code with **design patterns** I had learned since then.",
-        "layout": "wide",
-        "fit": "contain",
-        "items": [
-          {
-            "url": "/uploads/1798648005688-poha-2.webm",
-            "caption": "2026 Poha simulation video"
-          }
-        ]
-      },
-      {
-        "id": "pe-pm",
-        "type": "postmortem",
-        "eyebrow": "11 / Reflections",
-        "title": "What I Learned & What I’d Do Differently",
-        "wentWell": [
-          "I learned how to run real school fieldwork and playtest features directly with teachers and students.",
-          "When everyone left, I learned to judge my own limits and scope while still routing project decisions through the PM.",
-          "The biggest lesson from both fieldwork and the team was communication: how to pitch suggestions clearly and ask for help when I am stuck."
-        ],
-        "doDifferently": [
-          "Share ideas earlier even if they feel dumb, and prototype them quickly to show rather than tell.",
-          "Set clear GitHub scene and prefab rules before two people touch the same simulation.",
-          "Get the core logic working first, then worry about visual extras like *liquid shaders* or physics wires."
+          "I am currently working at **Youtopia Sports** on mobile arcade sports titles. Because these are active studio projects covered by an **NDA**, internal code, unreleased assets, and detailed production pipelines are kept private."
         ]
       }
     ],
     "systemsBlocks": [
       {
-        "id": "pe-sys-private",
+        "id": "ys-sys-private",
         "type": "gallery",
-        "eyebrow": "Systems & Code",
-        "title": "Codebase Notice",
-        "description": "Source code and internal architecture for Poha eLab remain private under organizational ownership.",
+        "eyebrow": "Private Repository",
+        "title": "Systems & Code — Under NDA",
+        "description": "Source code and technical architecture for Youtopia Sports titles are private under an active studio NDA.",
         "layout": "wide",
         "fit": "contain",
         "items": [
           {
             "url": "/uploads/PRIVATE.png",
-            "caption": "Private repository / client codebase"
+            "caption": "Private under NDA — code cannot be shared publicly."
           }
         ]
       }
     ],
-    "devlogEntries": [],
-    "coverOrientation": "landscape"
+    "devlogEntries": []
   },
   {
     "id": "flying-endless-runner",
@@ -2605,6 +2748,154 @@
           "Timed ChatGPT prompt expansion: the app sends both the user’s prompt and the character’s animation data to ChatGPT, which returns a 30–40 second script with matching timestamps and pauses. Getting accurate timings was the hardest technical part and took continuous prompt tuning.",
           "ElevenLabs voice & uLipSync: the generated script goes to ElevenLabs (voice setup handled by the PM) to create character audio. In the playback scene, the open-source uLipSync package drives mouth movement while BlendShapes set up by the 3D modeler handle facial expressions.",
           "UI & iOS fixes: built all UI screens and themes from approved designs and fixed an iOS-specific bug where the on-screen keyboard refused to close."
+        ]
+      }
+    ],
+    "devlogEntries": []
+  },
+  {
+    "id": "marker-slip",
+    "slug": "marker-slip",
+    "title": "Marker Slip",
+    "tagline": "A browser version of a game I made up on a small school whiteboard. Tilt a dry-erase marker, push down, and let it slide without hitting fresh trails.",
+    "category": "games",
+    "year": "2025",
+    "status": "Playable on Site",
+    "company": "Independent Project",
+    "featured": false,
+    "published": true,
+    "accentColor": "#1d4ed8",
+    "coverMedia": "/uploads/marker-slip-cover.png",
+    "mediaKind": "image",
+    "coverOrientation": "landscape",
+    "tags": [
+      "Game Design",
+      "Browser Game",
+      "HTML5 Canvas",
+      "TypeScript"
+    ],
+    "specs": {
+      "role": "Solo Designer & Developer",
+      "engine": "Vue 3 + HTML5 Canvas",
+      "teamSize": "Solo",
+      "timeline": "Prototype",
+      "platform": "Web (Desktop & Mobile Landscape)"
+    },
+    "links": [
+      {
+        "label": "Open Fullscreen",
+        "url": "/marker-slip",
+        "style": "primary"
+      }
+    ],
+    "pageMode": "both",
+    "devlogEnabled": false,
+    "designBlocks": [
+      {
+        "id": "ms-origin",
+        "type": "prose",
+        "eyebrow": "01 / Origin",
+        "title": "Born After Art Class",
+        "paragraphs": [
+          "In school we had to bring small rectangular whiteboards and markers for art class. The period right after was usually boring, so I turned what was on my desk into a game. Each player drew one dot, stood a marker straight up on it, leaned it slightly, and pressed down with a finger until it slipped across the smooth surface.",
+          "It caught on in class. Friends started bringing colored markers and making up extra house rules. In **2025** I built this browser version. The slide is still messy and hard to predict, except now the board shrinks and the walls bounce so a round actually ends."
+        ]
+      },
+      {
+        "id": "ms-loop",
+        "type": "coreLoop",
+        "eyebrow": "02 / Core Loop",
+        "title": "Tilt, Slip, Survive",
+        "steps": [
+          {
+            "num": "01",
+            "title": "Tilt",
+            "detail": "Drag back inside your 90° forward arc and pick how hard to push."
+          },
+          {
+            "num": "02",
+            "title": "Slip",
+            "detail": "Let go. The marker skids forward with random left-right drift."
+          },
+          {
+            "num": "03",
+            "title": "Avoid Fresh Ink",
+            "detail": "Bounce off walls and stay off rivals' bright recent trails. Faded ones are safe."
+          },
+          {
+            "num": "04",
+            "title": "Wait Out the Zone",
+            "detail": "Every round of turns shrinks the safe box until one player is left."
+          }
+        ]
+      },
+      {
+        "id": "ms-dec-turn",
+        "type": "decision",
+        "eyebrow": "03 / Design Decisions",
+        "title": "90° Forward-Only Turning",
+        "tag": "Core Rule",
+        "problem": "Full 360° aiming made the game feel too easy to escape. You could just flick away from danger on any turn.",
+        "options": "Free 360° aiming, tight 45° banks, or a 90° limit per turn.",
+        "decision": "Capped every move at **90° left or right**, so turning around takes two moves.",
+        "result": "That rule came straight from a dumb practical problem in school: if you pulled a marker back toward yourself, it could slip and mark your uniform. Keeping it in the digital version ended up being the best part of the game."
+      },
+      {
+        "id": "ms-dec-bounce",
+        "type": "decision",
+        "eyebrow": "03 / Design Decisions",
+        "title": "Wall Bounces Instead of Dying on the Edge",
+        "tag": "Game Feel",
+        "problem": "Because the slide drifts randomly, dying the instant you touched a wall felt cheap.",
+        "options": "Instant elimination on the edge, screen wrap, or wall bounce.",
+        "decision": "Walls and zone borders **bounce** markers back in with a bit less speed.",
+        "result": "In class, sliding off the whiteboard just meant restarting from that edge. Bouncing keeps rounds moving and lets you bank shots off the frame."
+      },
+      {
+        "id": "ms-dec-zone",
+        "type": "decision",
+        "eyebrow": "03 / Design Decisions",
+        "title": "A Shrinking Safe Zone",
+        "tag": "Pacing",
+        "problem": "When I first tested it on the website, players just circled in opposite corners and chased each other forever.",
+        "options": "Shot clocks, random board obstacles, or a shrinking safe zone.",
+        "decision": "Borrowed the **shrinking zone** idea from Fortnite and PUBG. After each full round of turns, the playable rectangle closes in a step (you can still switch it to Static).",
+        "result": "Hiding stopped working. Both **1v1** and **4-player** rounds force everyone toward the middle."
+      },
+      {
+        "id": "ms-dec-trails",
+        "type": "decision",
+        "eyebrow": "03 / Design Decisions",
+        "title": "Fading Old Trails and Clearing Crashed Ones",
+        "tag": "Readability",
+        "problem": "When every line stayed lethal all game, the board turned into a mess fast. Dead players' leftover lines made it worse.",
+        "options": "Keep all lines lethal forever, put them on a timer, or only keep the newest few strokes live.",
+        "decision": "Only the **newest 1 to 3 strokes** per player stay bright and lethal (with an All toggle if you want chaos). Older ink fades out and is safe to cross, and a player's trails clear the moment they get knocked out.",
+        "result": "You can read the board fast and cut straight across old lines once they fade."
+      }
+    ],
+    "systemsBlocks": [
+      {
+        "id": "ms-sys-overview",
+        "type": "prose",
+        "eyebrow": "01 / Architecture",
+        "title": "Plain Canvas, No Game Engine",
+        "paragraphs": [
+          "Marker Slip runs straight in the browser with no external game libraries. One TypeScript file handles slip physics, turn order, the shrinking zone, and the bots. A Vue view renders the whiteboard, reads mouse and touch drags, generates sound effects, and handles mobile fullscreen."
+        ]
+      },
+      {
+        "id": "ms-sys-features",
+        "type": "features",
+        "eyebrow": "02 / Key Systems",
+        "title": "How It Works",
+        "items": [
+          "Short drags make short hops. I used a softer power curve and exponential friction so small nudges do not shoot halfway across the board. While sliding, markers pick up random angle spread, gentle drift, and left-right wobble (Low, Classic, and Wild presets).",
+          "Aiming only shows a short fading stub and a small uncertainty fan instead of the full landing spot. If you could see the whole path, it would stop feeling like a real slippery marker.",
+          "Each physics frame runs in four substeps checking segment distance against other alive players' fresh trails and dots, so fast slips do not skip through thin lines.",
+          "Bots sample candidate angles inside the 90° arc and run quick noisy rollouts to avoid fresh ink, bounce cleanly, and stay inside the next shrinking zone.",
+          "Slide squeaks, wall bounces, crashes, and the felt eraser wipe are all synthesized live with Web Audio. No audio files.",
+          "On phones, the Play Landscape button requests fullscreen and locks landscape orientation where browsers allow it. On iOS Safari, it falls back to a CSS fullscreen view with a rotate hint."
         ]
       }
     ],
